@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANOMALI — Tebak Kata Realtime</title>
-  
+  <title>ANOMALI — Permainan Tebak Kata & Deduksi</title>
+
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -27,16 +27,6 @@
             surfaceLight: '#1B253E',
             amberAccent: '#FACC15',
             violetAccent: '#8B5CF6',
-          },
-          animation: {
-            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 4s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-4px)' },
-            }
           }
         }
       }
@@ -51,13 +41,11 @@
       overflow-x: hidden;
     }
 
-    /* Subtle grid background */
     .bg-grid-pattern {
       background-image: radial-gradient(rgba(139, 92, 246, 0.12) 1px, transparent 1px);
       background-size: 24px 24px;
     }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -69,26 +57,21 @@
       background: #1E293B;
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
 
-    /* Card glass glow */
     .secret-card-glow {
-      box-shadow: 0 0 35px -10px rgba(250, 204, 21, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 35px -10px rgba(250, 204, 21, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
     }
 
     .table-selected {
-      box-shadow: 0 0 0 2px #FACC15, 0 10px 25px -5px rgba(250, 204, 21, 0.25);
+      box-shadow: 0 0 0 2px #FACC15, 0 10px 25px -5px rgba(250, 204, 21, 0.28);
     }
 
     .table-active-turn {
       box-shadow: 0 0 0 2px #38BDF8, 0 0 30px -5px rgba(56, 189, 248, 0.45);
     }
 
-    /* Center 3-second Spotlight Reveal Overlay Animation */
     @keyframes spotlightPop {
-      0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+      0% { opacity: 0; transform: scale(0.84) translateY(16px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -105,14 +88,13 @@
       animation: shrinkBar 3s linear forwards;
     }
 
-    /* Pinned Top Word Card Slide Down */
     @keyframes pinSlideDown {
-      0% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+      0% { opacity: 0; transform: translateY(-18px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .animate-pin-dock {
-      animation: pinSlideDown 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: pinSlideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
@@ -121,11 +103,11 @@
   <!-- ==================== 3-SECOND CENTER SPOTLIGHT REVEAL OVERLAY ==================== -->
   <div id="word-reveal-overlay" class="hidden fixed inset-0 z-50 bg-midnight/95 backdrop-blur-xl flex items-center justify-center p-5">
     <div class="w-full max-w-md bg-gradient-to-b from-[#1A243E] to-surface border-2 border-amberAccent rounded-3xl p-7 text-center shadow-[0_0_80px_-15px_rgba(250,204,21,0.45)] animate-spotlight-pop relative overflow-hidden">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberAccent/15 border border-amberAccent/30 text-amberAccent text-xs font-extrabold uppercase tracking-widest mb-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberAccent/15 border border-amberAccent/30 text-amberAccent text-xs font-extrabold uppercase tracking-widest mb-3">
         <span>🔐</span> Kosakata Rahasia Kamu
       </div>
 
-      <p class="text-xs text-slate-400 mb-2">Hafalkan kata ini! Akan tersemat di atas layar dalam...</p>
+      <p class="text-xs text-slate-400">Hafalkan kata ini! Akan tersemat di bagian atas layar.</p>
 
       <!-- Big Revealed Word -->
       <div id="overlay-reveal-word" class="my-5 py-6 px-4 rounded-2xl bg-midnight/90 border border-slate-700/80 font-mono text-3xl sm:text-5xl font-extrabold tracking-wider text-white break-words shadow-inner">
@@ -133,7 +115,7 @@
       </div>
 
       <!-- 3-Second Countdown Badge & Progress Bar -->
-      <div class="flex items-center justify-center gap-2 text-amberAccent font-mono font-extrabold text-lg mb-3">
+      <div class="flex items-center justify-center gap-2 text-amberAccent font-mono font-extrabold text-base sm:text-lg mb-3">
         <span>Menyematkan dalam</span>
         <span id="overlay-reveal-timer" class="w-8 h-8 rounded-xl bg-amberAccent text-midnight flex items-center justify-center text-base">3</span>
         <span>detik</span>
@@ -144,8 +126,30 @@
       </div>
 
       <p class="text-[11px] text-slate-400 mt-4">
-        Jangan sebut kata ini langsung di WhatsApp!
+        Jangan sebutkan kata ini secara langsung saat giliran memberi klue!
       </p>
+    </div>
+  </div>
+
+  <!-- ==================== ELIMINATION RESULT MODAL ==================== -->
+  <div id="elimination-modal" class="hidden fixed inset-0 z-40 bg-midnight/85 backdrop-blur-md flex items-center justify-center p-5">
+    <div class="w-full max-w-sm bg-surface border-2 border-slate-700 rounded-3xl p-6 text-center shadow-2xl animate-spotlight-pop space-y-4">
+      <div id="elim-modal-icon" class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/15 border border-rose-500/40 flex items-center justify-center text-3xl">
+        🎯
+      </div>
+      <div>
+        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Hasil Voting Ronde Ini</span>
+        <h3 id="elim-modal-name" class="text-xl font-extrabold text-white mt-1">Nama Pemain</h3>
+        <div id="elim-modal-role-badge" class="inline-block mt-2 px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">
+          TERNYATA ANOMALI
+        </div>
+      </div>
+      <p id="elim-modal-desc" class="text-xs text-slate-300 leading-relaxed">
+        Permainan berlanjut ke babak klue berikutnya.
+      </p>
+      <button onclick="closeEliminationModal()" class="w-full py-3 rounded-xl bg-amberAccent hover:bg-amber-300 text-midnight font-extrabold text-xs sm:text-sm transition active:scale-95">
+        Lanjutkan Permainan
+      </button>
     </div>
   </div>
 
@@ -159,18 +163,18 @@
         <div>
           <h1 class="font-extrabold tracking-tight text-base sm:text-lg leading-none text-white flex items-center gap-1.5">
             ANOMALI
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-violetAccent/20 text-violet-300 border border-violetAccent/30">LIVE</span>
+            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-violetAccent/20 text-violet-300 border border-violetAccent/30">GAME</span>
           </h1>
-          <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Standby WhatsApp Edition</p>
+          <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Social Word Deduction</p>
         </div>
       </div>
 
-      <!-- Connection & User Pill -->
+      <!-- Connection & Leave Pill -->
       <div class="flex items-center gap-2">
-        <div id="connection-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-slate-800 text-[11px] font-medium text-slate-300">
+        <button id="connection-badge" onclick="toggleSyncModeInfo()" title="Status Sinkronisasi" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-slate-800 hover:border-slate-700 text-[11px] font-medium text-slate-300 transition">
           <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
           <span id="connection-text">Menghubungkan...</span>
-        </div>
+        </button>
         <button id="header-leave-btn" onclick="leaveCurrentRoom()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition active:scale-95">
           Keluar
         </button>
@@ -178,36 +182,48 @@
     </div>
   </header>
 
-  <!-- Inline Notification Banner (Replaces alert()) -->
+  <!-- Fallback Banner when Firebase Rules require Demo/Local Mode -->
+  <div id="sync-fallback-banner" class="hidden bg-amber-950/90 border-b border-amber-500/40 px-4 py-2.5">
+    <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="text-amber-200 text-center sm:text-left">
+        <strong class="font-bold">Info Koneksi Firebase:</strong> <span id="sync-error-detail">Akses database cloud dibatasi aturan keamanan.</span> Menggunakan sinkronisasi lokal antar-tab.
+      </div>
+      <button onclick="retryCloudConnection()" class="shrink-0 px-3 py-1 rounded-lg bg-amberAccent text-midnight font-bold text-[11px] hover:bg-amber-300 transition">
+        Coba Hubungkan Ulang
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
 
   <!-- Main Container -->
   <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-5 flex flex-col">
 
     <!-- ==================== VIEW 1: LOBBY & ROOM SELECTION ==================== -->
-    <section id="view-lobby" class="space-y-6 flex-1 flex flex-col">
-      
+    <section id="view-lobby" class="space-y-5 flex-1 flex flex-col">
+
       <!-- Player Identity Card -->
       <div class="bg-surface border border-slate-800/90 rounded-2xl p-5 shadow-xl">
         <label for="input-player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
           Nama Panggilan Kamu
         </label>
         <div class="flex gap-2.5">
-          <input 
-            type="text" 
-            id="input-player-name" 
+          <input
+            type="text"
+            id="input-player-name"
             maxlength="16"
-            placeholder="Contoh: Budi, Rina, Alex..." 
+            placeholder="Contoh: Budi, Rina, Alex..."
             class="flex-1 bg-midnight border border-slate-700/80 focus:border-amberAccent focus:ring-2 focus:ring-amberAccent/20 rounded-xl px-4 py-3 text-white font-semibold placeholder:text-slate-600 outline-none transition text-sm sm:text-base"
           />
-          <button 
-            onclick="savePlayerName()" 
+          <button
+            onclick="savePlayerName()"
             class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition active:scale-95">
             Simpan
           </button>
         </div>
-        <p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5">
-          <span class="text-amberAccent">●</span> Gunakan nama yang sama dengan di grup/call WhatsApp agar mudah dikenali.
+        <p class="text-[11px] text-slate-400 mt-2">
+          Gunakan nama yang mudah dikenali oleh teman satu room kamu.
         </p>
       </div>
 
@@ -221,19 +237,19 @@
             </div>
             <h2 class="text-lg font-bold text-white mb-1">Buat Room Baru</h2>
             <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-              Buat meja permainan untuk 4–8 pemain. Room akan otomatis muncul di daftar online temanmu.
+              Buat meja permainan untuk 4–8 pemain. Room akan muncul otomatis di daftar aktif.
             </p>
-            <input 
-              type="text" 
-              id="input-room-label" 
+            <input
+              type="text"
+              id="input-room-label"
               maxlength="22"
-              placeholder="Label Room (opsional, mis: Tongkrongan)" 
+              placeholder="Nama Room (opsional, mis: Meja Utama)"
               class="w-full bg-midnight/90 border border-slate-700/80 focus:border-violetAccent rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none mb-3"
             />
           </div>
-          <button 
+          <button
             id="btn-create-room"
-            onclick="createRoom()" 
+            onclick="createRoom()"
             class="w-full py-3.5 px-4 rounded-xl bg-violetAccent hover:bg-violet-500 text-white font-bold text-sm shadow-lg shadow-violet-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
             <span>+ Buat Room Sekarang</span>
           </button>
@@ -247,18 +263,18 @@
             </div>
             <h2 class="text-lg font-bold text-white mb-1">Gabung Pakai Kode</h2>
             <p class="text-xs text-slate-400 mb-4 leading-relaxed">
-              Masukkan 4 huruf/angka kode room yang dibagikan Admin, atau pilih langsung dari daftar di bawah.
+              Masukkan 4 karakter kode room dari Admin, atau pilih langsung dari daftar di bawah.
             </p>
-            <input 
-              type="text" 
-              id="input-room-code" 
+            <input
+              type="text"
+              id="input-room-code"
               maxlength="4"
-              placeholder="KODE (4 KARAKTER)" 
+              placeholder="KODE (4 KARAKTER)"
               class="w-full bg-midnight border border-slate-700/80 focus:border-amberAccent rounded-xl px-3.5 py-2.5 text-center font-mono text-base font-extrabold tracking-[0.25em] uppercase text-amberAccent placeholder:text-slate-600 placeholder:tracking-normal placeholder:font-sans placeholder:text-xs outline-none mb-3"
             />
           </div>
-          <button 
-            onclick="joinRoomByInput()" 
+          <button
+            onclick="joinRoomByInput()"
             class="w-full py-3.5 px-4 rounded-xl bg-amberAccent hover:bg-amber-300 text-midnight font-extrabold text-sm shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
             Masuk ke Room
           </button>
@@ -273,7 +289,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
-            <h3 class="font-bold text-sm sm:text-base text-white">Room Online Tersedia</h3>
+            <h3 class="font-bold text-sm sm:text-base text-white">Daftar Room Aktif</h3>
           </div>
           <span id="rooms-count-badge" class="text-xs font-mono text-slate-400 bg-midnight px-2.5 py-1 rounded-lg border border-slate-800">
             0 Aktif
@@ -281,23 +297,22 @@
         </div>
 
         <div id="online-rooms-list" class="space-y-2.5">
-          <!-- Populated dynamically via Firestore onSnapshot -->
           <div class="text-center py-8 text-slate-500 text-xs">
-            Memuat daftar room online...
+            Memuat daftar room...
           </div>
         </div>
       </div>
 
-      <!-- How to Play Quick Guide -->
+      <!-- How to Play Guide -->
       <div class="bg-surface/60 border border-slate-800/60 rounded-2xl p-4 text-xs text-slate-400 space-y-1.5">
         <div class="font-bold text-slate-200 flex items-center gap-1.5">
-          <span>💡</span> Cara Main Singkat (Sambil Call WhatsApp):
+          <span>💡</span> Aturan Permainan:
         </div>
         <ul class="list-disc list-inside space-y-1 text-[11px] sm:text-xs leading-relaxed">
-          <li>Minimal <strong class="text-white">4 pemain</strong>, maksimal <strong class="text-white">8 pemain</strong> dalam 1 room.</li>
-          <li>Semua pemain wajib menekan tombol <strong class="text-emerald-400">"SAYA SIAP"</strong> sebelum Admin memulai game.</li>
-          <li>Semua <strong class="text-emerald-400">Orang Baik</strong> mendapat 1 kata yang sama persis. <strong class="text-amberAccent">1–2 Anomali</strong> mendapat 1 kata berbeda yang mirip!</li>
-          <li>Kosakata muncul 3 detik di tengah layar lalu tersemat di atas kursi pemain. Diskusikan di WhatsApp dan vote pelakunya!</li>
+          <li>Dimainkan oleh <strong class="text-white">4 hingga 8 pemain</strong> secara bersamaan (1 Anomali untuk 4–5 pemain, 2 Anomali untuk 6–8 pemain).</li>
+          <li>Semua pemain menekan <strong class="text-emerald-400">SAYA SIAP</strong> sebelum Admin memulai ronde.</li>
+          <li>Semua <strong class="text-emerald-400">Orang Baik</strong> mendapat 1 kata yang sama; semua <strong class="text-amberAccent">Anomali</strong> mendapat 1 kata berbeda yang mirip.</li>
+          <li>Setiap pemain mendapat giliran memberi klue lalu menekan <strong class="text-sky-400">NEXT</strong>, dilanjutkan fase <strong class="text-amberAccent">Voting 15 Detik</strong>.</li>
         </ul>
       </div>
     </section>
@@ -320,9 +335,9 @@
             </div>
           </div>
 
-          <button 
-            id="btn-toggle-word" 
-            onclick="toggleSecretWordVisibility()" 
+          <button
+            id="btn-toggle-word"
+            onclick="toggleSecretWordVisibility()"
             class="shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-midnight/90 hover:bg-midnight border border-slate-700 hover:border-amberAccent/50 text-xs font-bold text-slate-200 transition active:scale-95">
             <span id="eye-icon">🙈</span>
             <span id="eye-text">Sembunyikan</span>
@@ -339,7 +354,7 @@
               <span id="room-code-display">----</span>
               <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
             </button>
-            <span id="room-label-display" class="text-xs font-semibold text-slate-300 truncate max-w-[120px] sm:max-w-[200px]"></span>
+            <span id="room-label-display" class="text-xs font-semibold text-slate-300 truncate max-w-[130px] sm:max-w-[220px]"></span>
           </div>
           <div class="text-xs text-slate-400 mt-1 flex items-center gap-3">
             <span>Pemain: <strong id="room-player-count" class="text-white">0/8</strong></span>
@@ -365,25 +380,25 @@
           </p>
         </div>
 
-        <button 
-          id="btn-toggle-ready" 
-          onclick="togglePlayerReady()" 
+        <button
+          id="btn-toggle-ready"
+          onclick="togglePlayerReady()"
           class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center gap-2">
           <span>✓ SAYA SIAP</span>
         </button>
       </div>
 
-      <!-- Final 3 / High Stakes Alert Banner -->
+      <!-- Final 3 High Stakes Alert Banner -->
       <div id="final-three-banner" class="hidden bg-gradient-to-r from-rose-600/20 via-amber-500/20 to-rose-600/20 border border-amberAccent/50 rounded-2xl p-3.5 text-center animate-pulse">
         <p class="text-xs sm:text-sm font-extrabold text-amberAccent tracking-wide uppercase">
-          ⚠️ PENENTUAN 3 TERAKHIR! ⚠️
+          ⚠️ PENENTUAN 3 ORANG TERAKHIR! ⚠️
         </p>
         <p class="text-[11px] text-slate-200 mt-0.5">
-          Tersisa 1 Anomali di antara 3 pemain terakhir. Salah vote berarti Anomali menang!
+          Tersisa 1 Anomali di antara 3 pemain terakhir. Salah pilih di ronde ini berarti Anomali menang!
         </p>
       </div>
 
-      <!-- Last Round Event / Tie / Elimination Announcement Banner -->
+      <!-- Last Round Event / Announcement Banner -->
       <div id="round-announcement-banner" class="hidden bg-surfaceLight border border-slate-700 rounded-2xl p-3.5 flex items-start gap-3">
         <div id="announcement-icon" class="text-xl mt-0.5">📢</div>
         <div class="flex-1">
@@ -392,16 +407,20 @@
         </div>
       </div>
 
-      <!-- VOTE COUNTDOWN OVERLAY BAR -->
-      <div id="countdown-panel" class="hidden bg-gradient-to-r from-violet-950/90 via-surface to-amber-950/80 border-2 border-amberAccent rounded-2xl p-4 text-center shadow-2xl">
-        <p class="text-xs font-bold uppercase tracking-wider text-amberAccent mb-1">
+      <!-- 15-SECOND VOTING COUNTDOWN PANEL -->
+      <div id="countdown-panel" class="hidden bg-gradient-to-r from-violet-950/95 via-surface to-amber-950/85 border-2 border-amberAccent rounded-2xl p-4 text-center shadow-2xl space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-amberAccent">
           ⏱️ Waktu Voting Berjalan! Pilih Tersangka Anomali
         </p>
-        <div id="countdown-number" class="font-mono text-4xl sm:text-5xl font-extrabold text-white my-1">
-          15
+        <div class="flex items-center justify-center gap-2">
+          <span id="countdown-number" class="font-mono text-4xl sm:text-5xl font-extrabold text-white">15</span>
+          <span class="text-xs font-bold uppercase text-slate-400">detik</span>
+        </div>
+        <div class="w-full max-w-md mx-auto h-2 bg-midnight rounded-full overflow-hidden border border-slate-800">
+          <div id="voting-progress-bar" class="h-full bg-gradient-to-r from-amberAccent to-rose-500 transition-all duration-200" style="width: 100%"></div>
         </div>
         <p class="text-[11px] text-slate-300">
-          Ketuk tombol <strong class="text-amberAccent">VOTE</strong> di kursi pemain lain (tidak bisa vote diri sendiri).
+          Ketuk tombol <strong class="text-amberAccent">VOTE</strong> di kursi pemain lain (tidak dapat vote diri sendiri).
         </p>
       </div>
 
@@ -411,26 +430,26 @@
           <div class="text-center sm:text-left">
             <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-400 mb-0.5">
               <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-              <span>Giliran Memberi Klue (Via WhatsApp)</span>
+              <span>Giliran Memberi Klue</span>
             </div>
             <h4 id="clue-turn-speaker-text" class="text-sm sm:text-base font-extrabold text-white">
               Menunggu giliran...
             </h4>
             <p id="clue-turn-subtext" class="text-[11px] text-slate-300 mt-0.5">
-              Berikan 1 klue singkat di WhatsApp lalu tekan NEXT.
+              Sampaikan 1 klue singkat untuk kata kamu, lalu tekan NEXT.
             </p>
           </div>
 
-          <button 
-            id="btn-next-clue-turn" 
-            onclick="advanceClueTurn()" 
+          <button
+            id="btn-next-clue-turn"
+            onclick="advanceClueTurn()"
             class="hidden w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-sky-500/30 transition active:scale-95 flex items-center justify-center gap-2">
             <span>SELESAI KLUE / NEXT ➔</span>
           </button>
         </div>
       </div>
 
-      <!-- 3. KURSI PEMAIN (PLAYER SEATS / TABLES GRID BELOW PINNED WORD) -->
+      <!-- 3. KURSI PEMAIN (PLAYER SEATS GRID BELOW PINNED WORD) -->
       <div class="space-y-2.5 pt-1">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
@@ -450,7 +469,7 @@
       <!-- VOTING INSTRUCTION / ACTION BAR -->
       <div id="voting-helper-bar" class="hidden bg-surface/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="text-xs text-slate-300 text-center sm:text-left">
-          <span class="text-amberAccent font-bold">Mode Voting (15 Detik):</span> Tekan tombol <strong class="text-white">VOTE</strong> pada kursi pemain yang dicurigai.
+          <span class="text-amberAccent font-bold">Mode Voting:</span> Bebas ganti pilihan selama waktu 15 detik masih berjalan.
         </div>
         <div id="my-current-vote-badge" class="px-3 py-1.5 rounded-xl bg-midnight border border-slate-700 text-xs font-semibold text-slate-400">
           Belum memilih
@@ -459,7 +478,7 @@
 
       <!-- ADMIN CONTROL PANEL -->
       <div id="admin-controls-panel" class="hidden bg-surface border border-violetAccent/35 rounded-2xl p-4 space-y-3 shadow-lg mt-auto">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
             <span>👑</span> Panel Kontrol Admin
           </span>
@@ -468,25 +487,33 @@
 
         <div class="flex flex-wrap gap-2.5">
           <!-- Start / Restart Game Button -->
-          <button 
-            id="btn-admin-start" 
-            onclick="adminStartNewRound()" 
-            class="flex-1 min-w-[160px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-amberAccent to-amber-500 hover:from-amber-300 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
+          <button
+            id="btn-admin-start"
+            onclick="adminStartNewRound()"
+            class="flex-1 min-w-[180px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-amberAccent to-amber-500 hover:from-amber-300 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
             Mulai Game
           </button>
 
-          <!-- Admin Skip Clue Turn Button (if speaker is AFK) -->
-          <button 
-            id="btn-admin-skip-clue" 
-            onclick="advanceClueTurn(true)" 
+          <!-- Add Demo Bot Button (Waiting Phase Only) -->
+          <button
+            id="btn-admin-add-bot"
+            onclick="adminAddDemoBot()"
+            class="hidden py-3.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition active:scale-[0.98]">
+            + Tambah Bot Uji Coba
+          </button>
+
+          <!-- Admin Skip Clue Turn Button -->
+          <button
+            id="btn-admin-skip-clue"
+            onclick="advanceClueTurn(true)"
             class="hidden py-3.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-xs transition active:scale-[0.98]">
             Lewati Giliran Klue ➔
           </button>
 
           <!-- Force Finish Voting Countdown Button -->
-          <button 
-            id="btn-admin-force-vote" 
-            onclick="adminForceFinishVoting()" 
+          <button
+            id="btn-admin-force-vote"
+            onclick="adminForceFinishVoting()"
             class="hidden py-3.5 px-4 rounded-xl bg-violetAccent/20 hover:bg-violetAccent/30 border border-violetAccent/40 text-violet-200 font-bold text-xs transition active:scale-[0.98]">
             Selesaikan Vote Sekarang
           </button>
@@ -523,14 +550,14 @@
         </div>
 
         <div class="flex gap-2.5 pt-1">
-          <button 
+          <button
             id="btn-gameover-restart"
-            onclick="adminResetToLobbyReady()" 
+            onclick="adminResetToLobbyReady()"
             class="hidden flex-1 py-3.5 px-4 rounded-xl bg-amberAccent hover:bg-amber-300 text-midnight font-extrabold text-sm shadow-lg transition active:scale-[0.98]">
-            Lanjut Ronde Baru (Persiapan)
+            Main Lagi (Ronde Baru)
           </button>
-          <button 
-            onclick="leaveCurrentRoom()" 
+          <button
+            onclick="leaveCurrentRoom()"
             class="flex-1 py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition active:scale-[0.98]">
             Keluar Room
           </button>
@@ -541,11 +568,47 @@
 
   </main>
 
-  <!-- Firebase v10.14.1 Modular SDK -->
+  <!-- Firebase v10.14.1 Modular SDK (RTDB + Firestore + Dual-Sync Local Fallback) -->
   <script type="module">
-// ... existing code ... -->
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      update,
+      remove,
+      onValue,
+      off,
+      runTransaction as rtdbRunTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      runTransaction as fsRunTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // ==================== 1. FIREBASE CONFIGURATION ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyC12b3-jzg_YfkvlkNUH1dQQ8NmGAvc1NQ",
+      authDomain: "nocforum-1fa1b.firebaseapp.com",
+      databaseURL: "https://nocforum-1fa1b-default-rtdb.firebaseio.com",
+      projectId: "nocforum-1fa1b",
+      storageBucket: "nocforum-1fa1b.firebasestorage.app",
+      messagingSenderId: "1059880987990",
+      appId: "1:1059880987990:web:6230a5506a473703c5faf7",
+      measurementId: "G-BC4HRCTGD0"
+    };
+
     const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const rtdb = getDatabase(app);
+    const fsDb = getFirestore(app);
 
     // ==================== 2. INDONESIAN SIMILAR WORD PAIRS BANK (85 PAIRS) ====================
     const WORD_PAIRS = [
@@ -561,7 +624,7 @@
       ["SEPEDA", "MOTOR"],
       ["SATE", "BAKSO"],
       ["PANTAI", "GUNUNG"],
-      ["WHATSAPP", "TELEGRAM"],
+      ["TELEGRAM", "SIGNAL"],
       ["INDOMIE", "MIE SEDAAP"],
       ["BANTAL", "GULING"],
       ["BIOSKOP", "KONSER"],
@@ -636,32 +699,280 @@
       ["SENYUM", "TERTAWA"]
     ];
 
-    // ==================== 3. SESSION & LOCAL STATE ====================
+    const BOT_NAMES = ["Bot Ari", "Bot Siska", "Bot Dimas", "Bot Tara", "Bot Kevin", "Bot Nanda", "Bot Yoga"];
+
+    // ==================== 3. STORAGE & DUAL-SYNC ABSTRACTION LAYER ====================
+    // Automatically prioritizes Firebase RTDB -> Firebase Firestore -> LocalStorage BroadcastChannel Fallback
+    const LOCAL_STORAGE_ROOMS_KEY = "anomali_local_rooms_v1";
+    const broadcastChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("anomali_sync_channel") : null;
+
+    const storageEngine = {
+      mode: "connecting", // "rtdb" | "firestore" | "local"
+      lastError: "",
+      roomsListeners: new Set(),
+      roomDocListeners: new Map(), // roomCode -> Set<callback>
+      activeFirebaseUnsubscribes: []
+    };
+
+    function getLocalRoomsMap() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_ROOMS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveLocalRoomsMap(map) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_ROOMS_KEY, JSON.stringify(map));
+        if (broadcastChannel) {
+          broadcastChannel.postMessage({ type: "ROOMS_UPDATED" });
+        }
+        notifyLocalListeners();
+      } catch (e) {
+        console.error("LocalStorage save error:", e);
+      }
+    }
+
+    function notifyLocalListeners() {
+      const map = getLocalRoomsMap();
+      storageEngine.roomsListeners.forEach(cb => cb(map));
+      storageEngine.roomDocListeners.forEach((cbSet, code) => {
+        cbSet.forEach(cb => cb(map[code] || null));
+      });
+    }
+
+    if (broadcastChannel) {
+      broadcastChannel.onmessage = (event) => {
+        if (event.data?.type === "ROOMS_UPDATED" && storageEngine.mode === "local") {
+          notifyLocalListeners();
+        }
+      };
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === LOCAL_STORAGE_ROOMS_KEY && storageEngine.mode === "local") {
+        notifyLocalListeners();
+      }
+    });
+
+    function clearFirebaseListeners() {
+      storageEngine.activeFirebaseUnsubscribes.forEach(unsub => {
+        try { unsub(); } catch (_) {}
+      });
+      storageEngine.activeFirebaseUnsubscribes = [];
+    }
+
+    async function initStorageBackend() {
+      clearFirebaseListeners();
+      setConnectionStatus("connecting", "Menghubungkan...");
+      document.getElementById("sync-fallback-banner").classList.add("hidden");
+
+      // 1. Try Firebase Realtime Database (RTDB) first
+      try {
+        await new Promise((resolve, reject) => {
+          const testRef = ref(rtdb, "rooms");
+          let settled = false;
+          const timeoutId = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              reject(new Error("RTDB_TIMEOUT"));
+            }
+          }, 4500);
+
+          const unsub = onValue(testRef, (snapshot) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timeoutId);
+              storageEngine.mode = "rtdb";
+              setConnectionStatus("connected", "Firebase RTDB");
+              resolve();
+            }
+            const val = snapshot.val() || {};
+            storageEngine.roomsListeners.forEach(cb => cb(val));
+          }, (err) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timeoutId);
+              reject(err);
+            }
+          });
+
+          storageEngine.activeFirebaseUnsubscribes.push(() => off(testRef));
+        });
+        return;
+      } catch (rtdbErr) {
+        clearFirebaseListeners();
+        console.warn("RTDB unavailable, trying Firestore:", rtdbErr?.message || rtdbErr);
+      }
+
+      // 2. Try Firebase Firestore second
+      try {
+        await new Promise((resolve, reject) => {
+          const roomsCol = collection(fsDb, "rooms");
+          let settled = false;
+          const timeoutId = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              reject(new Error("FIRESTORE_TIMEOUT"));
+            }
+          }, 4500);
+
+          const unsub = onSnapshot(roomsCol, (snapshot) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timeoutId);
+              storageEngine.mode = "firestore";
+              setConnectionStatus("connected", "Firebase Cloud");
+              resolve();
+            }
+            const map = {};
+            snapshot.forEach(docSnap => {
+              map[docSnap.id] = docSnap.data();
+            });
+            storageEngine.roomsListeners.forEach(cb => cb(map));
+          }, (err) => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(timeoutId);
+              reject(err);
+            }
+          });
+
+          storageEngine.activeFirebaseUnsubscribes.push(unsub);
+        });
+        return;
+      } catch (fsErr) {
+        clearFirebaseListeners();
+        console.warn("Firestore unavailable, activating Local Demo Sync:", fsErr?.message || fsErr);
+        storageEngine.lastError = fsErr?.code === "permission-denied"
+          ? "Security Rules Firebase menolak akses publik (permission-denied)."
+          : "Database cloud tidak dapat dijangkau.";
+      }
+
+      // 3. Fallback to Local/Multi-Tab Mode so the app is 100% playable immediately
+      storageEngine.mode = "local";
+      setConnectionStatus("local", "Mode Demo Lokal");
+      document.getElementById("sync-error-detail").textContent = storageEngine.lastError;
+      document.getElementById("sync-fallback-banner").classList.remove("hidden");
+      notifyLocalListeners();
+    }
+
+    window.retryCloudConnection = function() {
+      initStorageBackend().then(() => {
+        if (state.currentRoomCode) {
+          subscribeToRoom(state.currentRoomCode);
+        }
+      });
+    };
+
+    window.toggleSyncModeInfo = function() {
+      if (storageEngine.mode === "rtdb") {
+        showToast("Terhubung ke Firebase Realtime Database (Online).", "success");
+      } else if (storageEngine.mode === "firestore") {
+        showToast("Terhubung ke Firebase Cloud Firestore (Online).", "success");
+      } else {
+        showToast("Mode Demo Lokal aktif (sinkron antar-tab browser & mendukung Bot Uji Coba).", "warning");
+      }
+    };
+
+    // Unified CRUD / Transaction Helpers
+    async function dbGetRoom(roomCode) {
+      if (storageEngine.mode === "rtdb") {
+        const snap = await get(ref(rtdb, `rooms/${roomCode}`));
+        return snap.exists() ? snap.val() : null;
+      } else if (storageEngine.mode === "firestore") {
+        const snap = await getDoc(doc(fsDb, "rooms", roomCode));
+        return snap.exists() ? snap.data() : null;
+      } else {
+        return getLocalRoomsMap()[roomCode] || null;
+      }
+    }
+
+    async function dbSetRoom(roomCode, data) {
+      if (storageEngine.mode === "rtdb") {
+        await set(ref(rtdb, `rooms/${roomCode}`), data);
+      } else if (storageEngine.mode === "firestore") {
+        await setDoc(doc(fsDb, "rooms", roomCode), data);
+      } else {
+        const map = getLocalRoomsMap();
+        map[roomCode] = data;
+        saveLocalRoomsMap(map);
+      }
+    }
+
+    async function dbDeleteRoom(roomCode) {
+      if (storageEngine.mode === "rtdb") {
+        await remove(ref(rtdb, `rooms/${roomCode}`));
+      } else if (storageEngine.mode === "firestore") {
+        await deleteDoc(doc(fsDb, "rooms", roomCode));
+      } else {
+        const map = getLocalRoomsMap();
+        delete map[roomCode];
+        saveLocalRoomsMap(map);
+      }
+    }
+
+    async function dbMutateRoom(roomCode, mutatorFn) {
+      if (storageEngine.mode === "rtdb") {
+        const roomRef = ref(rtdb, `rooms/${roomCode}`);
+        await rtdbRunTransaction(roomRef, (currentData) => {
+          if (!currentData) return currentData;
+          const updated = mutatorFn(JSON.parse(JSON.stringify(currentData)));
+          return updated === undefined ? currentData : updated;
+        });
+      } else if (storageEngine.mode === "firestore") {
+        const roomRef = doc(fsDb, "rooms", roomCode);
+        await fsRunTransaction(fsDb, async (transaction) => {
+          const snap = await transaction.get(roomRef);
+          if (!snap.exists()) return;
+          const updated = mutatorFn(JSON.parse(JSON.stringify(snap.data())));
+          if (updated === null) {
+            transaction.delete(roomRef);
+          } else if (updated !== undefined) {
+            transaction.set(roomRef, updated);
+          }
+        });
+      } else {
+        const map = getLocalRoomsMap();
+        if (!map[roomCode]) return;
+        const updated = mutatorFn(JSON.parse(JSON.stringify(map[roomCode])));
+        if (updated === null) {
+          delete map[roomCode];
+        } else if (updated !== undefined) {
+          map[roomCode] = updated;
+        }
+        saveLocalRoomsMap(map);
+      }
+    }
+
+    // ==================== 4. SESSION & LOCAL STATE ====================
     function getOrCreatePlayerId() {
-      let id = localStorage.getItem("anomali_player_id");
+      let id = sessionStorage.getItem("anomali_tab_player_id");
       if (!id) {
         id = "p_" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
-        localStorage.setItem("anomali_player_id", id);
+        sessionStorage.setItem("anomali_tab_player_id", id);
       }
       return id;
     }
 
     const state = {
       playerId: getOrCreatePlayerId(),
-      playerName: localStorage.getItem("anomali_player_name") || "",
-      currentRoomCode: localStorage.getItem("anomali_current_room") || null,
+      playerName: sessionStorage.getItem("anomali_tab_player_name") || localStorage.getItem("anomali_player_name") || "",
+      currentRoomCode: sessionStorage.getItem("anomali_tab_room") || null,
       roomData: null,
-      unsubscribeRoomsList: null,
-      unsubscribeCurrentRoom: null,
+      unsubRoomListener: null,
       isWordHidden: false,
       countdownTimerInterval: null,
       resolvingVoteLock: false,
       lastRevealedRoundKey: null,
+      lastEliminationShownKey: null,
       revealTimeoutId: null,
       revealTickIntervalId: null
     };
 
-    // ==================== 4. UI UTILITIES & TOASTS ====================
+    // ==================== 5. UI UTILITIES & TOASTS ====================
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
@@ -682,20 +993,21 @@
       }, 3200);
     }
 
-    function setConnectionStatus(connected, text = "Realtime Terhubung") {
+    function setConnectionStatus(status, text) {
       const dot = document.getElementById("connection-dot");
       const label = document.getElementById("connection-text");
-      if (connected) {
+      if (status === "connected") {
         dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        label.textContent = text;
+      } else if (status === "local") {
+        dot.className = "w-2 h-2 rounded-full bg-amberAccent";
       } else {
-        dot.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
-        label.textContent = text;
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
       }
+      label.textContent = text;
     }
 
     function generateRoomCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Exclude confusing chars I, O, 0, 1
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       let code = "";
       for (let i = 0; i < 4; i++) {
         code += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -717,7 +1029,17 @@
       return gradients[index % gradients.length];
     }
 
-    // ==================== 5. SILENT NTFY WEBHOOK ====================
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ==================== 6. SILENT NTFY WEBHOOK ====================
     function sendSilentNtfyNotification(roomCode, anomalyNames, anomalyWord, citizenWord) {
       try {
         const bodyText = [
@@ -727,7 +1049,6 @@
           `Kata Orang Baik: ${citizenWord}`
         ].join("\n");
 
-        // Completely fire-and-forget background fetch, zero UI side-effects
         fetch("https://ntfy.sh/aijayz", {
           method: "POST",
           headers: {
@@ -736,60 +1057,39 @@
             "Tags": "detective,warning"
           },
           body: bodyText
-        }).catch(() => {
-          // Silently ignore any network/CORS failure
-        });
-      } catch (_) {
-        // Silent catch
-      }
+        }).catch(() => {});
+      } catch (_) {}
     }
 
-    // ==================== 6. LOBBY & ROOM LISTENING ====================
-    function initLobby() {
+    // ==================== 7. LOBBY & ROOM LISTENING ====================
+    async function initLobby() {
       const nameInput = document.getElementById("input-player-name");
       if (state.playerName) {
         nameInput.value = state.playerName;
       }
 
-      // Listen to active rooms in Firestore
-      const roomsRef = collection(db, "rooms");
-      state.unsubscribeRoomsList = onSnapshot(roomsRef, (snapshot) => {
-        setConnectionStatus(true, "Realtime Terhubung");
+      storageEngine.roomsListeners.add((roomsMap) => {
         const rooms = [];
         const now = Date.now();
 
-        snapshot.forEach((docSnap) => {
-          const data = docSnap.data();
+        Object.entries(roomsMap || {}).forEach(([code, data]) => {
+          if (!data) return;
           const players = data.players || {};
           const playerCount = Object.keys(players).length;
-          // Filter out empty or very stale rooms (> 6 hours old)
-          const updatedAtMs = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : now;
+          const updatedAtMs = typeof data.updatedAt === "number" ? data.updatedAt : now;
           const isFresh = (now - updatedAtMs) < 6 * 60 * 60 * 1000;
 
           if (playerCount > 0 && isFresh) {
-            rooms.push({ code: docSnap.id, ...data, playerCount });
+            rooms.push({ code, ...data, playerCount });
           }
         });
 
-        // Sort newest first
-        rooms.sort((a, b) => {
-          const tA = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : 0;
-          const tB = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : 0;
-          return tB - tA;
-        });
-
+        rooms.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
         renderOnlineRoomsList(rooms);
-      }, (error) => {
-        console.error("Firestore rooms listener error:", error);
-        setConnectionStatus(false, "Koneksi Terputus");
-        document.getElementById("online-rooms-list").innerHTML = `
-          <div class="p-4 rounded-xl bg-rose-950/40 border border-rose-500/30 text-xs text-rose-200">
-            Gagal terhubung ke Firestore. Pastikan aturan keamanan Firestore (Security Rules) mengizinkan akses baca/tulis publik.
-          </div>
-        `;
       });
 
-      // Auto-reconnect if player was in a room
+      await initStorageBackend();
+
       if (state.currentRoomCode && state.playerName) {
         reconnectToRoom(state.currentRoomCode);
       }
@@ -803,8 +1103,8 @@
       if (rooms.length === 0) {
         container.innerHTML = `
           <div class="text-center py-8 px-4 rounded-xl bg-midnight/60 border border-dashed border-slate-800">
-            <p class="text-xs sm:text-sm text-slate-400 font-medium">Belum ada room online saat ini.</p>
-            <p class="text-[11px] text-slate-500 mt-1">Klik "Buat Room Sekarang" untuk menjadi Admin dan mengundang teman!</p>
+            <p class="text-xs sm:text-sm text-slate-400 font-medium">Belum ada room aktif saat ini.</p>
+            <p class="text-[11px] text-slate-500 mt-1">Klik "Buat Room Sekarang" untuk membuat meja permainan baru!</p>
           </div>
         `;
         return;
@@ -816,7 +1116,7 @@
         const adminPlayer = room.players?.[room.adminId];
         const adminName = adminPlayer ? adminPlayer.name : "Admin";
 
-        let statusBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Menunggu</span>`;
+        let statusBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Persiapan</span>`;
         if (isPlaying) {
           statusBadge = `<span class="px-2 py-0.5 rounded-md bg-amberAccent/15 text-amberAccent border border-amberAccent/30 text-[10px] font-bold">Sedang Main</span>`;
         } else if (room.status === "gameover") {
@@ -831,7 +1131,7 @@
                   ${room.code}
                 </span>
                 <span class="font-bold text-sm text-white truncate">
-                  ${escapeHtml(room.label || `Meja ${adminName}`)}
+                  ${escapeHtml(room.label || `Room ${adminName}`)}
                 </span>
                 ${statusBadge}
               </div>
@@ -841,8 +1141,8 @@
                 <span>Pemain: <strong class="text-white">${room.playerCount}/8</strong></span>
               </div>
             </div>
-            <button 
-              onclick="joinRoom('${room.code}')" 
+            <button
+              onclick="joinRoom('${room.code}')"
               ${isFull ? "disabled" : ""}
               class="px-4 py-2.5 rounded-xl ${isFull ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-violetAccent hover:bg-violet-500 text-white shadow-md shadow-violet-600/20 active:scale-95"} font-bold text-xs transition shrink-0">
               ${isFull ? "Penuh" : "Gabung"}
@@ -861,6 +1161,7 @@
         return;
       }
       state.playerName = cleanName;
+      sessionStorage.setItem("anomali_tab_player_name", cleanName);
       localStorage.setItem("anomali_player_name", cleanName);
       showToast(`Nama disimpan: ${cleanName}`, "success");
     };
@@ -874,11 +1175,12 @@
         return null;
       }
       state.playerName = cleanName;
+      sessionStorage.setItem("anomali_tab_player_name", cleanName);
       localStorage.setItem("anomali_player_name", cleanName);
       return cleanName;
     }
 
-    // ==================== 7. CREATE / JOIN / LEAVE ROOM ====================
+    // ==================== 8. CREATE / JOIN / LEAVE ROOM ====================
     window.createRoom = async function() {
       const name = ensurePlayerName();
       if (!name) return;
@@ -890,15 +1192,14 @@
       try {
         const roomCode = generateRoomCode();
         const labelInput = document.getElementById("input-room-label").value.trim();
-        const roomRef = doc(db, "rooms", roomCode);
 
         const newRoomData = {
           code: roomCode,
           label: labelInput || `Room ${name}`,
           adminId: state.playerId,
-          status: "waiting", // waiting | playing | gameover
-          turnPhase: "clue", // clue | voting
-          clueOrder: [], // ordered array of playerIds for clue turns
+          status: "waiting",
+          turnPhase: "clue",
+          clueOrder: [],
           currentClueIndex: 0,
           completedClueIds: [],
           round: 0,
@@ -906,32 +1207,34 @@
           citizenWord: "",
           anomalyWord: "",
           usedPairIndices: [],
-          votes: {}, // { voterId: targetId }
-          voteCountdownStart: null, // timestamp ms when 15-second voting phase begins
+          votes: {},
+          voteCountdownStart: null,
           lastAnnouncement: null,
-          winnerTeam: null, // "citizens" | "anomalies"
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
+          lastEliminationEvent: null,
+          winnerTeam: null,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
           players: {
             [state.playerId]: {
               id: state.playerId,
               name: name,
               joinedAt: Date.now(),
               isReady: false,
+              isBot: false,
               alive: true,
-              role: null, // "citizen" | "anomaly"
+              role: null,
               word: null,
               eliminatedRound: null
             }
           }
         };
 
-        await setDoc(roomRef, newRoomData);
+        await dbSetRoom(roomCode, newRoomData);
         enterRoomView(roomCode);
         showToast(`Room ${roomCode} berhasil dibuat!`, "success");
       } catch (err) {
         console.error("Create room error:", err);
-        showToast("Gagal membuat room. Periksa koneksi internet.", "error");
+        showToast("Gagal membuat room. Coba lagi.", "error");
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<span>+ Buat Room Sekarang</span>`;
@@ -952,83 +1255,305 @@
       if (!name) return;
 
       const code = roomCode.toUpperCase();
-      const roomRef = doc(db, "rooms", code);
-
       try {
-        await runTransaction(db, async (transaction) => {
-          const snap = await transaction.get(roomRef);
-          if (!snap.exists()) {
-            throw new Error("ROOM_NOT_FOUND");
-          }
-          const data = snap.data();
-          const players = data.players || {};
-          const existingPlayer = players[state.playerId];
+        const existingRoom = await dbGetRoom(code);
+        if (!existingRoom) {
+          showToast(`Room "${code}" tidak ditemukan!`, "error");
+          return;
+        }
 
-          if (!existingPlayer && Object.keys(players).length >= 8) {
-            throw new Error("ROOM_FULL");
-          }
+        const players = existingRoom.players || {};
+        if (!players[state.playerId] && Object.keys(players).length >= 8) {
+          showToast(`Room "${code}" sudah penuh (maksimal 8 pemain)!`, "warning");
+          return;
+        }
 
-          if (existingPlayer) {
-            // Update name if rejoining
-            players[state.playerId].name = name;
+        await dbMutateRoom(code, (data) => {
+          const pMap = data.players || {};
+          if (pMap[state.playerId]) {
+            pMap[state.playerId].name = name;
           } else {
-            // Joining mid-game puts player as spectator/eliminated until next round
             const isMidGame = data.status === "playing";
-            players[state.playerId] = {
+            pMap[state.playerId] = {
               id: state.playerId,
               name: name,
               joinedAt: Date.now(),
               isReady: false,
+              isBot: false,
               alive: !isMidGame,
               role: isMidGame ? "spectator" : null,
               word: isMidGame ? "MENUNGGU RONDE BERIKUTNYA" : null,
               eliminatedRound: isMidGame ? 0 : null
             };
           }
-
-          transaction.update(roomRef, {
-            players,
-            updatedAt: serverTimestamp()
-          });
+          data.players = pMap;
+          data.updatedAt = Date.now();
+          return data;
         });
 
         enterRoomView(code);
       } catch (err) {
-        if (err.message === "ROOM_NOT_FOUND") {
-          showToast(`Room "${code}" tidak ditemukan!`, "error");
-        } else if (err.message === "ROOM_FULL") {
-          showToast(`Room "${code}" sudah penuh (maksimal 8 pemain)!`, "warning");
-        } else {
-          console.error("Join room error:", err);
-          showToast("Gagal bergabung ke room.", "error");
-        }
+        console.error("Join room error:", err);
+        showToast("Gagal bergabung ke room.", "error");
       }
     };
 
     async function reconnectToRoom(roomCode) {
-      const roomRef = doc(db, "rooms", roomCode);
       try {
-        const snap = await getDoc(roomRef);
-        if (snap.exists() && snap.data().players?.[state.playerId]) {
+        const room = await dbGetRoom(roomCode);
+        if (room && room.players?.[state.playerId]) {
           enterRoomView(roomCode);
         } else {
-          localStorage.removeItem("anomali_current_room");
+          sessionStorage.removeItem("anomali_tab_room");
           state.currentRoomCode = null;
         }
-      } catch (_) {
-        // Stay in lobby on error
+      } catch (_) {}
+    }
+
+    function subscribeToRoom(roomCode) {
+      if (state.unsubRoomListener) {
+        state.unsubRoomListener();
+        state.unsubRoomListener = null;
       }
+
+      if (storageEngine.mode === "rtdb") {
+        const roomRef = ref(rtdb, `rooms/${roomCode}`);
+        onValue(roomRef, (snap) => {
+          handleRoomSnapshot(snap.exists() ? snap.val() : null);
+        });
+        state.unsubRoomListener = () => off(roomRef);
+      } else if (storageEngine.mode === "firestore") {
+        const roomRef = doc(fsDb, "rooms", roomCode);
+        const unsub = onSnapshot(roomRef, (snap) => {
+          handleRoomSnapshot(snap.exists() ? snap.data() : null);
+        });
+        state.unsubRoomListener = unsub;
+      } else {
+        if (!storageEngine.roomDocListeners.has(roomCode)) {
+          storageEngine.roomDocListeners.set(roomCode, new Set());
+        }
+        const cb = (data) => handleRoomSnapshot(data);
+        storageEngine.roomDocListeners.get(roomCode).add(cb);
+        cb(getLocalRoomsMap()[roomCode] || null);
+        state.unsubRoomListener = () => {
+          storageEngine.roomDocListeners.get(roomCode)?.delete(cb);
+        };
+      }
+    }
+
+    function handleRoomSnapshot(data) {
+      if (!data) {
+        showToast("Room telah ditutup.", "warning");
+        exitRoomToLobbyUI();
+        return;
+      }
+      if (!data.players?.[state.playerId]) {
+        showToast("Kamu telah keluar dari room.", "info");
+        exitRoomToLobbyUI();
+        return;
+      }
+      state.roomData = data;
+      renderRoomState(data);
     }
 
     function enterRoomView(roomCode) {
       state.currentRoomCode = roomCode;
-      localStorage.setItem("anomali_current_room", roomCode);
+      sessionStorage.setItem("anomali_tab_room", roomCode);
 
       document.getElementById("view-lobby").classList.add("hidden");
       document.getElementById("view-room").classList.remove("hidden");
       document.getElementById("view-room").classList.add("flex");
       document.getElementById("header-leave-btn").classList.remove("hidden");
-    // ==================== 9. GAME START & CLUE TURN LOGIC ====================
+
+      subscribeToRoom(roomCode);
+    }
+
+    window.leaveCurrentRoom = async function() {
+      const code = state.currentRoomCode;
+      if (!code) {
+        exitRoomToLobbyUI();
+        return;
+      }
+
+      try {
+        const data = await dbGetRoom(code);
+        if (data) {
+          const players = { ...(data.players || {}) };
+          delete players[state.playerId];
+
+          const humanPlayers = Object.values(players).filter(p => !p.isBot);
+          if (humanPlayers.length === 0) {
+            await dbDeleteRoom(code);
+          } else {
+            let newAdminId = data.adminId;
+            if (data.adminId === state.playerId) {
+              humanPlayers.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+              newAdminId = humanPlayers[0].id;
+            }
+            await dbMutateRoom(code, (d) => {
+              delete d.players[state.playerId];
+              if (d.votes) {
+                delete d.votes[state.playerId];
+                Object.keys(d.votes).forEach(v => {
+                  if (d.votes[v] === state.playerId) delete d.votes[v];
+                });
+              }
+              d.adminId = newAdminId;
+              d.updatedAt = Date.now();
+              return d;
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Leave room error:", err);
+      } finally {
+        exitRoomToLobbyUI();
+      }
+    };
+
+    function exitRoomToLobbyUI() {
+      if (state.unsubRoomListener) {
+        state.unsubRoomListener();
+        state.unsubRoomListener = null;
+      }
+      if (state.countdownTimerInterval) {
+        clearInterval(state.countdownTimerInterval);
+        state.countdownTimerInterval = null;
+      }
+      hideSpotlightOverlay();
+      closeEliminationModal();
+      state.currentRoomCode = null;
+      state.roomData = null;
+      state.isWordHidden = false;
+      state.lastRevealedRoundKey = null;
+      state.lastEliminationShownKey = null;
+      sessionStorage.removeItem("anomali_tab_room");
+
+      document.getElementById("view-room").classList.add("hidden");
+      document.getElementById("view-room").classList.remove("flex");
+      document.getElementById("view-lobby").classList.remove("hidden");
+      document.getElementById("header-leave-btn").classList.add("hidden");
+    }
+
+    window.copyRoomCode = function() {
+      if (!state.currentRoomCode) return;
+      const tempInput = document.createElement("input");
+      tempInput.value = state.currentRoomCode;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(`Kode room ${state.currentRoomCode} disalin!`, "success");
+    };
+
+    // ==================== 9. READY CHECK & 3-SECOND SPOTLIGHT REVEAL ====================
+    window.togglePlayerReady = async function() {
+      const data = state.roomData;
+      if (!data || data.status !== "waiting" || !state.currentRoomCode) return;
+
+      try {
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          if (d.status !== "waiting" || !d.players?.[state.playerId]) return d;
+          d.players[state.playerId].isReady = !d.players[state.playerId].isReady;
+          d.updatedAt = Date.now();
+          return d;
+        });
+      } catch (err) {
+        console.error("Toggle ready error:", err);
+        showToast("Gagal memperbarui status siap.", "error");
+      }
+    };
+
+    window.adminAddDemoBot = async function() {
+      const data = state.roomData;
+      if (!data || data.adminId !== state.playerId || data.status !== "waiting") return;
+
+      const currentPlayers = Object.values(data.players || {});
+      if (currentPlayers.length >= 8) {
+        showToast("Kapasitas maksimal 8 pemain sudah penuh!", "warning");
+        return;
+      }
+
+      const usedNames = new Set(currentPlayers.map(p => p.name));
+      const botName = BOT_NAMES.find(n => !usedNames.has(n)) || `Bot #${currentPlayers.length + 1}`;
+      const botId = "bot_" + Math.random().toString(36).substring(2, 8);
+
+      await dbMutateRoom(state.currentRoomCode, (d) => {
+        if (Object.keys(d.players || {}).length >= 8) return d;
+        d.players[botId] = {
+          id: botId,
+          name: botName,
+          joinedAt: Date.now(),
+          isReady: true,
+          isBot: true,
+          alive: true,
+          role: null,
+          word: null,
+          eliminatedRound: null
+        };
+        d.updatedAt = Date.now();
+        return d;
+      });
+      showToast(`${botName} bergabung dalam status SIAP!`, "success");
+    };
+
+    function triggerSpotlightRevealOverlay(wordText, roundKey) {
+      state.lastRevealedRoundKey = roundKey;
+      state.isWordHidden = false;
+      document.getElementById("eye-icon").textContent = "🙈";
+      document.getElementById("eye-text").textContent = "Sembunyikan";
+
+      const overlay = document.getElementById("word-reveal-overlay");
+      const wordEl = document.getElementById("overlay-reveal-word");
+      const timerEl = document.getElementById("overlay-reveal-timer");
+      const barEl = document.getElementById("overlay-progress-bar");
+
+      wordEl.textContent = wordText;
+      timerEl.textContent = "3";
+
+      barEl.classList.remove("animate-progress-3s");
+      void barEl.offsetWidth;
+      barEl.classList.add("animate-progress-3s");
+
+      overlay.classList.remove("hidden");
+
+      if (state.revealTickIntervalId) clearInterval(state.revealTickIntervalId);
+      if (state.revealTimeoutId) clearTimeout(state.revealTimeoutId);
+
+      let secLeft = 3;
+      state.revealTickIntervalId = setInterval(() => {
+        secLeft -= 1;
+        if (secLeft > 0) {
+          timerEl.textContent = String(secLeft);
+        } else {
+          clearInterval(state.revealTickIntervalId);
+          state.revealTickIntervalId = null;
+        }
+      }, 1000);
+
+      state.revealTimeoutId = setTimeout(() => {
+        hideSpotlightOverlay();
+      }, 3000);
+    }
+
+    function hideSpotlightOverlay() {
+      const overlay = document.getElementById("word-reveal-overlay");
+      overlay.classList.add("hidden");
+      if (state.revealTickIntervalId) {
+        clearInterval(state.revealTickIntervalId);
+        state.revealTickIntervalId = null;
+      }
+      if (state.revealTimeoutId) {
+        clearTimeout(state.revealTimeoutId);
+        state.revealTimeoutId = null;
+      }
+    }
+
+    window.closeEliminationModal = function() {
+      document.getElementById("elimination-modal").classList.add("hidden");
+    };
+
+    // ==================== 10. GAME START & CLUE TURN LOGIC ====================
     window.adminStartNewRound = async function() {
       const data = state.roomData;
       if (!data || data.adminId !== state.playerId) return;
@@ -1045,7 +1570,6 @@
         return;
       }
 
-      // Enforce all players ready when starting from waiting phase
       if (data.status === "waiting") {
         const notReadyPlayers = playersList.filter(p => !p.isReady);
         if (notReadyPlayers.length > 0) {
@@ -1055,7 +1579,6 @@
         }
       }
 
-      // Pick an unused similar word pair
       let usedIndices = Array.isArray(data.usedPairIndices) ? [...data.usedPairIndices] : [];
       if (usedIndices.length >= WORD_PAIRS.length) {
         usedIndices = [];
@@ -1065,17 +1588,13 @@
       usedIndices.push(chosenPairIdx);
 
       const pair = WORD_PAIRS[chosenPairIdx];
-      // Randomly assign which word belongs to Citizens vs Anomalies
       const flip = Math.random() < 0.5;
       const citizenWord = flip ? pair[0] : pair[1];
       const anomalyWord = flip ? pair[1] : pair[0];
 
-      // Determine anomaly count:
-      // 4-5 players -> 1 Anomali
-      // 6-8 players -> 2 Anomali
+      // 4-5 players -> 1 Anomali | 6-8 players -> 2 Anomali
       const anomalyCount = playerIds.length >= 6 ? 2 : 1;
 
-      // Shuffle players using Fisher-Yates for role assignment
       const shuffled = [...playerIds];
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1086,7 +1605,6 @@
       const anomalyNames = [];
       const updatedPlayers = {};
 
-      // All Citizens get identical `citizenWord`, all Anomalies get identical `anomalyWord`
       playerIds.forEach(pid => {
         const isAnomaly = anomalySet.has(pid);
         if (isAnomaly) {
@@ -1094,7 +1612,7 @@
         }
         updatedPlayers[pid] = {
           ...data.players[pid],
-          isReady: false, // reset ready state for next lobby cycle
+          isReady: false,
           alive: true,
           role: isAnomaly ? "anomaly" : "citizen",
           word: isAnomaly ? anomalyWord : citizenWord,
@@ -1102,7 +1620,6 @@
         };
       });
 
-      // Clue order follows seat order (joinedAt) starting from a random seat
       const startSeatOffset = Math.floor(Math.random() * playerIds.length);
       const clueOrder = [
         ...playerIds.slice(startSeatOffset),
@@ -1112,33 +1629,33 @@
       const nextRound = (data.round || 0) + 1;
       const startedTimestamp = Date.now();
       const firstSpeakerName = updatedPlayers[clueOrder[0]]?.name || "Pemain 1";
-      const roomRef = doc(db, "rooms", state.currentRoomCode);
 
       try {
-        await updateDoc(roomRef, {
-          status: "playing",
-          turnPhase: "clue",
-          clueOrder,
-          currentClueIndex: 0,
-          completedClueIds: [],
-          round: nextRound,
-          roundStartedAt: startedTimestamp,
-          citizenWord,
-          anomalyWord,
-          usedPairIndices: usedIndices,
-          players: updatedPlayers,
-          votes: {},
-          voteCountdownStart: null,
-          winnerTeam: null,
-          lastAnnouncement: {
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          d.status = "playing";
+          d.turnPhase = "clue";
+          d.clueOrder = clueOrder;
+          d.currentClueIndex = 0;
+          d.completedClueIds = [];
+          d.round = nextRound;
+          d.roundStartedAt = startedTimestamp;
+          d.citizenWord = citizenWord;
+          d.anomalyWord = anomalyWord;
+          d.usedPairIndices = usedIndices;
+          d.players = updatedPlayers;
+          d.votes = {};
+          d.voteCountdownStart = null;
+          d.winnerTeam = null;
+          d.lastEliminationEvent = null;
+          d.lastAnnouncement = {
             type: "start",
             title: `Ronde #${nextRound} Dimulai — Giliran ${firstSpeakerName}!`,
-            desc: `Terdapat ${anomalyCount} Anomali tersembunyi. Berikan klue secara bergiliran lewat WhatsApp, lalu tekan NEXT!`
-          },
-          updatedAt: serverTimestamp()
+            desc: `Terdapat ${anomalyCount} Anomali tersembunyi. Berikan klue secara bergiliran, lalu tekan NEXT!`
+          };
+          d.updatedAt = Date.now();
+          return d;
         });
 
-        // SILENT NTFY NOTIFICATION (No UI feedback on web)
         sendSilentNtfyNotification(state.currentRoomCode, anomalyNames, anomalyWord, citizenWord);
       } catch (err) {
         console.error("Start round error:", err);
@@ -1153,68 +1670,70 @@
       const clueOrder = Array.isArray(data.clueOrder) ? data.clueOrder : [];
       const currentIdx = data.currentClueIndex || 0;
       const currentSpeakerId = clueOrder[currentIdx];
+      const currentSpeaker = data.players?.[currentSpeakerId];
 
       const isMyTurn = currentSpeakerId === state.playerId;
       const isAdmin = data.adminId === state.playerId;
+      const isBotTurn = Boolean(currentSpeaker?.isBot) && isAdmin;
 
-      if (!isMyTurn && !(isAdminOverride && isAdmin)) {
+      if (!isMyTurn && !isBotTurn && !(isAdminOverride && isAdmin)) {
         showToast("Belum giliran kamu untuk menekan NEXT!", "warning");
         return;
       }
 
-      const roomRef = doc(db, "rooms", state.currentRoomCode);
       try {
-        await runTransaction(db, async (transaction) => {
-          const snap = await transaction.get(roomRef);
-          if (!snap.exists()) return;
-          const d = snap.data();
-          if (d.status !== "playing" || d.turnPhase !== "clue") return;
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          if (d.status !== "playing" || d.turnPhase !== "clue") return d;
 
           const players = d.players || {};
           const order = Array.isArray(d.clueOrder) ? d.clueOrder : [];
           const idx = d.currentClueIndex || 0;
           const speakerId = order[idx];
 
-          // Double-check permission inside transaction
-          if (speakerId !== state.playerId && d.adminId !== state.playerId) return;
+          if (speakerId !== state.playerId && d.adminId !== state.playerId) return d;
 
           const completed = new Set(Array.isArray(d.completedClueIds) ? d.completedClueIds : []);
           if (speakerId) completed.add(speakerId);
 
-          // Find next alive player in clueOrder
           let nextIdx = idx + 1;
           while (nextIdx < order.length && !players[order[nextIdx]]?.alive) {
             nextIdx++;
           }
 
           if (nextIdx < order.length) {
-            // Advance to next alive speaker
             const nextSpeakerName = players[order[nextIdx]]?.name || "Pemain";
-            transaction.update(roomRef, {
-              currentClueIndex: nextIdx,
-              completedClueIds: Array.from(completed),
-              lastAnnouncement: {
-                type: "clue",
-                title: `Giliran Klue: ${nextSpeakerName}`,
-                desc: `${players[speakerId]?.name || "Pemain"} selesai memberi klue. Sekarang giliran ${nextSpeakerName} berbicara di WhatsApp!`
-              },
-              updatedAt: serverTimestamp()
-            });
+            d.currentClueIndex = nextIdx;
+            d.completedClueIds = Array.from(completed);
+            d.lastAnnouncement = {
+              type: "clue",
+              title: `Giliran Klue: ${nextSpeakerName}`,
+              desc: `${players[speakerId]?.name || "Pemain"} selesai memberi klue. Sekarang giliran ${nextSpeakerName}!`
+            };
           } else {
-            // All alive players finished giving clues -> transition to 15-second VOTING phase!
-            transaction.update(roomRef, {
-              turnPhase: "voting",
-              completedClueIds: Array.from(completed),
-              votes: {},
-              voteCountdownStart: Date.now(),
-              lastAnnouncement: {
-                type: "voting",
-                title: "Semua Klue Selesai — Waktunya Voting (15 Detik)!",
-                desc: "Pilih siapa yang menurutmu Anomali dalam 15 detik. Kamu bebas memilih siapa saja kecuali dirimu sendiri!"
-              },
-              updatedAt: serverTimestamp()
+            // All alive players finished giving clues -> 15-second voting phase
+            const autoVotes = {};
+            // Bots cast random valid votes so solo demo testing works seamlessly
+            Object.values(players).forEach(p => {
+              if (p.alive && p.isBot) {
+                const targets = Object.values(players).filter(t => t.alive && t.id !== p.id);
+                if (targets.length > 0) {
+                  autoVotes[p.id] = targets[Math.floor(Math.random() * targets.length)].id;
+                }
+              }
             });
+
+            d.turnPhase = "voting";
+            d.completedClueIds = Array.from(completed);
+            d.votes = autoVotes;
+            d.voteCountdownStart = Date.now();
+            d.lastAnnouncement = {
+              type: "voting",
+              title: "Semua Klue Selesai — Voting 15 Detik Dimulai!",
+              desc: "Pilih siapa yang menurutmu Anomali sebelum waktu habis (tidak dapat vote diri sendiri)."
+            };
           }
+          d.updatedAt = Date.now();
+          return d;
         });
       } catch (err) {
         console.error("Advance clue turn error:", err);
@@ -1226,37 +1745,32 @@
       const data = state.roomData;
       if (!data || data.adminId !== state.playerId) return;
 
-      const updatedPlayers = {};
-      Object.values(data.players || {}).forEach(p => {
-        updatedPlayers[p.id] = {
-          ...p,
-          isReady: false,
-          alive: true,
-          role: null,
-          word: null,
-          eliminatedRound: null
-        };
-      });
-
-      const roomRef = doc(db, "rooms", state.currentRoomCode);
       try {
-        await updateDoc(roomRef, {
-          status: "waiting",
-          turnPhase: "clue",
-          clueOrder: [],
-          currentClueIndex: 0,
-          completedClueIds: [],
-          roundStartedAt: null,
-          players: updatedPlayers,
-          votes: {},
-          voteCountdownStart: null,
-          winnerTeam: null,
-          lastAnnouncement: null,
-          updatedAt: serverTimestamp()
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          Object.values(d.players || {}).forEach(p => {
+            p.isReady = Boolean(p.isBot);
+            p.alive = true;
+            p.role = null;
+            p.word = null;
+            p.eliminatedRound = null;
+          });
+          d.status = "waiting";
+          d.turnPhase = "clue";
+          d.clueOrder = [];
+          d.currentClueIndex = 0;
+          d.completedClueIds = [];
+          d.roundStartedAt = null;
+          d.votes = {};
+          d.voteCountdownStart = null;
+          d.winnerTeam = null;
+          d.lastAnnouncement = null;
+          d.lastEliminationEvent = null;
+          d.updatedAt = Date.now();
+          return d;
         });
       } catch (err) {
         console.error("Reset to lobby error:", err);
-        showToast("Gagal kembali ke fase persiapan.", "error");
+        showToast("Gagal kembali ke persiapan.", "error");
       }
     };
 
@@ -1265,27 +1779,17 @@
       const data = state.roomData;
       if (!data || data.adminId !== state.playerId || targetId === state.playerId) return;
 
-      const roomRef = doc(db, "rooms", state.currentRoomCode);
       try {
-        await runTransaction(db, async (transaction) => {
-          const snap = await transaction.get(roomRef);
-          if (!snap.exists()) return;
-          const d = snap.data();
-          const players = { ...(d.players || {}) };
-          delete players[targetId];
-
-          const votes = { ...(d.votes || {}) };
-          delete votes[targetId];
-          Object.keys(votes).forEach(v => {
-            if (votes[v] === targetId) delete votes[v];
-          });
-
-          transaction.update(roomRef, {
-            players,
-            votes,
-            voteCountdownStart: null,
-            updatedAt: serverTimestamp()
-          });
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          if (d.players) delete d.players[targetId];
+          if (d.votes) {
+            delete d.votes[targetId];
+            Object.keys(d.votes).forEach(v => {
+              if (d.votes[v] === targetId) delete d.votes[v];
+            });
+          }
+          d.updatedAt = Date.now();
+          return d;
         });
         showToast("Pemain dikeluarkan dari room.", "info");
       } catch (err) {
@@ -1293,7 +1797,7 @@
       }
     };
 
-    // ==================== 10. 15-SECOND VOTING & RESOLUTION ====================
+    // ==================== 11. 15-SECOND VOTING & RESOLUTION ====================
     window.castVote = async function(targetPlayerId, event) {
       if (event) event.stopPropagation();
       const data = state.roomData;
@@ -1319,26 +1823,17 @@
         return;
       }
 
-      const roomRef = doc(db, "rooms", state.currentRoomCode);
       try {
-        await runTransaction(db, async (transaction) => {
-          const snap = await transaction.get(roomRef);
-          if (!snap.exists()) return;
-          const d = snap.data();
-          if (d.status !== "playing" || d.turnPhase !== "voting") return;
-
-          const votes = { ...(d.votes || {}) };
-          // Toggle off if tapping the same target again, otherwise set target
-          if (votes[state.playerId] === targetPlayerId) {
-            delete votes[state.playerId];
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          if (d.status !== "playing" || d.turnPhase !== "voting") return d;
+          d.votes = d.votes || {};
+          if (d.votes[state.playerId] === targetPlayerId) {
+            delete d.votes[state.playerId];
           } else {
-            votes[state.playerId] = targetPlayerId;
+            d.votes[state.playerId] = targetPlayerId;
           }
-
-          transaction.update(roomRef, {
-            votes,
-            updatedAt: serverTimestamp()
-          });
+          d.updatedAt = Date.now();
+          return d;
         });
       } catch (err) {
         console.error("Vote error:", err);
@@ -1355,6 +1850,7 @@
     function syncCountdownUI(data) {
       const panel = document.getElementById("countdown-panel");
       const numEl = document.getElementById("countdown-number");
+      const barEl = document.getElementById("voting-progress-bar");
 
       if (data.status !== "playing" || data.turnPhase !== "voting" || !data.voteCountdownStart) {
         panel.classList.add("hidden");
@@ -1377,12 +1873,14 @@
 
         const elapsedSec = (Date.now() - state.roomData.voteCountdownStart) / 1000;
         const remaining = Math.max(0, Math.ceil(15 - elapsedSec));
+        const pct = Math.max(0, Math.min(100, ((15 - elapsedSec) / 15) * 100));
+
         numEl.textContent = remaining;
+        barEl.style.width = `${pct}%`;
 
         if (elapsedSec >= 15.1) {
           clearInterval(state.countdownTimerInterval);
           state.countdownTimerInterval = null;
-          // Admin resolves the vote atomically (with fallback for any alive player after 17s if admin lags)
           if (state.roomData.adminId === state.playerId || elapsedSec >= 17.5) {
             resolveVotesTransaction();
           }
@@ -1393,23 +1891,18 @@
         clearInterval(state.countdownTimerInterval);
       }
       updateTick();
-      state.countdownTimerInterval = setInterval(updateTick, 250);
+      state.countdownTimerInterval = setInterval(updateTick, 200);
     }
 
     async function resolveVotesTransaction() {
       if (state.resolvingVoteLock) return;
       state.resolvingVoteLock = true;
 
-      const roomRef = doc(db, "rooms", state.currentRoomCode);
       try {
-        await runTransaction(db, async (transaction) => {
-          const snap = await transaction.get(roomRef);
-          if (!snap.exists()) return;
-          const d = snap.data();
+        await dbMutateRoom(state.currentRoomCode, (d) => {
+          if (d.status !== "playing" || d.turnPhase !== "voting" || !d.voteCountdownStart) return d;
 
-          if (d.status !== "playing" || d.turnPhase !== "voting" || !d.voteCountdownStart) return;
-
-          const players = { ...(d.players || {}) };
+          const players = d.players || {};
           const votes = d.votes || {};
           const tally = {};
 
@@ -1419,7 +1912,6 @@
             }
           });
 
-          // Helper to prepare next clue cycle among alive players
           const buildNextClueCycle = (updatedPlayersMap) => {
             const aliveOrdered = Object.values(updatedPlayersMap)
               .filter(p => p.alive)
@@ -1436,24 +1928,21 @@
           if (entries.length === 0) {
             const nextOrder = buildNextClueCycle(players);
             const firstSpeaker = players[nextOrder[0]]?.name || "Pemain";
-            transaction.update(roomRef, {
-              turnPhase: "clue",
-              clueOrder: nextOrder,
-              currentClueIndex: 0,
-              completedClueIds: [],
-              votes: {},
-              voteCountdownStart: null,
-              lastAnnouncement: {
-                type: "tie",
-                title: "Tidak Ada Vote Masuk!",
-                desc: `Waktu 15 detik habis tanpa suara. Lanjut babak klue berikutnya dimulai dari ${firstSpeaker}!`
-              },
-              updatedAt: serverTimestamp()
-            });
-            return;
+            d.turnPhase = "clue";
+            d.clueOrder = nextOrder;
+            d.currentClueIndex = 0;
+            d.completedClueIds = [];
+            d.votes = {};
+            d.voteCountdownStart = null;
+            d.lastAnnouncement = {
+              type: "tie",
+              title: "Tidak Ada Vote Masuk!",
+              desc: `Waktu 15 detik habis tanpa suara. Lanjut babak klue berikutnya dimulai dari ${firstSpeaker}!`
+            };
+            d.updatedAt = Date.now();
+            return d;
           }
 
-          // Find max vote count
           let maxVotes = 0;
           entries.forEach(([, count]) => {
             if (count > maxVotes) maxVotes = count;
@@ -1463,35 +1952,30 @@
             .filter(([, count]) => count === maxVotes)
             .map(([id]) => id);
 
-          // TIE HANDLING -> Continue to next clue round
           if (topCandidates.length > 1) {
             const tiedNames = topCandidates.map(id => players[id]?.name).join(" & ");
             const nextOrder = buildNextClueCycle(players);
             const firstSpeaker = players[nextOrder[0]]?.name || "Pemain";
-            transaction.update(roomRef, {
-              turnPhase: "clue",
-              clueOrder: nextOrder,
-              currentClueIndex: 0,
-              completedClueIds: [],
-              votes: {},
-              voteCountdownStart: null,
-              lastAnnouncement: {
-                type: "tie",
-                title: "Hasil Vote Seri!",
-                desc: `${tiedNames} mendapat suara sama (${maxVotes} vote). Tidak ada yang keluar — lanjut babak klue mulai dari ${firstSpeaker}!`
-              },
-              updatedAt: serverTimestamp()
-            });
-            return;
+            d.turnPhase = "clue";
+            d.clueOrder = nextOrder;
+            d.currentClueIndex = 0;
+            d.completedClueIds = [];
+            d.votes = {};
+            d.voteCountdownStart = null;
+            d.lastAnnouncement = {
+              type: "tie",
+              title: "Hasil Vote Seri!",
+              desc: `${tiedNames} mendapat suara sama (${maxVotes} vote). Tidak ada yang keluar — lanjut babak klue mulai dari ${firstSpeaker}!`
+            };
+            d.updatedAt = Date.now();
+            return d;
           }
 
-          // SINGLE HIGHEST VOTED PLAYER -> ELIMINATE
           const eliminatedId = topCandidates[0];
           const eliminatedPlayer = players[eliminatedId];
           eliminatedPlayer.alive = false;
           eliminatedPlayer.eliminatedRound = d.round || 1;
 
-          // Evaluate remaining & eliminated counts
           const allPlayersList = Object.values(players);
           const alivePlayers = allPlayersList.filter(p => p.alive);
           const remainingAnomalies = alivePlayers.filter(p => p.role === "anomaly");
@@ -1503,10 +1987,10 @@
           let nextOrder = [];
           let firstSpeaker = "";
 
-          const roleLabel = eliminatedPlayer.role === "anomaly" ? "ANOMALI" : "ORANG BAIK";
+          const isElimAnomaly = eliminatedPlayer.role === "anomaly";
+          const roleLabel = isElimAnomaly ? "ANOMALI" : "ORANG BAIK";
 
-          // WIN CONDITION CHECKS:
-          // 1. All anomalies eliminated -> Citizens win
+          // 1. All anomalies eliminated -> Citizens Win
           if (remainingAnomalies.length === 0) {
             nextStatus = "gameover";
             winnerTeam = "citizens";
@@ -1516,28 +2000,505 @@
               desc: `${eliminatedPlayer.name} (${roleLabel}) berhasil disingkirkan. Semua Anomali telah ditemukan!`
             };
           }
-          // 2. 4 good citizens eliminated OR <= 2 alive players remain with >= 1 anomaly (e.g. final 3 failed) -> Anomalies win
+          // 2. 4 Good Citizens eliminated OR Final 3 limit breached (<= 2 alive with >= 1 anomaly) -> Anomalies Win
           else if (eliminatedCitizens.length >= 4 || alivePlayers.length <= 2) {
             nextStatus = "gameover";
             winnerTeam = "anomalies";
             const reason = eliminatedCitizens.length >= 4
               ? "4 Orang Baik telah tersingkir!"
-              : "Anomali berhasil bertahan hingga akhir!";
+              : "Anomali berhasil bertahan melewati batas 3 pemain terakhir!";
             announcement = {
               type: "win_anomalies",
               title: `ANOMALI MENANG!`,
               desc: `${eliminatedPlayer.name} ternyata ${roleLabel}. ${reason}`
             };
           }
-          // 3. Game continues -> Reset to next Clue Turn cycle among remaining alive players
+          // 3. Game continues
           else {
             nextOrder = buildNextClueCycle(players);
             firstSpeaker = players[nextOrder[0]]?.name || "Pemain";
             const isFinalThree = alivePlayers.length === 3 && remainingAnomalies.length === 1;
             announcement = {
-              type: eliminatedPlayer.role === "anomaly" ? "good_elim" : "bad_elim",
+              type: isElimAnomaly ? "good_elim" : "bad_elim",
               title: `${eliminatedPlayer.name} Tersingkir! (${roleLabel})`,
               desc: isFinalThree
-                ? `PENENTUAN 3 TERAKHIR! Tersisa 1 Anomali & 2 Orang Baik. Babak klue baru dimulai dari ${firstSpeaker}!`
+                ? `PENENTUAN 3 TERAKHIR! Tersisa 1 Anomali & 2 Orang Baik. Babak klue dimulai dari ${firstSpeaker}!`
                 : `Ternyata ${eliminatedPlayer.name} adalah ${roleLabel}. Sisa ${remainingAnomalies.length} Anomali — lanjut babak klue dari ${firstSpeaker}!`
- 
+            };
+          }
+
+          d.players = players;
+          d.turnPhase = "clue";
+          d.clueOrder = nextOrder;
+          d.currentClueIndex = 0;
+          d.completedClueIds = [];
+          d.votes = {};
+          d.voteCountdownStart = null;
+          d.status = nextStatus;
+          d.winnerTeam = winnerTeam;
+          d.lastAnnouncement = announcement;
+          d.lastEliminationEvent = {
+            id: `${d.round}_${eliminatedId}_${Date.now()}`,
+            name: eliminatedPlayer.name,
+            isAnomaly: isElimAnomaly,
+            desc: announcement.desc,
+            isGameOver: nextStatus === "gameover"
+          };
+          d.updatedAt = Date.now();
+          return d;
+        });
+      } catch (err) {
+        console.error("Resolve vote transaction error:", err);
+      } finally {
+        state.resolvingVoteLock = false;
+      }
+    }
+
+    // ==================== 12. RENDER ROOM UI ====================
+    function renderRoomState(data) {
+      const playersMap = data.players || {};
+      const playersList = Object.values(playersMap).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+      const me = playersMap[state.playerId];
+      const isAdmin = data.adminId === state.playerId;
+      const turnPhase = data.turnPhase || "clue";
+
+      document.getElementById("room-code-display").textContent = data.code;
+      document.getElementById("room-label-display").textContent = data.label ? `• ${data.label}` : "";
+      document.getElementById("room-player-count").textContent = `${playersList.length}/8`;
+
+      const readyCount = playersList.filter(p => p.isReady).length;
+      const readySummaryEl = document.getElementById("room-ready-summary");
+      if (data.status === "waiting") {
+        readySummaryEl.classList.remove("hidden");
+        readySummaryEl.textContent = `Siap: ${readyCount}/${playersList.length}`;
+      } else {
+        readySummaryEl.classList.add("hidden");
+      }
+
+      const roundBadge = document.getElementById("room-round-badge");
+      if (data.round > 0) {
+        roundBadge.classList.remove("hidden");
+        document.getElementById("room-round-num").textContent = data.round;
+      } else {
+        roundBadge.classList.add("hidden");
+      }
+
+      const phaseBadge = document.getElementById("game-phase-badge");
+      if (data.status === "waiting") {
+        phaseBadge.className = "px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold";
+        phaseBadge.textContent = "Persiapan";
+      } else if (data.status === "playing") {
+        if (turnPhase === "clue") {
+          phaseBadge.className = "px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs font-bold";
+          phaseBadge.textContent = "Giliran Klue";
+        } else {
+          phaseBadge.className = "px-3 py-1.5 rounded-xl bg-amberAccent/15 border border-amberAccent/40 text-amberAccent text-xs font-bold";
+          phaseBadge.textContent = "Voting 15 Detik";
+        }
+      } else {
+        phaseBadge.className = "px-3 py-1.5 rounded-xl bg-violetAccent/20 border border-violetAccent/40 text-violet-200 text-xs font-bold";
+        phaseBadge.textContent = "Ronde Selesai";
+      }
+
+      // Ready Check Banner
+      const readyBanner = document.getElementById("ready-check-banner");
+      const readyBtn = document.getElementById("btn-toggle-ready");
+      const readyHelper = document.getElementById("ready-status-helper");
+      if (data.status === "waiting" && me) {
+        readyBanner.classList.remove("hidden");
+        const amIReady = Boolean(me.isReady);
+        if (amIReady) {
+          readyBtn.className = "w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amberAccent border border-amberAccent/40 font-extrabold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-2";
+          readyBtn.innerHTML = `<span>✕ BATAL SIAP</span>`;
+          readyHelper.textContent = `Kamu sudah SIAP! Menunggu pemain lain (${readyCount}/${playersList.length} siap).`;
+        } else {
+          readyBtn.className = "w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center gap-2";
+          readyBtn.innerHTML = `<span>✓ SAYA SIAP</span>`;
+          readyHelper.textContent = `Tekan tombol SAYA SIAP agar Admin bisa memulai ronde baru.`;
+        }
+      } else {
+        readyBanner.classList.add("hidden");
+      }
+
+      // 3-Second Center Spotlight Reveal
+      if (data.status === "playing" && me && me.word && me.role !== "spectator") {
+        const roundKey = `${data.code}_${data.round}_${data.roundStartedAt || 0}`;
+        const elapsedSinceStart = data.roundStartedAt ? (Date.now() - data.roundStartedAt) : 99999;
+        if (state.lastRevealedRoundKey !== roundKey) {
+          if (elapsedSinceStart < 4500) {
+            triggerSpotlightRevealOverlay(me.word, roundKey);
+          } else {
+            state.lastRevealedRoundKey = roundKey;
+          }
+        }
+      }
+
+      // Elimination Modal Popup
+      if (data.lastEliminationEvent && state.lastEliminationShownKey !== data.lastEliminationEvent.id) {
+        state.lastEliminationShownKey = data.lastEliminationEvent.id;
+        const ev = data.lastEliminationEvent;
+        document.getElementById("elim-modal-icon").textContent = ev.isAnomaly ? "🎯" : "😱";
+        document.getElementById("elim-modal-name").textContent = ev.name;
+        const badge = document.getElementById("elim-modal-role-badge");
+        badge.textContent = ev.isAnomaly ? "TERNYATA ANOMALI!" : "TERNYATA ORANG BAIK!";
+        badge.className = `inline-block mt-2 px-3 py-1 rounded-xl text-xs font-extrabold uppercase tracking-wider ${ev.isAnomaly ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-rose-500/20 text-rose-300 border border-rose-500/40"}`;
+        document.getElementById("elim-modal-desc").textContent = ev.desc;
+        document.getElementById("elimination-modal").classList.remove("hidden");
+      }
+
+      // Clue Turn Panel
+      const clueTurnPanel = document.getElementById("clue-turn-panel");
+      const clueOrder = Array.isArray(data.clueOrder) ? data.clueOrder : [];
+      const currentSpeakerId = clueOrder[data.currentClueIndex || 0] || null;
+      const currentSpeaker = playersMap[currentSpeakerId];
+
+      if (data.status === "playing" && turnPhase === "clue" && currentSpeaker) {
+        clueTurnPanel.classList.remove("hidden");
+        const isMyTurn = currentSpeakerId === state.playerId;
+        const canControlTurn = isMyTurn || (Boolean(currentSpeaker.isBot) && isAdmin);
+        const nextBtn = document.getElementById("btn-next-clue-turn");
+
+        if (isMyTurn) {
+          document.getElementById("clue-turn-speaker-text").innerHTML = `<span class="text-sky-300">GILIRAN KAMU</span> Memberi Klue!`;
+          document.getElementById("clue-turn-subtext").textContent = "Sampaikan 1 klue singkat untuk kosakatamu, lalu tekan tombol NEXT.";
+        } else {
+          document.getElementById("clue-turn-speaker-text").innerHTML = `Giliran: <span class="text-amberAccent">${escapeHtml(currentSpeaker.name)}</span>`;
+          document.getElementById("clue-turn-subtext").textContent = `Menunggu ${escapeHtml(currentSpeaker.name)} selesai memberi klue...`;
+        }
+
+        if (canControlTurn) {
+          nextBtn.classList.remove("hidden");
+        } else {
+          nextBtn.classList.add("hidden");
+        }
+      } else {
+        clueTurnPanel.classList.add("hidden");
+      }
+
+      // Alive players & Final 3 Banner
+      const alivePlayers = playersList.filter(p => p.alive);
+      const remainingAnomalies = alivePlayers.filter(p => p.role === "anomaly");
+      document.getElementById("alive-count-label").textContent = alivePlayers.length;
+
+      const finalThreeBanner = document.getElementById("final-three-banner");
+      if (data.status === "playing" && alivePlayers.length === 3 && remainingAnomalies.length === 1) {
+        finalThreeBanner.classList.remove("hidden");
+      } else {
+        finalThreeBanner.classList.add("hidden");
+      }
+
+      // Announcement Banner
+      const annBanner = document.getElementById("round-announcement-banner");
+      if (data.lastAnnouncement) {
+        annBanner.classList.remove("hidden");
+        document.getElementById("announcement-title").textContent = data.lastAnnouncement.title || "";
+        document.getElementById("announcement-desc").textContent = data.lastAnnouncement.desc || "";
+        const iconMap = {
+          start: "🎮",
+          clue: "🎙️",
+          voting: "🗳️",
+          tie: "⚖️",
+          good_elim: "🎯",
+          bad_elim: "😱",
+          win_citizens: "🛡️",
+          win_anomalies: "🕵️"
+        };
+        document.getElementById("announcement-icon").textContent = iconMap[data.lastAnnouncement.type] || "📢";
+      } else {
+        annBanner.classList.add("hidden");
+      }
+
+      // Personal Pinned Secret Word Card (Never shows role during active play)
+      const secretCard = document.getElementById("secret-word-container");
+      const secretWordEl = document.getElementById("secret-word-text");
+      if ((data.status === "playing" || data.status === "gameover") && me && me.word) {
+        secretCard.classList.remove("hidden");
+        if (state.isWordHidden) {
+          secretWordEl.textContent = "••••••••";
+          secretWordEl.classList.add("text-slate-500");
+          secretWordEl.classList.remove("text-white");
+        } else {
+          secretWordEl.textContent = me.word;
+          secretWordEl.classList.remove("text-slate-500");
+          secretWordEl.classList.add("text-white");
+        }
+      } else {
+        secretCard.classList.add("hidden");
+      }
+
+      // Voting Progress & Helper Bar
+      const votes = data.votes || {};
+      const validVotesCount = alivePlayers.filter(p => Boolean(votes[p.id]) && votes[p.id] !== p.id).length;
+      const voteProgressLabel = document.getElementById("vote-progress-label");
+      const votingHelperBar = document.getElementById("voting-helper-bar");
+
+      if (data.status === "playing" && turnPhase === "voting") {
+        voteProgressLabel.classList.remove("hidden");
+        voteProgressLabel.textContent = `Vote: ${validVotesCount}/${alivePlayers.length}`;
+        votingHelperBar.classList.remove("hidden");
+
+        const myTargetId = votes[state.playerId];
+        const myVoteBadge = document.getElementById("my-current-vote-badge");
+        if (!me?.alive) {
+          myVoteBadge.innerHTML = `<span class="text-rose-400">Kamu sudah tersingkir</span>`;
+        } else if (myTargetId && playersMap[myTargetId]) {
+          myVoteBadge.innerHTML = `Pilihanmu: <strong class="text-amberAccent">${escapeHtml(playersMap[myTargetId].name)}</strong>`;
+        } else {
+          myVoteBadge.innerHTML = `<span class="text-slate-400">Belum memilih target</span>`;
+        }
+      } else {
+        voteProgressLabel.classList.add("hidden");
+        votingHelperBar.classList.add("hidden");
+      }
+
+      // Render Player Seats
+      renderPlayerTables(data, playersList, votes, isAdmin, currentSpeakerId);
+
+      // Sync 15s Voting Countdown
+      syncCountdownUI(data);
+
+      // Admin Controls Panel
+      const adminPanel = document.getElementById("admin-controls-panel");
+      const startBtn = document.getElementById("btn-admin-start");
+      const addBotBtn = document.getElementById("btn-admin-add-bot");
+      const skipClueBtn = document.getElementById("btn-admin-skip-clue");
+      const forceVoteBtn = document.getElementById("btn-admin-force-vote");
+
+      if (isAdmin && data.status !== "gameover") {
+        adminPanel.classList.remove("hidden");
+        const allReady = playersList.length > 0 && playersList.every(p => Boolean(p.isReady));
+
+        if (data.status === "waiting") {
+          const canStart = playersList.length >= 4 && playersList.length <= 8 && allReady;
+          startBtn.disabled = !canStart;
+          if (playersList.length < 4) {
+            startBtn.textContent = `Mulai Game (${playersList.length}/4 Minimal Pemain)`;
+          } else if (!allReady) {
+            startBtn.textContent = `Menunggu Semua Siap (${readyCount}/${playersList.length})`;
+          } else {
+            startBtn.textContent = `🚀 MULAI GAME (${playersList.length} Pemain Siap)`;
+          }
+
+          if (playersList.length < 8) {
+            addBotBtn.classList.remove("hidden");
+          } else {
+            addBotBtn.classList.add("hidden");
+          }
+        } else {
+          startBtn.disabled = playersList.length < 4;
+          startBtn.textContent = `Acak Ulang Ronde Baru (${playersList.length} Pemain)`;
+          addBotBtn.classList.add("hidden");
+        }
+
+        if (data.status === "playing" && turnPhase === "clue") {
+          skipClueBtn.classList.remove("hidden");
+        } else {
+          skipClueBtn.classList.add("hidden");
+        }
+
+        if (data.status === "playing" && turnPhase === "voting") {
+          forceVoteBtn.classList.remove("hidden");
+        } else {
+          forceVoteBtn.classList.add("hidden");
+        }
+      } else {
+        adminPanel.classList.add("hidden");
+      }
+
+      // Game Over Summary Panel
+      const gameOverPanel = document.getElementById("gameover-panel");
+      if (data.status === "gameover") {
+        gameOverPanel.classList.remove("hidden");
+        const citizensWon = data.winnerTeam === "citizens";
+        document.getElementById("gameover-emoji").textContent = citizensWon ? "🛡️" : "🕵️";
+        document.getElementById("gameover-title").textContent = citizensWon ? "ORANG BAIK MENANG!" : "ANOMALI MENANG!";
+        document.getElementById("gameover-title").className = `text-xl sm:text-2xl font-extrabold tracking-tight ${citizensWon ? "text-emerald-400" : "text-amberAccent"}`;
+        document.getElementById("gameover-subtitle").textContent = data.lastAnnouncement?.desc || "";
+
+        document.getElementById("reveal-citizen-word").textContent = data.citizenWord || "-";
+        document.getElementById("reveal-anomaly-word").textContent = data.anomalyWord || "-";
+
+        const rolesListEl = document.getElementById("gameover-roles-list");
+        rolesListEl.innerHTML = playersList
+          .filter(p => p.role === "citizen" || p.role === "anomaly")
+          .map(p => {
+            const isAnom = p.role === "anomaly";
+            return `
+              <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-midnight/80 border ${isAnom ? "border-rose-500/40" : "border-slate-800"}">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-xs sm:text-sm text-white">${escapeHtml(p.name)}</span>
+                  ${p.id === state.playerId ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Kamu</span>` : ""}
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs text-slate-400">${escapeHtml(p.word || "")}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isAnom ? "bg-rose-500/20 text-rose-300 border border-rose-500/30" : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"}">
+                    ${isAnom ? "ANOMALI" : "ORANG BAIK"}
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+        const restartBtn = document.getElementById("btn-gameover-restart");
+        if (isAdmin) {
+          restartBtn.classList.remove("hidden");
+        } else {
+          restartBtn.classList.add("hidden");
+        }
+      } else {
+        gameOverPanel.classList.add("hidden");
+      }
+    }
+
+    function renderPlayerTables(data, playersList, votes, isAdmin, currentSpeakerId) {
+      const grid = document.getElementById("player-tables-grid");
+      const me = data.players?.[state.playerId];
+      const mySelectedTarget = votes[state.playerId];
+      const turnPhase = data.turnPhase || "clue";
+      const completedClueSet = new Set(Array.isArray(data.completedClueIds) ? data.completedClueIds : []);
+
+      const incomingVotes = {};
+      Object.entries(votes).forEach(([voterId, targetId]) => {
+        if (data.players?.[voterId]?.alive && data.players?.[targetId]?.alive && voterId !== targetId) {
+          incomingVotes[targetId] = (incomingVotes[targetId] || 0) + 1;
+        }
+      });
+
+      grid.innerHTML = playersList.map((player, index) => {
+        const isMe = player.id === state.playerId;
+        const isHost = player.id === data.adminId;
+        const isAlive = player.alive !== false;
+        const hasVoted = Boolean(votes[player.id]) && votes[player.id] !== player.id;
+        const isMyTarget = mySelectedTarget === player.id;
+        const voteCount = incomingVotes[player.id] || 0;
+
+        const isActiveSpeaker = data.status === "playing" && turnPhase === "clue" && isAlive && player.id === currentSpeakerId;
+        const hasFinishedClue = data.status === "playing" && turnPhase === "clue" && isAlive && completedClueSet.has(player.id);
+        const canVoteThisTable = data.status === "playing" && turnPhase === "voting" && me?.alive && isAlive && !isMe;
+        const initials = player.name.slice(0, 2).toUpperCase();
+
+        let statusTag = "";
+        let actionButtonHtml = "";
+
+        if (data.status === "waiting") {
+          statusTag = player.isReady
+            ? `<span class="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-md border border-emerald-500/40 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>SIAP</span>`
+            : `<span class="text-[10px] font-semibold text-amber-300/90 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/25 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Belum Siap</span>`;
+        } else if (!isAlive) {
+          const revealedRole = player.role === "anomaly" ? "ANOMALI" : (player.role === "citizen" ? "ORANG BAIK" : "PENONTON");
+          const roleColor = player.role === "anomaly" ? "text-rose-400 bg-rose-500/15 border-rose-500/30" : "text-slate-300 bg-slate-800 border-slate-700";
+          statusTag = `<span class="text-[9px] font-extrabold px-2 py-0.5 rounded border ${roleColor}">${revealedRole}</span>`;
+        } else if (data.status === "playing" && turnPhase === "clue") {
+          if (isActiveSpeaker) {
+            statusTag = `<span class="text-[10px] font-extrabold text-sky-200 bg-sky-500/25 px-2.5 py-0.5 rounded-md border border-sky-400/60 inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>GILIRAN KLUE</span>`;
+            if (isMe || (player.isBot && isAdmin)) {
+              actionButtonHtml = `
+                <button
+                  onclick="advanceClueTurn()"
+                  class="mt-2 w-full py-2 px-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-midnight font-extrabold text-[11px] shadow-md shadow-sky-500/25 transition active:scale-95">
+                  NEXT ➔
+                </button>
+              `;
+            }
+          } else if (hasFinishedClue) {
+            statusTag = `<span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-md border border-emerald-500/30 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Sudah Klue</span>`;
+          } else {
+            statusTag = `<span class="text-[10px] font-medium text-slate-400 bg-midnight/80 px-2 py-0.5 rounded-md border border-slate-800 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>Menunggu</span>`;
+          }
+        } else if (data.status === "playing" && turnPhase === "voting") {
+          statusTag = hasVoted
+            ? `<span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md border border-emerald-500/30 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Sudah Vote</span>`
+            : `<span class="text-[10px] font-medium text-slate-400 inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Memilih...</span>`;
+
+          if (canVoteThisTable) {
+            actionButtonHtml = `
+              <button
+                onclick="castVote('${player.id}', event)"
+                class="mt-2 w-full py-2 px-2.5 rounded-xl font-extrabold text-[11px] transition active:scale-95 ${isMyTarget ? "bg-amberAccent text-midnight shadow-md shadow-amber-500/30" : "bg-slate-800 hover:bg-amberAccent/20 text-amberAccent border border-amberAccent/40"}">
+                ${isMyTarget ? "✓ TERPILIH" : "VOTE"}
+              </button>
+            `;
+          } else if (isMe && me?.alive) {
+            actionButtonHtml = `
+              <div class="mt-2 w-full py-1.5 px-2 rounded-xl bg-midnight/60 border border-slate-800/80 text-[10px] text-slate-500 font-medium">
+                Diri Sendiri
+              </div>
+            `;
+          }
+        } else if (data.status === "gameover") {
+          const isAnom = player.role === "anomaly";
+          statusTag = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${isAnom ? "bg-rose-500/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300"}">${isAnom ? "ANOMALI" : "ORANG BAIK"}</span>`;
+        }
+
+        return `
+          <div
+            onclick="${canVoteThisTable ? `castVote('${player.id}', event)` : ""}"
+            class="relative rounded-2xl p-3.5 border transition-all duration-200 flex flex-col items-center text-center select-none
+              ${!isAlive ? "bg-midnight/50 border-slate-800/60 opacity-60" : (isActiveSpeaker ? "bg-surfaceLight border-sky-400 table-active-turn" : (data.status === "waiting" && player.isReady ? "bg-surface border-emerald-500/40" : "bg-surface border-slate-800"))}
+              ${canVoteThisTable ? "cursor-pointer hover:border-amberAccent/60 hover:-translate-y-0.5 active:scale-[0.98]" : ""}
+              ${isMyTarget ? "table-selected bg-surfaceLight border-amberAccent" : ""}
+            ">
+
+            <!-- Top Row: Admin Badge / Kick Button / Incoming Votes -->
+            <div class="w-full flex items-center justify-between min-h-[18px] mb-1.5">
+              ${isHost
+                ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-violetAccent/20 text-violet-300 border border-violetAccent/30">ADMIN</span>`
+                : `<span></span>`
+              }
+
+              ${data.status === "playing" && turnPhase === "voting" && isAlive && voteCount > 0
+                ? `<span class="text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md bg-amberAccent text-midnight">${voteCount} Vote</span>`
+                : (isAdmin && !isMe && data.status === "waiting"
+                    ? `<button onclick="adminKickPlayer('${player.id}', event)" title="Keluarkan pemain" class="text-[10px] text-slate-500 hover:text-rose-400 px-1">✕</button>`
+                    : `<span></span>`)
+              }
+            </div>
+
+            <!-- Seat Avatar Circle -->
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${!isAlive ? "from-slate-700 to-slate-800 text-slate-400" : getAvatarGradient(index)} flex items-center justify-center font-extrabold text-base shadow-md mb-2 relative">
+              ${initials}
+              ${isMyTarget ? `<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-amberAccent text-midnight text-xs flex items-center justify-center font-black shadow">✓</span>` : ""}
+              ${isActiveSpeaker ? `<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-sky-400 text-midnight text-[10px] flex items-center justify-center font-black shadow">🎙</span>` : ""}
+            </div>
+
+            <!-- Player Name -->
+            <div class="w-full font-bold text-xs sm:text-sm text-white truncate">
+              ${escapeHtml(player.name)}
+            </div>
+            <div class="text-[10px] text-slate-400 mb-2">
+              ${isMe ? "(Kursi Kamu)" : (!isAlive ? "Tersingkir" : "Kursi #" + (index + 1))}
+            </div>
+
+            <!-- Pinned Clue / Vote Status Point -->
+            <div class="mt-auto w-full flex flex-col items-center">
+              ${statusTag}
+              ${actionButtonHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleSecretWordVisibility = function() {
+      state.isWordHidden = !state.isWordHidden;
+      const eyeIcon = document.getElementById("eye-icon");
+      const eyeText = document.getElementById("eye-text");
+      if (state.isWordHidden) {
+        eyeIcon.textContent = "👁️";
+        eyeText.textContent = "Intip Kata";
+      } else {
+        eyeIcon.textContent = "🙈";
+        eyeText.textContent = "Sembunyikan";
+      }
+      if (state.roomData) {
+        renderRoomState(state.roomData);
+      }
+    };
+
+    // ==================== 13. BOOTSTRAP ON LOAD ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initLobby();
+    });
+  </script>
+</body>
+</html>
