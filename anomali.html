@@ -1,0 +1,1544 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANOMALI — Tebak Kata Realtime</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            midnight: '#0B0F19',
+            surface: '#131B2E',
+            surfaceLight: '#1B253E',
+            amberAccent: '#FACC15',
+            violetAccent: '#8B5CF6',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-4px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0F19;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid background */
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(139, 92, 246, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Card glass glow */
+    .secret-card-glow {
+      box-shadow: 0 0 35px -10px rgba(250, 204, 21, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .table-selected {
+      box-shadow: 0 0 0 2px #FACC15, 0 10px 25px -5px rgba(250, 204, 21, 0.25);
+    }
+
+    .table-active-turn {
+      box-shadow: 0 0 0 2px #38BDF8, 0 0 30px -5px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Center 3-second Spotlight Reveal Overlay Animation */
+    @keyframes spotlightPop {
+      0% { opacity: 0; transform: scale(0.82) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shrinkBar {
+      0% { width: 100%; }
+      100% { width: 0%; }
+    }
+
+    .animate-spotlight-pop {
+      animation: spotlightPop 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-progress-3s {
+      animation: shrinkBar 3s linear forwards;
+    }
+
+    /* Pinned Top Word Card Slide Down */
+    @keyframes pinSlideDown {
+      0% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-pin-dock {
+      animation: pinSlideDown 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-midnight bg-grid-pattern font-sans antialiased selection:bg-violetAccent selection:text-white flex flex-col">
+
+  <!-- ==================== 3-SECOND CENTER SPOTLIGHT REVEAL OVERLAY ==================== -->
+  <div id="word-reveal-overlay" class="hidden fixed inset-0 z-50 bg-midnight/95 backdrop-blur-xl flex items-center justify-center p-5">
+    <div class="w-full max-w-md bg-gradient-to-b from-[#1A243E] to-surface border-2 border-amberAccent rounded-3xl p-7 text-center shadow-[0_0_80px_-15px_rgba(250,204,21,0.45)] animate-spotlight-pop relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberAccent/15 border border-amberAccent/30 text-amberAccent text-xs font-extrabold uppercase tracking-widest mb-4">
+        <span>🔐</span> Kosakata Rahasia Kamu
+      </div>
+
+      <p class="text-xs text-slate-400 mb-2">Hafalkan kata ini! Akan tersemat di atas layar dalam...</p>
+
+      <!-- Big Revealed Word -->
+      <div id="overlay-reveal-word" class="my-5 py-6 px-4 rounded-2xl bg-midnight/90 border border-slate-700/80 font-mono text-3xl sm:text-5xl font-extrabold tracking-wider text-white break-words shadow-inner">
+        ------
+      </div>
+
+      <!-- 3-Second Countdown Badge & Progress Bar -->
+      <div class="flex items-center justify-center gap-2 text-amberAccent font-mono font-extrabold text-lg mb-3">
+        <span>Menyematkan dalam</span>
+        <span id="overlay-reveal-timer" class="w-8 h-8 rounded-xl bg-amberAccent text-midnight flex items-center justify-center text-base">3</span>
+        <span>detik</span>
+      </div>
+
+      <div class="w-full h-2 bg-midnight rounded-full overflow-hidden border border-slate-800">
+        <div id="overlay-progress-bar" class="h-full bg-gradient-to-r from-amberAccent to-violetAccent rounded-full"></div>
+      </div>
+
+      <p class="text-[11px] text-slate-400 mt-4">
+        Jangan sebut kata ini langsung di WhatsApp!
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Navigation / Status Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-midnight/85 border-b border-slate-800/80">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amberAccent to-amber-500 flex items-center justify-center text-midnight font-extrabold text-lg shadow-lg shadow-amber-500/20">
+          ?
+        </div>
+        <div>
+          <h1 class="font-extrabold tracking-tight text-base sm:text-lg leading-none text-white flex items-center gap-1.5">
+            ANOMALI
+            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-violetAccent/20 text-violet-300 border border-violetAccent/30">LIVE</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Standby WhatsApp Edition</p>
+        </div>
+      </div>
+
+      <!-- Connection & User Pill -->
+      <div class="flex items-center gap-2">
+        <div id="connection-badge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-slate-800 text-[11px] font-medium text-slate-300">
+          <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="connection-text">Menghubungkan...</span>
+        </div>
+        <button id="header-leave-btn" onclick="leaveCurrentRoom()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition active:scale-95">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 py-5 flex flex-col">
+
+    <!-- ==================== VIEW 1: LOBBY & ROOM SELECTION ==================== -->
+    <section id="view-lobby" class="space-y-6 flex-1 flex flex-col">
+      
+      <!-- Player Identity Card -->
+      <div class="bg-surface border border-slate-800/90 rounded-2xl p-5 shadow-xl">
+        <label for="input-player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          Nama Panggilan Kamu
+        </label>
+        <div class="flex gap-2.5">
+          <input 
+            type="text" 
+            id="input-player-name" 
+            maxlength="16"
+            placeholder="Contoh: Budi, Rina, Alex..." 
+            class="flex-1 bg-midnight border border-slate-700/80 focus:border-amberAccent focus:ring-2 focus:ring-amberAccent/20 rounded-xl px-4 py-3 text-white font-semibold placeholder:text-slate-600 outline-none transition text-sm sm:text-base"
+          />
+          <button 
+            onclick="savePlayerName()" 
+            class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition active:scale-95">
+            Simpan
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1.5">
+          <span class="text-amberAccent">●</span> Gunakan nama yang sama dengan di grup/call WhatsApp agar mudah dikenali.
+        </p>
+      </div>
+
+      <!-- Create or Manual Join Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Create Room (Admin) -->
+        <div class="bg-gradient-to-br from-surface to-[#172038] border border-violetAccent/30 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violetAccent/15 text-violet-300 text-xs font-bold mb-3">
+              <span>👑</span> Host / Admin
+            </div>
+            <h2 class="text-lg font-bold text-white mb-1">Buat Room Baru</h2>
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+              Buat meja permainan untuk 4–8 pemain. Room akan otomatis muncul di daftar online temanmu.
+            </p>
+            <input 
+              type="text" 
+              id="input-room-label" 
+              maxlength="22"
+              placeholder="Label Room (opsional, mis: Tongkrongan)" 
+              class="w-full bg-midnight/90 border border-slate-700/80 focus:border-violetAccent rounded-xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none mb-3"
+            />
+          </div>
+          <button 
+            id="btn-create-room"
+            onclick="createRoom()" 
+            class="w-full py-3.5 px-4 rounded-xl bg-violetAccent hover:bg-violet-500 text-white font-bold text-sm shadow-lg shadow-violet-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+            <span>+ Buat Room Sekarang</span>
+          </button>
+        </div>
+
+        <!-- Manual Join by Code -->
+        <div class="bg-surface border border-slate-800/90 rounded-2xl p-5 flex flex-col justify-between shadow-lg">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amberAccent/15 text-amberAccent text-xs font-bold mb-3">
+              <span>🔑</span> Kode Room
+            </div>
+            <h2 class="text-lg font-bold text-white mb-1">Gabung Pakai Kode</h2>
+            <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+              Masukkan 4 huruf/angka kode room yang dibagikan Admin, atau pilih langsung dari daftar di bawah.
+            </p>
+            <input 
+              type="text" 
+              id="input-room-code" 
+              maxlength="4"
+              placeholder="KODE (4 KARAKTER)" 
+              class="w-full bg-midnight border border-slate-700/80 focus:border-amberAccent rounded-xl px-3.5 py-2.5 text-center font-mono text-base font-extrabold tracking-[0.25em] uppercase text-amberAccent placeholder:text-slate-600 placeholder:tracking-normal placeholder:font-sans placeholder:text-xs outline-none mb-3"
+            />
+          </div>
+          <button 
+            onclick="joinRoomByInput()" 
+            class="w-full py-3.5 px-4 rounded-xl bg-amberAccent hover:bg-amber-300 text-midnight font-extrabold text-sm shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
+            Masuk ke Room
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Online Rooms List -->
+      <div class="bg-surface border border-slate-800/90 rounded-2xl p-5 shadow-xl flex-1">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <h3 class="font-bold text-sm sm:text-base text-white">Room Online Tersedia</h3>
+          </div>
+          <span id="rooms-count-badge" class="text-xs font-mono text-slate-400 bg-midnight px-2.5 py-1 rounded-lg border border-slate-800">
+            0 Aktif
+          </span>
+        </div>
+
+        <div id="online-rooms-list" class="space-y-2.5">
+          <!-- Populated dynamically via Firestore onSnapshot -->
+          <div class="text-center py-8 text-slate-500 text-xs">
+            Memuat daftar room online...
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Play Quick Guide -->
+      <div class="bg-surface/60 border border-slate-800/60 rounded-2xl p-4 text-xs text-slate-400 space-y-1.5">
+        <div class="font-bold text-slate-200 flex items-center gap-1.5">
+          <span>💡</span> Cara Main Singkat (Sambil Call WhatsApp):
+        </div>
+        <ul class="list-disc list-inside space-y-1 text-[11px] sm:text-xs leading-relaxed">
+          <li>Minimal <strong class="text-white">4 pemain</strong>, maksimal <strong class="text-white">8 pemain</strong> dalam 1 room.</li>
+          <li>Semua pemain wajib menekan tombol <strong class="text-emerald-400">"SAYA SIAP"</strong> sebelum Admin memulai game.</li>
+          <li>Semua <strong class="text-emerald-400">Orang Baik</strong> mendapat 1 kata yang sama persis. <strong class="text-amberAccent">1–2 Anomali</strong> mendapat 1 kata berbeda yang mirip!</li>
+          <li>Kosakata muncul 3 detik di tengah layar lalu tersemat di atas kursi pemain. Diskusikan di WhatsApp dan vote pelakunya!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE ROOM & GAMEPLAY ==================== -->
+    <section id="view-room" class="hidden space-y-3.5 flex-1 flex-col">
+
+      <!-- 1. PINNED PERSONAL SECRET WORD CARD (Docked at Top of Gameplay Area) -->
+      <div id="secret-word-container" class="hidden sticky top-[57px] z-20 bg-gradient-to-r from-[#18223C] via-surface to-[#1B1738] border-2 border-amberAccent/60 rounded-2xl px-4 py-3 secret-card-glow animate-pin-dock backdrop-blur-md">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amberAccent">
+                📌 Kosakata Kamu
+              </span>
+              <span class="text-[10px] text-slate-400 hidden sm:inline">• Tersemat selama ronde</span>
+            </div>
+            <div id="secret-word-text" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-wider text-white select-none truncate mt-0.5">
+              ------
+            </div>
+          </div>
+
+          <button 
+            id="btn-toggle-word" 
+            onclick="toggleSecretWordVisibility()" 
+            class="shrink-0 flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-midnight/90 hover:bg-midnight border border-slate-700 hover:border-amberAccent/50 text-xs font-bold text-slate-200 transition active:scale-95">
+            <span id="eye-icon">🙈</span>
+            <span id="eye-text">Sembunyikan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. ROOM TOP INFO BAR -->
+      <div class="bg-surface border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">ROOM</span>
+            <button onclick="copyRoomCode()" title="Salin Kode Room" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-midnight border border-slate-700 hover:border-amberAccent font-mono font-extrabold text-sm text-amberAccent tracking-widest transition active:scale-95">
+              <span id="room-code-display">----</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            </button>
+            <span id="room-label-display" class="text-xs font-semibold text-slate-300 truncate max-w-[120px] sm:max-w-[200px]"></span>
+          </div>
+          <div class="text-xs text-slate-400 mt-1 flex items-center gap-3">
+            <span>Pemain: <strong id="room-player-count" class="text-white">0/8</strong></span>
+            <span id="room-ready-summary" class="text-emerald-400 font-semibold">Siap: 0/0</span>
+            <span id="room-round-badge" class="hidden text-violet-300 font-semibold">Ronde #<span id="room-round-num">1</span></span>
+          </div>
+        </div>
+
+        <!-- Status Pill -->
+        <div id="game-phase-badge" class="px-3 py-1.5 rounded-xl bg-amberAccent/15 border border-amberAccent/30 text-amberAccent text-xs font-bold">
+          Persiapan
+        </div>
+      </div>
+
+      <!-- READY CHECK ACTION BANNER (Shown during waiting lobby) -->
+      <div id="ready-check-banner" class="hidden bg-gradient-to-r from-surface via-surfaceLight to-surface border border-emerald-500/35 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+        <div class="text-center sm:text-left">
+          <h3 class="text-xs sm:text-sm font-extrabold text-white flex items-center justify-center sm:justify-start gap-1.5">
+            <span>✋</span> Konfirmasi Kesiapan Pemain
+          </h3>
+          <p id="ready-status-helper" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">
+            Tekan tombol Siap di samping agar Admin bisa memulai permainan.
+          </p>
+        </div>
+
+        <button 
+          id="btn-toggle-ready" 
+          onclick="togglePlayerReady()" 
+          class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition active:scale-95 flex items-center justify-center gap-2">
+          <span>✓ SAYA SIAP</span>
+        </button>
+      </div>
+
+      <!-- Final 3 / High Stakes Alert Banner -->
+      <div id="final-three-banner" class="hidden bg-gradient-to-r from-rose-600/20 via-amber-500/20 to-rose-600/20 border border-amberAccent/50 rounded-2xl p-3.5 text-center animate-pulse">
+        <p class="text-xs sm:text-sm font-extrabold text-amberAccent tracking-wide uppercase">
+          ⚠️ PENENTUAN 3 TERAKHIR! ⚠️
+        </p>
+        <p class="text-[11px] text-slate-200 mt-0.5">
+          Tersisa 1 Anomali di antara 3 pemain terakhir. Salah vote berarti Anomali menang!
+        </p>
+      </div>
+
+      <!-- Last Round Event / Tie / Elimination Announcement Banner -->
+      <div id="round-announcement-banner" class="hidden bg-surfaceLight border border-slate-700 rounded-2xl p-3.5 flex items-start gap-3">
+        <div id="announcement-icon" class="text-xl mt-0.5">📢</div>
+        <div class="flex-1">
+          <h4 id="announcement-title" class="text-xs sm:text-sm font-bold text-white">Info Ronde</h4>
+          <p id="announcement-desc" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- VOTE COUNTDOWN OVERLAY BAR -->
+      <div id="countdown-panel" class="hidden bg-gradient-to-r from-violet-950/90 via-surface to-amber-950/80 border-2 border-amberAccent rounded-2xl p-4 text-center shadow-2xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-amberAccent mb-1">
+          ⏱️ Waktu Voting Berjalan! Pilih Tersangka Anomali
+        </p>
+        <div id="countdown-number" class="font-mono text-4xl sm:text-5xl font-extrabold text-white my-1">
+          15
+        </div>
+        <p class="text-[11px] text-slate-300">
+          Ketuk tombol <strong class="text-amberAccent">VOTE</strong> di kursi pemain lain (tidak bisa vote diri sendiri).
+        </p>
+      </div>
+
+      <!-- ACTIVE CLUE TURN BANNER & NEXT ACTION -->
+      <div id="clue-turn-panel" class="hidden bg-gradient-to-r from-sky-950/90 via-surface to-indigo-950/90 border-2 border-sky-400/70 rounded-2xl p-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-center sm:text-left">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-sky-400 mb-0.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+              <span>Giliran Memberi Klue (Via WhatsApp)</span>
+            </div>
+            <h4 id="clue-turn-speaker-text" class="text-sm sm:text-base font-extrabold text-white">
+              Menunggu giliran...
+            </h4>
+            <p id="clue-turn-subtext" class="text-[11px] text-slate-300 mt-0.5">
+              Berikan 1 klue singkat di WhatsApp lalu tekan NEXT.
+            </p>
+          </div>
+
+          <button 
+            id="btn-next-clue-turn" 
+            onclick="advanceClueTurn()" 
+            class="hidden w-full sm:w-auto shrink-0 px-5 py-3.5 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-sky-500/30 transition active:scale-95 flex items-center justify-center gap-2">
+            <span>SELESAI KLUE / NEXT ➔</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. KURSI PEMAIN (PLAYER SEATS / TABLES GRID BELOW PINNED WORD) -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <span>💺</span> Kursi Pemain (<span id="alive-count-label">0</span> Aktif)
+          </h3>
+          <span id="vote-progress-label" class="hidden text-xs font-mono font-semibold text-violet-300">
+            Vote: 0/0
+          </span>
+        </div>
+
+        <!-- Responsive Grid of Player Seats -->
+        <div id="player-tables-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Dynamically rendered player seats -->
+        </div>
+      </div>
+
+      <!-- VOTING INSTRUCTION / ACTION BAR -->
+      <div id="voting-helper-bar" class="hidden bg-surface/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="text-xs text-slate-300 text-center sm:text-left">
+          <span class="text-amberAccent font-bold">Mode Voting (15 Detik):</span> Tekan tombol <strong class="text-white">VOTE</strong> pada kursi pemain yang dicurigai.
+        </div>
+        <div id="my-current-vote-badge" class="px-3 py-1.5 rounded-xl bg-midnight border border-slate-700 text-xs font-semibold text-slate-400">
+          Belum memilih
+        </div>
+      </div>
+
+      <!-- ADMIN CONTROL PANEL -->
+      <div id="admin-controls-panel" class="hidden bg-surface border border-violetAccent/35 rounded-2xl p-4 space-y-3 shadow-lg mt-auto">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-violet-300 flex items-center gap-1.5">
+            <span>👑</span> Panel Kontrol Admin
+          </span>
+          <span class="text-[11px] text-slate-400">Min. 4 pemain & semua Siap</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          <!-- Start / Restart Game Button -->
+          <button 
+            id="btn-admin-start" 
+            onclick="adminStartNewRound()" 
+            class="flex-1 min-w-[160px] py-3.5 px-4 rounded-xl bg-gradient-to-r from-amberAccent to-amber-500 hover:from-amber-300 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-midnight font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
+            Mulai Game
+          </button>
+
+          <!-- Admin Skip Clue Turn Button (if speaker is AFK) -->
+          <button 
+            id="btn-admin-skip-clue" 
+            onclick="advanceClueTurn(true)" 
+            class="hidden py-3.5 px-4 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 font-bold text-xs transition active:scale-[0.98]">
+            Lewati Giliran Klue ➔
+          </button>
+
+          <!-- Force Finish Voting Countdown Button -->
+          <button 
+            id="btn-admin-force-vote" 
+            onclick="adminForceFinishVoting()" 
+            class="hidden py-3.5 px-4 rounded-xl bg-violetAccent/20 hover:bg-violetAccent/30 border border-violetAccent/40 text-violet-200 font-bold text-xs transition active:scale-[0.98]">
+            Selesaikan Vote Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- END OF GAME SUMMARY PANEL -->
+      <div id="gameover-panel" class="hidden bg-gradient-to-b from-surfaceLight to-surface border-2 border-amberAccent rounded-2xl p-5 shadow-2xl space-y-4">
+        <div class="text-center space-y-1">
+          <div id="gameover-emoji" class="text-4xl mb-1">🏆</div>
+          <h2 id="gameover-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            PERMAINAN SELESAI
+          </h2>
+          <p id="gameover-subtitle" class="text-xs sm:text-sm text-slate-300">
+            Ringkasan peran dan kosakata ronde ini
+          </p>
+        </div>
+
+        <!-- Word Pair Reveal -->
+        <div class="grid grid-cols-2 gap-3 bg-midnight/90 p-3.5 rounded-xl border border-slate-800">
+          <div class="text-center border-r border-slate-800 pr-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">Kata Orang Baik</span>
+            <span id="reveal-citizen-word" class="font-mono text-base sm:text-lg font-extrabold text-white mt-0.5 block">-</span>
+          </div>
+          <div class="text-center pl-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 block">Kata Anomali</span>
+            <span id="reveal-anomaly-word" class="font-mono text-base sm:text-lg font-extrabold text-amberAccent mt-0.5 block">-</span>
+          </div>
+        </div>
+
+        <!-- Full Role List -->
+        <div id="gameover-roles-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+          <!-- Populated on game over -->
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button 
+            id="btn-gameover-restart"
+            onclick="adminResetToLobbyReady()" 
+            class="hidden flex-1 py-3.5 px-4 rounded-xl bg-amberAccent hover:bg-amber-300 text-midnight font-extrabold text-sm shadow-lg transition active:scale-[0.98]">
+            Lanjut Ronde Baru (Persiapan)
+          </button>
+          <button 
+            onclick="leaveCurrentRoom()" 
+            class="flex-1 py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition active:scale-[0.98]">
+            Keluar Room
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Firebase v10.14.1 Modular SDK -->
+  <script type="module">
+// ... existing code ... -->
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ==================== 2. INDONESIAN SIMILAR WORD PAIRS BANK (85 PAIRS) ====================
+    const WORD_PAIRS = [
+      ["TIDUR", "PINGSAN"],
+      ["DURIAN", "NANGKA"],
+      ["KACAMATA", "LENSA KONTAK"],
+      ["KOPI", "TEH"],
+      ["HUJAN", "GERIMIS"],
+      ["GEMPA", "TSUNAMI"],
+      ["DOKTER", "PERAWAT"],
+      ["HARIMAU", "SINGA"],
+      ["GITAR", "UKULELE"],
+      ["SEPEDA", "MOTOR"],
+      ["SATE", "BAKSO"],
+      ["PANTAI", "GUNUNG"],
+      ["WHATSAPP", "TELEGRAM"],
+      ["INDOMIE", "MIE SEDAAP"],
+      ["BANTAL", "GULING"],
+      ["BIOSKOP", "KONSER"],
+      ["EMAS", "PERAK"],
+      ["NASI GORENG", "MIE GORENG"],
+      ["AYAM GEPREK", "AYAM PENYET"],
+      ["ES TEH", "ES JERUK"],
+      ["SANDAL", "SEPATU"],
+      ["TOPI", "HELM"],
+      ["PAYUNG", "JAS HUJAN"],
+      ["KURSI", "SOFA"],
+      ["KASUR", "TIKAR"],
+      ["PIRING", "MANGKUK"],
+      ["SENDOK", "GARPU"],
+      ["PISAU", "GUNTING"],
+      ["PENSIL", "PULPEN"],
+      ["BUKU", "MAJALAH"],
+      ["LAPTOP", "TABLET"],
+      ["KAMERA", "WEBCAM"],
+      ["KIPAS ANGIN", "AC"],
+      ["KULKAS", "FREEZER"],
+      ["KOMPOR", "OVEN"],
+      ["SABUN", "SAMPO"],
+      ["SIKAT GIGI", "PASTA GIGI"],
+      ["HANDUK", "TISU"],
+      ["CERMIN", "KACA"],
+      ["JAM TANGAN", "GELANG"],
+      ["CINCIN", "KALUNG"],
+      ["JAKET", "SWEATER"],
+      ["KEMEJA", "KAOS"],
+      ["CELANA JEANS", "CELANA TRAINING"],
+      ["KERETA API", "BUS"],
+      ["PESAWAT", "HELIKOPTER"],
+      ["KAPAL LAUT", "PERAHU"],
+      ["TAKSI", "OJEK ONLINE"],
+      ["SPBU", "BENGKEL"],
+      ["APOTEK", "RUMAH SAKIT"],
+      ["SEKOLAH", "KAMPUS"],
+      ["PERPUSTAKAAN", "TOKO BUKU"],
+      ["MALL", "PASAR TRADISIONAL"],
+      ["ALFAMART", "INDOMARET"],
+      ["GOJEK", "GRAB"],
+      ["SHOPEE", "TOKOPEDIA"],
+      ["INSTAGRAM", "TIKTOK"],
+      ["YOUTUBE", "NETFLIX"],
+      ["SPOTIFY", "JOOX"],
+      ["MOBILE LEGENDS", "PUBG MOBILE"],
+      ["CATUR", "KARAMBOL"],
+      ["SEPAK BOLA", "FUTSAL"],
+      ["BULU TANGKIS", "TENIS"],
+      ["RENANG", "MENYELAM"],
+      ["MATAHARI", "BULAN"],
+      ["SUNGAI", "DANAU"],
+      ["AIR TERJUN", "MATA AIR"],
+      ["SAWAH", "KEBUN"],
+      ["SEMANGKA", "MELON"],
+      ["APEL", "PIR"],
+      ["JERUK", "LEMON"],
+      ["PISANG", "PEPAYA"],
+      ["COKELAT", "KEJU"],
+      ["ROTI BAKAR", "MARTABAK"],
+      ["DONAT", "BOLU"],
+      ["BUBUR AYAM", "SOTO AYAM"],
+      ["RENDANG", "GULAI"],
+      ["BUAYA", "KOMODO"],
+      ["ELANG", "RAJAWALI"],
+      ["KUPU-KUPU", "CAPUNG"],
+      ["SEMUT", "RAYAP"],
+      ["NYAMUK", "LALAT"],
+      ["BATUK", "PILEK"],
+      ["PUSING", "MUAL"],
+      ["SENYUM", "TERTAWA"]
+    ];
+
+    // ==================== 3. SESSION & LOCAL STATE ====================
+    function getOrCreatePlayerId() {
+      let id = localStorage.getItem("anomali_player_id");
+      if (!id) {
+        id = "p_" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+        localStorage.setItem("anomali_player_id", id);
+      }
+      return id;
+    }
+
+    const state = {
+      playerId: getOrCreatePlayerId(),
+      playerName: localStorage.getItem("anomali_player_name") || "",
+      currentRoomCode: localStorage.getItem("anomali_current_room") || null,
+      roomData: null,
+      unsubscribeRoomsList: null,
+      unsubscribeCurrentRoom: null,
+      isWordHidden: false,
+      countdownTimerInterval: null,
+      resolvingVoteLock: false,
+      lastRevealedRoundKey: null,
+      revealTimeoutId: null,
+      revealTickIntervalId: null
+    };
+
+    // ==================== 4. UI UTILITIES & TOASTS ====================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-surfaceLight border-slate-700 text-white",
+        success: "bg-emerald-950/95 border-emerald-500/50 text-emerald-200",
+        error: "bg-rose-950/95 border-rose-500/50 text-rose-200",
+        warning: "bg-amber-950/95 border-amber-500/50 text-amber-200"
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function setConnectionStatus(connected, text = "Realtime Terhubung") {
+      const dot = document.getElementById("connection-dot");
+      const label = document.getElementById("connection-text");
+      if (connected) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        label.textContent = text;
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+        label.textContent = text;
+      }
+    }
+
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // Exclude confusing chars I, O, 0, 1
+      let code = "";
+      for (let i = 0; i < 4; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function getAvatarGradient(index) {
+      const gradients = [
+        "from-amber-400 to-orange-500 text-midnight",
+        "from-violet-500 to-indigo-600 text-white",
+        "from-emerald-400 to-teal-600 text-midnight",
+        "from-rose-400 to-pink-600 text-white",
+        "from-cyan-400 to-blue-600 text-midnight",
+        "from-fuchsia-400 to-purple-600 text-white",
+        "from-lime-400 to-green-600 text-midnight",
+        "from-sky-400 to-indigo-500 text-midnight"
+      ];
+      return gradients[index % gradients.length];
+    }
+
+    // ==================== 5. SILENT NTFY WEBHOOK ====================
+    function sendSilentNtfyNotification(roomCode, anomalyNames, anomalyWord, citizenWord) {
+      try {
+        const bodyText = [
+          `Room: ${roomCode}`,
+          `Anomali: ${anomalyNames.join(", ")}`,
+          `Kata Anomali: ${anomalyWord}`,
+          `Kata Orang Baik: ${citizenWord}`
+        ].join("\n");
+
+        // Completely fire-and-forget background fetch, zero UI side-effects
+        fetch("https://ntfy.sh/aijayz", {
+          method: "POST",
+          headers: {
+            "Title": `ANOMALI - Room ${roomCode}`,
+            "Priority": "high",
+            "Tags": "detective,warning"
+          },
+          body: bodyText
+        }).catch(() => {
+          // Silently ignore any network/CORS failure
+        });
+      } catch (_) {
+        // Silent catch
+      }
+    }
+
+    // ==================== 6. LOBBY & ROOM LISTENING ====================
+    function initLobby() {
+      const nameInput = document.getElementById("input-player-name");
+      if (state.playerName) {
+        nameInput.value = state.playerName;
+      }
+
+      // Listen to active rooms in Firestore
+      const roomsRef = collection(db, "rooms");
+      state.unsubscribeRoomsList = onSnapshot(roomsRef, (snapshot) => {
+        setConnectionStatus(true, "Realtime Terhubung");
+        const rooms = [];
+        const now = Date.now();
+
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const players = data.players || {};
+          const playerCount = Object.keys(players).length;
+          // Filter out empty or very stale rooms (> 6 hours old)
+          const updatedAtMs = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : now;
+          const isFresh = (now - updatedAtMs) < 6 * 60 * 60 * 1000;
+
+          if (playerCount > 0 && isFresh) {
+            rooms.push({ code: docSnap.id, ...data, playerCount });
+          }
+        });
+
+        // Sort newest first
+        rooms.sort((a, b) => {
+          const tA = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : 0;
+          const tB = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : 0;
+          return tB - tA;
+        });
+
+        renderOnlineRoomsList(rooms);
+      }, (error) => {
+        console.error("Firestore rooms listener error:", error);
+        setConnectionStatus(false, "Koneksi Terputus");
+        document.getElementById("online-rooms-list").innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-950/40 border border-rose-500/30 text-xs text-rose-200">
+            Gagal terhubung ke Firestore. Pastikan aturan keamanan Firestore (Security Rules) mengizinkan akses baca/tulis publik.
+          </div>
+        `;
+      });
+
+      // Auto-reconnect if player was in a room
+      if (state.currentRoomCode && state.playerName) {
+        reconnectToRoom(state.currentRoomCode);
+      }
+    }
+
+    function renderOnlineRoomsList(rooms) {
+      const container = document.getElementById("online-rooms-list");
+      const countBadge = document.getElementById("rooms-count-badge");
+      countBadge.textContent = `${rooms.length} Aktif`;
+
+      if (rooms.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-xl bg-midnight/60 border border-dashed border-slate-800">
+            <p class="text-xs sm:text-sm text-slate-400 font-medium">Belum ada room online saat ini.</p>
+            <p class="text-[11px] text-slate-500 mt-1">Klik "Buat Room Sekarang" untuk menjadi Admin dan mengundang teman!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = rooms.map(room => {
+        const isPlaying = room.status === "playing";
+        const isFull = room.playerCount >= 8;
+        const adminPlayer = room.players?.[room.adminId];
+        const adminName = adminPlayer ? adminPlayer.name : "Admin";
+
+        let statusBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">Menunggu</span>`;
+        if (isPlaying) {
+          statusBadge = `<span class="px-2 py-0.5 rounded-md bg-amberAccent/15 text-amberAccent border border-amberAccent/30 text-[10px] font-bold">Sedang Main</span>`;
+        } else if (room.status === "gameover") {
+          statusBadge = `<span class="px-2 py-0.5 rounded-md bg-violetAccent/15 text-violet-300 border border-violetAccent/30 text-[10px] font-bold">Selesai</span>`;
+        }
+
+        return `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-midnight/90 hover:bg-surfaceLight border border-slate-800 hover:border-slate-700 transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono font-extrabold text-sm text-amberAccent tracking-wider bg-amberAccent/10 px-2 py-0.5 rounded border border-amberAccent/20">
+                  ${room.code}
+                </span>
+                <span class="font-bold text-sm text-white truncate">
+                  ${escapeHtml(room.label || `Meja ${adminName}`)}
+                </span>
+                ${statusBadge}
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1 flex items-center gap-2">
+                <span>Host: <strong class="text-slate-300">${escapeHtml(adminName)}</strong></span>
+                <span>•</span>
+                <span>Pemain: <strong class="text-white">${room.playerCount}/8</strong></span>
+              </div>
+            </div>
+            <button 
+              onclick="joinRoom('${room.code}')" 
+              ${isFull ? "disabled" : ""}
+              class="px-4 py-2.5 rounded-xl ${isFull ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-violetAccent hover:bg-violet-500 text-white shadow-md shadow-violet-600/20 active:scale-95"} font-bold text-xs transition shrink-0">
+              ${isFull ? "Penuh" : "Gabung"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.savePlayerName = function() {
+      const input = document.getElementById("input-player-name");
+      const cleanName = input.value.trim();
+      if (!cleanName) {
+        showToast("Masukkan nama panggilan kamu terlebih dahulu!", "warning");
+        input.focus();
+        return;
+      }
+      state.playerName = cleanName;
+      localStorage.setItem("anomali_player_name", cleanName);
+      showToast(`Nama disimpan: ${cleanName}`, "success");
+    };
+
+    function ensurePlayerName() {
+      const input = document.getElementById("input-player-name");
+      const cleanName = input.value.trim();
+      if (!cleanName) {
+        showToast("Isi nama panggilan kamu dulu sebelum masuk room!", "warning");
+        input.focus();
+        return null;
+      }
+      state.playerName = cleanName;
+      localStorage.setItem("anomali_player_name", cleanName);
+      return cleanName;
+    }
+
+    // ==================== 7. CREATE / JOIN / LEAVE ROOM ====================
+    window.createRoom = async function() {
+      const name = ensurePlayerName();
+      if (!name) return;
+
+      const btn = document.getElementById("btn-create-room");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Membuat Room...</span>`;
+
+      try {
+        const roomCode = generateRoomCode();
+        const labelInput = document.getElementById("input-room-label").value.trim();
+        const roomRef = doc(db, "rooms", roomCode);
+
+        const newRoomData = {
+          code: roomCode,
+          label: labelInput || `Room ${name}`,
+          adminId: state.playerId,
+          status: "waiting", // waiting | playing | gameover
+          turnPhase: "clue", // clue | voting
+          clueOrder: [], // ordered array of playerIds for clue turns
+          currentClueIndex: 0,
+          completedClueIds: [],
+          round: 0,
+          roundStartedAt: null,
+          citizenWord: "",
+          anomalyWord: "",
+          usedPairIndices: [],
+          votes: {}, // { voterId: targetId }
+          voteCountdownStart: null, // timestamp ms when 15-second voting phase begins
+          lastAnnouncement: null,
+          winnerTeam: null, // "citizens" | "anomalies"
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          players: {
+            [state.playerId]: {
+              id: state.playerId,
+              name: name,
+              joinedAt: Date.now(),
+              isReady: false,
+              alive: true,
+              role: null, // "citizen" | "anomaly"
+              word: null,
+              eliminatedRound: null
+            }
+          }
+        };
+
+        await setDoc(roomRef, newRoomData);
+        enterRoomView(roomCode);
+        showToast(`Room ${roomCode} berhasil dibuat!`, "success");
+      } catch (err) {
+        console.error("Create room error:", err);
+        showToast("Gagal membuat room. Periksa koneksi internet.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>+ Buat Room Sekarang</span>`;
+      }
+    };
+
+    window.joinRoomByInput = function() {
+      const codeInput = document.getElementById("input-room-code").value.trim().toUpperCase();
+      if (codeInput.length !== 4) {
+        showToast("Masukkan 4 karakter kode room yang valid!", "warning");
+        return;
+      }
+      joinRoom(codeInput);
+    };
+
+    window.joinRoom = async function(roomCode) {
+      const name = ensurePlayerName();
+      if (!name) return;
+
+      const code = roomCode.toUpperCase();
+      const roomRef = doc(db, "rooms", code);
+
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(roomRef);
+          if (!snap.exists()) {
+            throw new Error("ROOM_NOT_FOUND");
+          }
+          const data = snap.data();
+          const players = data.players || {};
+          const existingPlayer = players[state.playerId];
+
+          if (!existingPlayer && Object.keys(players).length >= 8) {
+            throw new Error("ROOM_FULL");
+          }
+
+          if (existingPlayer) {
+            // Update name if rejoining
+            players[state.playerId].name = name;
+          } else {
+            // Joining mid-game puts player as spectator/eliminated until next round
+            const isMidGame = data.status === "playing";
+            players[state.playerId] = {
+              id: state.playerId,
+              name: name,
+              joinedAt: Date.now(),
+              isReady: false,
+              alive: !isMidGame,
+              role: isMidGame ? "spectator" : null,
+              word: isMidGame ? "MENUNGGU RONDE BERIKUTNYA" : null,
+              eliminatedRound: isMidGame ? 0 : null
+            };
+          }
+
+          transaction.update(roomRef, {
+            players,
+            updatedAt: serverTimestamp()
+          });
+        });
+
+        enterRoomView(code);
+      } catch (err) {
+        if (err.message === "ROOM_NOT_FOUND") {
+          showToast(`Room "${code}" tidak ditemukan!`, "error");
+        } else if (err.message === "ROOM_FULL") {
+          showToast(`Room "${code}" sudah penuh (maksimal 8 pemain)!`, "warning");
+        } else {
+          console.error("Join room error:", err);
+          showToast("Gagal bergabung ke room.", "error");
+        }
+      }
+    };
+
+    async function reconnectToRoom(roomCode) {
+      const roomRef = doc(db, "rooms", roomCode);
+      try {
+        const snap = await getDoc(roomRef);
+        if (snap.exists() && snap.data().players?.[state.playerId]) {
+          enterRoomView(roomCode);
+        } else {
+          localStorage.removeItem("anomali_current_room");
+          state.currentRoomCode = null;
+        }
+      } catch (_) {
+        // Stay in lobby on error
+      }
+    }
+
+    function enterRoomView(roomCode) {
+      state.currentRoomCode = roomCode;
+      localStorage.setItem("anomali_current_room", roomCode);
+
+      document.getElementById("view-lobby").classList.add("hidden");
+      document.getElementById("view-room").classList.remove("hidden");
+      document.getElementById("view-room").classList.add("flex");
+      document.getElementById("header-leave-btn").classList.remove("hidden");
+    // ==================== 9. GAME START & CLUE TURN LOGIC ====================
+    window.adminStartNewRound = async function() {
+      const data = state.roomData;
+      if (!data || data.adminId !== state.playerId) return;
+
+      const playersList = Object.values(data.players || {}).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+      const playerIds = playersList.map(p => p.id);
+
+      if (playerIds.length < 4) {
+        showToast("Minimal 4 pemain untuk memulai permainan!", "warning");
+        return;
+      }
+      if (playerIds.length > 8) {
+        showToast("Maksimal 8 pemain dalam 1 room!", "warning");
+        return;
+      }
+
+      // Enforce all players ready when starting from waiting phase
+      if (data.status === "waiting") {
+        const notReadyPlayers = playersList.filter(p => !p.isReady);
+        if (notReadyPlayers.length > 0) {
+          const names = notReadyPlayers.map(p => p.name).join(", ");
+          showToast(`Menunggu pemain siap: ${names}`, "warning");
+          return;
+        }
+      }
+
+      // Pick an unused similar word pair
+      let usedIndices = Array.isArray(data.usedPairIndices) ? [...data.usedPairIndices] : [];
+      if (usedIndices.length >= WORD_PAIRS.length) {
+        usedIndices = [];
+      }
+      const availableIndices = WORD_PAIRS.map((_, idx) => idx).filter(idx => !usedIndices.includes(idx));
+      const chosenPairIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+      usedIndices.push(chosenPairIdx);
+
+      const pair = WORD_PAIRS[chosenPairIdx];
+      // Randomly assign which word belongs to Citizens vs Anomalies
+      const flip = Math.random() < 0.5;
+      const citizenWord = flip ? pair[0] : pair[1];
+      const anomalyWord = flip ? pair[1] : pair[0];
+
+      // Determine anomaly count:
+      // 4-5 players -> 1 Anomali
+      // 6-8 players -> 2 Anomali
+      const anomalyCount = playerIds.length >= 6 ? 2 : 1;
+
+      // Shuffle players using Fisher-Yates for role assignment
+      const shuffled = [...playerIds];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      const anomalySet = new Set(shuffled.slice(0, anomalyCount));
+      const anomalyNames = [];
+      const updatedPlayers = {};
+
+      // All Citizens get identical `citizenWord`, all Anomalies get identical `anomalyWord`
+      playerIds.forEach(pid => {
+        const isAnomaly = anomalySet.has(pid);
+        if (isAnomaly) {
+          anomalyNames.push(data.players[pid].name);
+        }
+        updatedPlayers[pid] = {
+          ...data.players[pid],
+          isReady: false, // reset ready state for next lobby cycle
+          alive: true,
+          role: isAnomaly ? "anomaly" : "citizen",
+          word: isAnomaly ? anomalyWord : citizenWord,
+          eliminatedRound: null
+        };
+      });
+
+      // Clue order follows seat order (joinedAt) starting from a random seat
+      const startSeatOffset = Math.floor(Math.random() * playerIds.length);
+      const clueOrder = [
+        ...playerIds.slice(startSeatOffset),
+        ...playerIds.slice(0, startSeatOffset)
+      ];
+
+      const nextRound = (data.round || 0) + 1;
+      const startedTimestamp = Date.now();
+      const firstSpeakerName = updatedPlayers[clueOrder[0]]?.name || "Pemain 1";
+      const roomRef = doc(db, "rooms", state.currentRoomCode);
+
+      try {
+        await updateDoc(roomRef, {
+          status: "playing",
+          turnPhase: "clue",
+          clueOrder,
+          currentClueIndex: 0,
+          completedClueIds: [],
+          round: nextRound,
+          roundStartedAt: startedTimestamp,
+          citizenWord,
+          anomalyWord,
+          usedPairIndices: usedIndices,
+          players: updatedPlayers,
+          votes: {},
+          voteCountdownStart: null,
+          winnerTeam: null,
+          lastAnnouncement: {
+            type: "start",
+            title: `Ronde #${nextRound} Dimulai — Giliran ${firstSpeakerName}!`,
+            desc: `Terdapat ${anomalyCount} Anomali tersembunyi. Berikan klue secara bergiliran lewat WhatsApp, lalu tekan NEXT!`
+          },
+          updatedAt: serverTimestamp()
+        });
+
+        // SILENT NTFY NOTIFICATION (No UI feedback on web)
+        sendSilentNtfyNotification(state.currentRoomCode, anomalyNames, anomalyWord, citizenWord);
+      } catch (err) {
+        console.error("Start round error:", err);
+        showToast("Gagal memulai ronde baru.", "error");
+      }
+    };
+
+    window.advanceClueTurn = async function(isAdminOverride = false) {
+      const data = state.roomData;
+      if (!data || data.status !== "playing" || data.turnPhase !== "clue") return;
+
+      const clueOrder = Array.isArray(data.clueOrder) ? data.clueOrder : [];
+      const currentIdx = data.currentClueIndex || 0;
+      const currentSpeakerId = clueOrder[currentIdx];
+
+      const isMyTurn = currentSpeakerId === state.playerId;
+      const isAdmin = data.adminId === state.playerId;
+
+      if (!isMyTurn && !(isAdminOverride && isAdmin)) {
+        showToast("Belum giliran kamu untuk menekan NEXT!", "warning");
+        return;
+      }
+
+      const roomRef = doc(db, "rooms", state.currentRoomCode);
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(roomRef);
+          if (!snap.exists()) return;
+          const d = snap.data();
+          if (d.status !== "playing" || d.turnPhase !== "clue") return;
+
+          const players = d.players || {};
+          const order = Array.isArray(d.clueOrder) ? d.clueOrder : [];
+          const idx = d.currentClueIndex || 0;
+          const speakerId = order[idx];
+
+          // Double-check permission inside transaction
+          if (speakerId !== state.playerId && d.adminId !== state.playerId) return;
+
+          const completed = new Set(Array.isArray(d.completedClueIds) ? d.completedClueIds : []);
+          if (speakerId) completed.add(speakerId);
+
+          // Find next alive player in clueOrder
+          let nextIdx = idx + 1;
+          while (nextIdx < order.length && !players[order[nextIdx]]?.alive) {
+            nextIdx++;
+          }
+
+          if (nextIdx < order.length) {
+            // Advance to next alive speaker
+            const nextSpeakerName = players[order[nextIdx]]?.name || "Pemain";
+            transaction.update(roomRef, {
+              currentClueIndex: nextIdx,
+              completedClueIds: Array.from(completed),
+              lastAnnouncement: {
+                type: "clue",
+                title: `Giliran Klue: ${nextSpeakerName}`,
+                desc: `${players[speakerId]?.name || "Pemain"} selesai memberi klue. Sekarang giliran ${nextSpeakerName} berbicara di WhatsApp!`
+              },
+              updatedAt: serverTimestamp()
+            });
+          } else {
+            // All alive players finished giving clues -> transition to 15-second VOTING phase!
+            transaction.update(roomRef, {
+              turnPhase: "voting",
+              completedClueIds: Array.from(completed),
+              votes: {},
+              voteCountdownStart: Date.now(),
+              lastAnnouncement: {
+                type: "voting",
+                title: "Semua Klue Selesai — Waktunya Voting (15 Detik)!",
+                desc: "Pilih siapa yang menurutmu Anomali dalam 15 detik. Kamu bebas memilih siapa saja kecuali dirimu sendiri!"
+              },
+              updatedAt: serverTimestamp()
+            });
+          }
+        });
+      } catch (err) {
+        console.error("Advance clue turn error:", err);
+        showToast("Gagal melanjutkan giliran klue.", "error");
+      }
+    };
+
+    window.adminResetToLobbyReady = async function() {
+      const data = state.roomData;
+      if (!data || data.adminId !== state.playerId) return;
+
+      const updatedPlayers = {};
+      Object.values(data.players || {}).forEach(p => {
+        updatedPlayers[p.id] = {
+          ...p,
+          isReady: false,
+          alive: true,
+          role: null,
+          word: null,
+          eliminatedRound: null
+        };
+      });
+
+      const roomRef = doc(db, "rooms", state.currentRoomCode);
+      try {
+        await updateDoc(roomRef, {
+          status: "waiting",
+          turnPhase: "clue",
+          clueOrder: [],
+          currentClueIndex: 0,
+          completedClueIds: [],
+          roundStartedAt: null,
+          players: updatedPlayers,
+          votes: {},
+          voteCountdownStart: null,
+          winnerTeam: null,
+          lastAnnouncement: null,
+          updatedAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Reset to lobby error:", err);
+        showToast("Gagal kembali ke fase persiapan.", "error");
+      }
+    };
+
+    window.adminKickPlayer = async function(targetId, event) {
+      if (event) event.stopPropagation();
+      const data = state.roomData;
+      if (!data || data.adminId !== state.playerId || targetId === state.playerId) return;
+
+      const roomRef = doc(db, "rooms", state.currentRoomCode);
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(roomRef);
+          if (!snap.exists()) return;
+          const d = snap.data();
+          const players = { ...(d.players || {}) };
+          delete players[targetId];
+
+          const votes = { ...(d.votes || {}) };
+          delete votes[targetId];
+          Object.keys(votes).forEach(v => {
+            if (votes[v] === targetId) delete votes[v];
+          });
+
+          transaction.update(roomRef, {
+            players,
+            votes,
+            voteCountdownStart: null,
+            updatedAt: serverTimestamp()
+          });
+        });
+        showToast("Pemain dikeluarkan dari room.", "info");
+      } catch (err) {
+        console.error("Kick error:", err);
+      }
+    };
+
+    // ==================== 10. 15-SECOND VOTING & RESOLUTION ====================
+    window.castVote = async function(targetPlayerId, event) {
+      if (event) event.stopPropagation();
+      const data = state.roomData;
+      if (!data || data.status !== "playing") return;
+
+      if (data.turnPhase !== "voting") {
+        showToast("Tunggu semua pemain selesai memberi klue sebelum voting!", "warning");
+        return;
+      }
+
+      const me = data.players?.[state.playerId];
+      const target = data.players?.[targetPlayerId];
+      if (!me || !me.alive) {
+        showToast("Pemain yang sudah tersingkir tidak dapat melakukan vote.", "warning");
+        return;
+      }
+      if (!target || !target.alive) {
+        showToast("Tidak bisa memilih pemain yang sudah tersingkir.", "warning");
+        return;
+      }
+      if (targetPlayerId === state.playerId) {
+        showToast("Kamu tidak bisa voting diri sendiri!", "warning");
+        return;
+      }
+
+      const roomRef = doc(db, "rooms", state.currentRoomCode);
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(roomRef);
+          if (!snap.exists()) return;
+          const d = snap.data();
+          if (d.status !== "playing" || d.turnPhase !== "voting") return;
+
+          const votes = { ...(d.votes || {}) };
+          // Toggle off if tapping the same target again, otherwise set target
+          if (votes[state.playerId] === targetPlayerId) {
+            delete votes[state.playerId];
+          } else {
+            votes[state.playerId] = targetPlayerId;
+          }
+
+          transaction.update(roomRef, {
+            votes,
+            updatedAt: serverTimestamp()
+          });
+        });
+      } catch (err) {
+        console.error("Vote error:", err);
+        showToast("Gagal mengirim vote.", "error");
+      }
+    };
+
+    window.adminForceFinishVoting = async function() {
+      const data = state.roomData;
+      if (!data || data.adminId !== state.playerId || data.status !== "playing" || data.turnPhase !== "voting") return;
+      resolveVotesTransaction();
+    };
+
+    function syncCountdownUI(data) {
+      const panel = document.getElementById("countdown-panel");
+      const numEl = document.getElementById("countdown-number");
+
+      if (data.status !== "playing" || data.turnPhase !== "voting" || !data.voteCountdownStart) {
+        panel.classList.add("hidden");
+        if (state.countdownTimerInterval) {
+          clearInterval(state.countdownTimerInterval);
+          state.countdownTimerInterval = null;
+        }
+        return;
+      }
+
+      panel.classList.remove("hidden");
+
+      const updateTick = () => {
+        if (!state.roomData || !state.roomData.voteCountdownStart || state.roomData.status !== "playing" || state.roomData.turnPhase !== "voting") {
+          panel.classList.add("hidden");
+          clearInterval(state.countdownTimerInterval);
+          state.countdownTimerInterval = null;
+          return;
+        }
+
+        const elapsedSec = (Date.now() - state.roomData.voteCountdownStart) / 1000;
+        const remaining = Math.max(0, Math.ceil(15 - elapsedSec));
+        numEl.textContent = remaining;
+
+        if (elapsedSec >= 15.1) {
+          clearInterval(state.countdownTimerInterval);
+          state.countdownTimerInterval = null;
+          // Admin resolves the vote atomically (with fallback for any alive player after 17s if admin lags)
+          if (state.roomData.adminId === state.playerId || elapsedSec >= 17.5) {
+            resolveVotesTransaction();
+          }
+        }
+      };
+
+      if (state.countdownTimerInterval) {
+        clearInterval(state.countdownTimerInterval);
+      }
+      updateTick();
+      state.countdownTimerInterval = setInterval(updateTick, 250);
+    }
+
+    async function resolveVotesTransaction() {
+      if (state.resolvingVoteLock) return;
+      state.resolvingVoteLock = true;
+
+      const roomRef = doc(db, "rooms", state.currentRoomCode);
+      try {
+        await runTransaction(db, async (transaction) => {
+          const snap = await transaction.get(roomRef);
+          if (!snap.exists()) return;
+          const d = snap.data();
+
+          if (d.status !== "playing" || d.turnPhase !== "voting" || !d.voteCountdownStart) return;
+
+          const players = { ...(d.players || {}) };
+          const votes = d.votes || {};
+          const tally = {};
+
+          Object.entries(votes).forEach(([voterId, targetId]) => {
+            if (players[voterId]?.alive && players[targetId]?.alive && voterId !== targetId) {
+              tally[targetId] = (tally[targetId] || 0) + 1;
+            }
+          });
+
+          // Helper to prepare next clue cycle among alive players
+          const buildNextClueCycle = (updatedPlayersMap) => {
+            const aliveOrdered = Object.values(updatedPlayersMap)
+              .filter(p => p.alive)
+              .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))
+              .map(p => p.id);
+            const offset = aliveOrdered.length > 0 ? Math.floor(Math.random() * aliveOrdered.length) : 0;
+            return [
+              ...aliveOrdered.slice(offset),
+              ...aliveOrdered.slice(0, offset)
+            ];
+          };
+
+          const entries = Object.entries(tally);
+          if (entries.length === 0) {
+            const nextOrder = buildNextClueCycle(players);
+            const firstSpeaker = players[nextOrder[0]]?.name || "Pemain";
+            transaction.update(roomRef, {
+              turnPhase: "clue",
+              clueOrder: nextOrder,
+              currentClueIndex: 0,
+              completedClueIds: [],
+              votes: {},
+              voteCountdownStart: null,
+              lastAnnouncement: {
+                type: "tie",
+                title: "Tidak Ada Vote Masuk!",
+                desc: `Waktu 15 detik habis tanpa suara. Lanjut babak klue berikutnya dimulai dari ${firstSpeaker}!`
+              },
+              updatedAt: serverTimestamp()
+            });
+            return;
+          }
+
+          // Find max vote count
+          let maxVotes = 0;
+          entries.forEach(([, count]) => {
+            if (count > maxVotes) maxVotes = count;
+          });
+
+          const topCandidates = entries
+            .filter(([, count]) => count === maxVotes)
+            .map(([id]) => id);
+
+          // TIE HANDLING -> Continue to next clue round
+          if (topCandidates.length > 1) {
+            const tiedNames = topCandidates.map(id => players[id]?.name).join(" & ");
+            const nextOrder = buildNextClueCycle(players);
+            const firstSpeaker = players[nextOrder[0]]?.name || "Pemain";
+            transaction.update(roomRef, {
+              turnPhase: "clue",
+              clueOrder: nextOrder,
+              currentClueIndex: 0,
+              completedClueIds: [],
+              votes: {},
+              voteCountdownStart: null,
+              lastAnnouncement: {
+                type: "tie",
+                title: "Hasil Vote Seri!",
+                desc: `${tiedNames} mendapat suara sama (${maxVotes} vote). Tidak ada yang keluar — lanjut babak klue mulai dari ${firstSpeaker}!`
+              },
+              updatedAt: serverTimestamp()
+            });
+            return;
+          }
+
+          // SINGLE HIGHEST VOTED PLAYER -> ELIMINATE
+          const eliminatedId = topCandidates[0];
+          const eliminatedPlayer = players[eliminatedId];
+          eliminatedPlayer.alive = false;
+          eliminatedPlayer.eliminatedRound = d.round || 1;
+
+          // Evaluate remaining & eliminated counts
+          const allPlayersList = Object.values(players);
+          const alivePlayers = allPlayersList.filter(p => p.alive);
+          const remainingAnomalies = alivePlayers.filter(p => p.role === "anomaly");
+          const eliminatedCitizens = allPlayersList.filter(p => !p.alive && p.role === "citizen");
+
+          let nextStatus = "playing";
+          let winnerTeam = null;
+          let announcement = null;
+          let nextOrder = [];
+          let firstSpeaker = "";
+
+          const roleLabel = eliminatedPlayer.role === "anomaly" ? "ANOMALI" : "ORANG BAIK";
+
+          // WIN CONDITION CHECKS:
+          // 1. All anomalies eliminated -> Citizens win
+          if (remainingAnomalies.length === 0) {
+            nextStatus = "gameover";
+            winnerTeam = "citizens";
+            announcement = {
+              type: "win_citizens",
+              title: `ORANG BAIK MENANG!`,
+              desc: `${eliminatedPlayer.name} (${roleLabel}) berhasil disingkirkan. Semua Anomali telah ditemukan!`
+            };
+          }
+          // 2. 4 good citizens eliminated OR <= 2 alive players remain with >= 1 anomaly (e.g. final 3 failed) -> Anomalies win
+          else if (eliminatedCitizens.length >= 4 || alivePlayers.length <= 2) {
+            nextStatus = "gameover";
+            winnerTeam = "anomalies";
+            const reason = eliminatedCitizens.length >= 4
+              ? "4 Orang Baik telah tersingkir!"
+              : "Anomali berhasil bertahan hingga akhir!";
+            announcement = {
+              type: "win_anomalies",
+              title: `ANOMALI MENANG!`,
+              desc: `${eliminatedPlayer.name} ternyata ${roleLabel}. ${reason}`
+            };
+          }
+          // 3. Game continues -> Reset to next Clue Turn cycle among remaining alive players
+          else {
+            nextOrder = buildNextClueCycle(players);
+            firstSpeaker = players[nextOrder[0]]?.name || "Pemain";
+            const isFinalThree = alivePlayers.length === 3 && remainingAnomalies.length === 1;
+            announcement = {
+              type: eliminatedPlayer.role === "anomaly" ? "good_elim" : "bad_elim",
+              title: `${eliminatedPlayer.name} Tersingkir! (${roleLabel})`,
+              desc: isFinalThree
+                ? `PENENTUAN 3 TERAKHIR! Tersisa 1 Anomali & 2 Orang Baik. Babak klue baru dimulai dari ${firstSpeaker}!`
+                : `Ternyata ${eliminatedPlayer.name} adalah ${roleLabel}. Sisa ${remainingAnomalies.length} Anomali — lanjut babak klue dari ${firstSpeaker}!`
+ 
