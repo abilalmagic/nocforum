@@ -960,8 +960,7 @@
           `Anomali: ${anomalyNames.join(", ")}`,
           `Kata Anomali: ${anomalyWord}`,
           `Kata Orang Baik: ${citizenWord}`
-        ].join("
-");
+        ].join("\n");
 
         fetch("https://ntfy.sh/aijayz", {
           method: "POST",
