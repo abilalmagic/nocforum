@@ -189,7 +189,6 @@
 
   <!-- ==================== CHEERFUL CARTOON DETECTIVE ORNAMENTS ==================== -->
   <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-30 select-none" aria-hidden="true">
-    <!-- Magnifier -->
     <svg class="absolute -top-4 -left-4 w-32 h-32 text-amber-400 animate-float-slow" viewBox="0 0 120 120" fill="none">
       <circle cx="52" cy="52" r="32" stroke="#1E1B4B" stroke-width="6" fill="#FDE047"/>
       <circle cx="52" cy="52" r="22" fill="#E0F2FE"/>
@@ -197,27 +196,24 @@
       <rect x="74" y="74" width="34" height="14" rx="7" transform="rotate(45 74 74)" fill="#F43F5E" stroke="#1E1B4B" stroke-width="5"/>
     </svg>
 
-    <!-- Spy Glasses -->
     <svg class="absolute top-28 -right-6 w-36 h-24 text-sky-400 animate-float" viewBox="0 0 160 90" fill="none">
       <path d="M15 45C22 22 55 18 72 35C77 40 83 40 88 35C105 18 138 22 145 45C150 62 132 76 112 72C96 69 88 55 80 55C72 55 64 69 48 72C28 76 10 62 15 45Z" fill="#38BDF8" stroke="#1E1B4B" stroke-width="5"/>
       <circle cx="48" cy="46" r="13" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4"/>
       <circle cx="112" cy="46" r="13" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4"/>
     </svg>
 
-    <!-- Funny Detective Hat -->
     <svg class="absolute bottom-14 -left-5 w-32 h-32 animate-float" viewBox="0 0 120 120" fill="none">
       <ellipse cx="60" cy="76" rx="46" ry="14" fill="#FB923C" stroke="#1E1B4B" stroke-width="5"/>
       <path d="M30 74C30 46 44 34 60 34C76 34 90 46 90 74" fill="#FACC15" stroke="#1E1B4B" stroke-width="5"/>
       <rect x="30" y="62" width="60" height="10" fill="#8B5CF6" stroke="#1E1B4B" stroke-width="4"/>
     </svg>
 
-    <!-- Stars & Clues -->
     <svg class="absolute bottom-10 right-4 w-24 h-24 text-rose-400 animate-float-slow" viewBox="0 0 100 100" fill="none">
       <path d="M50 10L60 36L88 38L66 56L73 84L50 68L27 84L34 56L12 38L40 36L50 10Z" fill="#F43F5E" stroke="#1E1B4B" stroke-width="5" stroke-linejoin="round"/>
     </svg>
   </div>
 
-  <!-- Hidden Audio Sink Container for WebRTC Remote Voices -->
+  <!-- Remote Audio Sink Container for WebRTC Remote Voices -->
   <div id="remote-audio-container" class="hidden" aria-hidden="true"></div>
 
   <!-- ==================== POP-OUT MODAL: CARA BERMAIN & RULES ==================== -->
@@ -352,13 +348,11 @@
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- Pop-Out Rules Button (Always Accessible & Neat) -->
         <button onclick="openRulesModal()" title="Cara Bermain & Rules" class="btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-clueGold hover:bg-amber-300 text-[10px] sm:text-xs font-black text-inkNavy">
           <span>📖</span>
           <span>Rules</span>
         </button>
 
-        <!-- Global Voice Mic Status Pill -->
         <button id="voice-status-pill" onclick="handleVoicePillClick()" title="Status Mikrofon Suara" class="btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-100 text-[10px] font-black text-inkNavy">
           <span id="voice-pill-icon">🎙️</span>
           <span id="voice-pill-text" class="hidden sm:inline">Mic</span>
@@ -392,10 +386,9 @@
   <!-- ==================== MAIN CONTAINER ==================== -->
   <main class="relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 py-4 flex flex-col">
 
-    <!-- ==================== VIEW 1: DETECTIVE HQ (CLEAN & CHEERFUL LOBBY) ==================== -->
+    <!-- ==================== VIEW 1: DETECTIVE HQ ==================== -->
     <section id="view-lobby" class="space-y-4 flex-1 flex flex-col">
 
-      <!-- Agent Badge Input (Clean Top Card) -->
       <div class="bg-white card-toy rounded-3xl p-4 sm:p-5">
         <div class="flex items-center justify-between mb-2.5">
           <label for="input-player-name" class="text-xs font-black uppercase tracking-wider text-inkNavy flex items-center gap-1.5">
@@ -421,9 +414,7 @@
         </div>
       </div>
 
-      <!-- Create / Join Colorful Action Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <!-- Host Card -->
         <div class="bg-gradient-to-br from-violet-100 via-purple-50 to-white card-toy rounded-3xl p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2.5">
@@ -448,7 +439,6 @@
           </button>
         </div>
 
-        <!-- Join Card -->
         <div class="bg-gradient-to-br from-amber-100 via-yellow-50 to-white card-toy rounded-3xl p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2.5">
@@ -473,7 +463,6 @@
         </div>
       </div>
 
-      <!-- Live Rooms List (Always Visible, Auto-Cleaned) -->
       <div class="bg-white card-toy rounded-3xl p-4 flex-1 flex flex-col">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
@@ -497,7 +486,6 @@
     <!-- ==================== VIEW 2: INVESTIGATION ROOM ==================== -->
     <section id="view-room" class="hidden space-y-3 flex-1 flex-col">
 
-      <!-- 1. PINNED SECRET DOSSIER WORD (TOP STICKY) -->
       <div id="secret-word-container" class="hidden sticky top-[58px] z-20 bg-gradient-to-r from-amber-100 via-clueGold/60 to-amber-100 card-toy-sm rounded-2xl px-3.5 py-2.5 backdrop-blur-md">
         <div class="flex items-center justify-between gap-2.5">
           <div class="min-w-0 flex-1">
@@ -519,7 +507,6 @@
         </div>
       </div>
 
-      <!-- 2. COMPACT ROOM STATUS BAR -->
       <div class="bg-white card-toy-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <button onclick="copyRoomCode()" title="Salin Kode" class="btn-toy inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-clueGold font-mono font-black text-xs sm:text-sm text-inkNavy tracking-widest">
@@ -577,7 +564,6 @@
         </div>
       </div>
 
-      <!-- READY CHECK BAR (WAITING LOBBY ONLY) -->
       <div id="ready-check-banner" class="hidden bg-emerald-50 card-toy-sm rounded-2xl p-3.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <h3 class="text-xs sm:text-sm font-black text-inkNavy">Siap Investigasi?</h3>
@@ -592,14 +578,12 @@
         </button>
       </div>
 
-      <!-- FINAL 3 ALERT -->
       <div id="final-three-banner" class="hidden bg-rose-100 card-toy-sm rounded-2xl px-3.5 py-2.5 text-center animate-siren">
         <p class="text-xs font-black text-rose-700 uppercase tracking-wide">
           🚨 3 TERSANGKA TERSISA! SALAH TUDUH = ANOMALI MENANG!
         </p>
       </div>
 
-      <!-- COMPACT EVENT TICKER -->
       <div id="round-announcement-banner" class="hidden bg-amber-50 card-toy-sm rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
         <span id="announcement-icon" class="text-lg shrink-0">🔎</span>
         <div class="min-w-0 flex-1">
@@ -608,7 +592,6 @@
         </div>
       </div>
 
-      <!-- 3. INTERROGATION / CLUE TURN PANEL WITH AUTO COUNTDOWN -->
       <div id="clue-turn-panel" class="hidden bg-gradient-to-r from-sky-100 via-white to-cyan-100 card-toy rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -644,7 +627,6 @@
         </div>
       </div>
 
-      <!-- 4. ACCUSATION / VOTING PANEL -->
       <div id="countdown-panel" class="hidden bg-gradient-to-r from-rose-100 via-white to-amber-100 card-toy rounded-2xl p-3.5 text-center space-y-2 animate-siren">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-left">
@@ -667,7 +649,6 @@
         </div>
       </div>
 
-      <!-- 5. SUSPECT LINEUP GRID (KURSI PEMAIN) -->
       <div class="space-y-2 pt-0.5">
         <div class="flex items-center justify-between px-1">
           <h3 class="text-xs font-black uppercase tracking-wider text-inkNavy flex items-center gap-1.5">
@@ -678,12 +659,9 @@
           </span>
         </div>
 
-        <div id="player-tables-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <!-- Dynamically rendered suspect cards -->
-        </div>
+        <div id="player-tables-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
       </div>
 
-      <!-- CURRENT ACCUSATION STATUS BAR -->
       <div id="voting-helper-bar" class="hidden bg-white card-toy-sm rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
         <span class="text-slate-600 font-bold">Tuduhanmu:</span>
         <div id="my-current-vote-badge" class="font-black text-inkNavy">
@@ -691,7 +669,6 @@
         </div>
       </div>
 
-      <!-- 6. HOST CONTROL PANEL -->
       <div id="admin-controls-panel" class="hidden bg-violet-50 card-toy rounded-3xl p-4 space-y-3 mt-auto">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-black uppercase tracking-wider text-agencyViolet flex items-center gap-1.5">
@@ -759,7 +736,6 @@
         </div>
       </div>
 
-      <!-- 7. CASE CLOSED (GAME OVER) PANEL -->
       <div id="gameover-panel" class="hidden bg-white card-toy rounded-3xl p-5 space-y-4 animate-pop-bounce">
         <div class="text-center space-y-1">
           <div id="gameover-emoji" class="text-5xl mb-1 animate-float">🏆</div>
@@ -804,7 +780,6 @@
 
   </main>
 
-  <!-- ==================== FOOTER CREDIT ==================== -->
   <footer class="relative z-10 py-3 text-center">
     <p class="text-[11px] font-bold text-slate-500 tracking-wide">
       game dibuat oleh <span class="font-black text-inkNavy">prof.jayz</span>
@@ -854,9 +829,8 @@
     const rtdb = getDatabase(app);
     const fsDb = getFirestore(app);
 
-    // Room Auto-Expiration Constants
-    const ADMIN_IDLE_TIMEOUT_MS = 10 * 60 * 1000;      // 10 menit admin tidak standby/aktif -> hapus otomatis
-    const ROOM_INACTIVITY_TIMEOUT_MS = 2 * 60 * 60 * 1000; // 2 jam tidak ada aktivitas -> hapus otomatis
+    const ADMIN_IDLE_TIMEOUT_MS = 10 * 60 * 1000;
+    const ROOM_INACTIVITY_TIMEOUT_MS = 2 * 60 * 60 * 1000;
 
     // ==================== 2. INDONESIAN SIMILAR WORD PAIRS BANK ====================
     const WORD_PAIRS = [
@@ -901,6 +875,7 @@
 
     // ==================== 3. POP-OUT RULES MODAL ====================
     window.openRulesModal = function() {
+      unlockRemoteAudioPlayback();
       document.getElementById("rules-modal").classList.remove("hidden");
     };
 
@@ -1099,23 +1074,18 @@
     }
 
     // ==================== 5. AUTO-CLEANUP & PRESENCE ENGINE ====================
-    // Ensures room is deleted automatically from Firebase & active list when:
-    // 1. Admin is no longer inside (leaves, closes tab, or refreshes page)
-    // 2. Admin is idle / not standing by for 10 minutes
-    // 3. Room has no activity for 2 hours
-
     const presenceEngine = {
       heartbeatInterval: null,
-      watchdogInterval: null,
       lastUserInteractionAt: Date.now(),
       onDisconnectRef: null
     };
 
     function markUserActive() {
       presenceEngine.lastUserInteractionAt = Date.now();
+      unlockRemoteAudioPlayback();
     }
 
-    ["click", "touchstart", "keydown", "mousemove"].forEach(evt => {
+    ["click", "touchstart", "keydown"].forEach(evt => {
       window.addEventListener(evt, markUserActive, { passive: true });
     });
 
@@ -1124,16 +1094,13 @@
       const players = data.players;
       const adminPlayer = players[data.adminId];
 
-      // 1. Admin sudah tidak ada di dalam daftar pemain room
       if (!adminPlayer) return true;
 
-      // 2. Admin tidak standby / tidak aktif selama 10 menit
       const adminLastSeen = typeof data.adminLastSeen === "number"
         ? data.adminLastSeen
         : (typeof data.updatedAt === "number" ? data.updatedAt : now);
       if ((now - adminLastSeen) > ADMIN_IDLE_TIMEOUT_MS) return true;
 
-      // 3. Tidak ada aktivitas di dalam room selama 2 jam
       const lastActivity = typeof data.updatedAt === "number" ? data.updatedAt : now;
       if ((now - lastActivity) > ROOM_INACTIVITY_TIMEOUT_MS) return true;
 
@@ -1168,7 +1135,6 @@
       stopRoomPresenceWatchdog();
       presenceEngine.lastUserInteractionAt = Date.now();
 
-      // Heartbeat every 20 seconds while user is standing by (< 10 mins idle)
       presenceEngine.heartbeatInterval = setInterval(async () => {
         const code = state.currentRoomCode;
         const data = state.roomData;
@@ -1180,7 +1146,6 @@
         if (isAdmin) {
           const idleDuration = now - presenceEngine.lastUserInteractionAt;
           if (idleDuration >= ADMIN_IDLE_TIMEOUT_MS) {
-            // Admin idle >= 10 minutes -> Delete room from Firebase & exit
             clearAdminDisconnectHook();
             await dbDeleteRoom(code);
             showToast("Room dihapus otomatis karena admin tidak aktif 10 menit.", "warning");
@@ -1188,14 +1153,12 @@
             return;
           }
 
-          // Update adminLastSeen heartbeat so others & lobby know admin is still standing by
           dbMutateRoom(code, (d) => {
             if (!d || d.adminId !== state.playerId) return d;
             d.adminLastSeen = now;
             return d;
           }).catch(() => {});
         } else {
-          // Non-admin checks if room became stale (admin gone / >10m admin idle / >2h inactive)
           if (isRoomStaleOrOrphaned(data, now)) {
             await dbDeleteRoom(code);
             showToast("Meja ditutup otomatis karena tidak ada aktivitas.", "warning");
@@ -1213,7 +1176,6 @@
       clearAdminDisconnectHook();
     }
 
-    // Immediate cleanup when admin refreshes or closes the tab/browser
     function handlePageExitCleanup() {
       const code = state.currentRoomCode;
       const data = state.roomData;
@@ -1221,7 +1183,6 @@
 
       const isAdmin = data.adminId === state.playerId;
       if (isAdmin) {
-        // Delete immediately from Firebase REST API using keepalive fetch so refresh/close deletes it reliably!
         if (storageEngine.mode === "rtdb") {
           try {
             fetch(`${firebaseConfig.databaseURL}/rooms/${code}.json`, {
@@ -1245,11 +1206,13 @@
     window.addEventListener("pagehide", handlePageExitCleanup);
     window.addEventListener("beforeunload", handlePageExitCleanup);
 
-    // ==================== 6. WEBRTC VOICE ENGINE (STRICT TURN-GATED MIC) ====================
+    // ==================== 6. WEBRTC VOICE ENGINE (2-WAY AUDIO + TURN GATE) ====================
     const ICE_SERVERS = {
       iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" }
+        { urls: "stun:stun1.l.google.com:19302" },
+        { urls: "stun:stun2.l.google.com:19302" },
+        { urls: "stun:stun.cloudflare.com:3478" }
       ]
     };
 
@@ -1266,6 +1229,14 @@
       signalUnsub: null,
       activeRoomCode: null
     };
+
+    function unlockRemoteAudioPlayback() {
+      voiceEngine.peers.forEach((peerObj) => {
+        if (peerObj.audioEl && peerObj.audioEl.srcObject) {
+          peerObj.audioEl.play().catch(() => {});
+        }
+      });
+    }
 
     function playVoiceCueSound(isOn) {
       try {
@@ -1288,11 +1259,13 @@
     }
 
     window.handleVoicePillClick = function() {
+      unlockRemoteAudioPlayback();
       if (!voiceEngine.micGranted) enableVoiceMic();
       else toggleManualSelfMute();
     };
 
     window.toggleManualSelfMute = function() {
+      unlockRemoteAudioPlayback();
       if (!voiceEngine.micGranted) {
         enableVoiceMic();
         return;
@@ -1304,13 +1277,17 @@
     };
 
     window.enableVoiceMic = async function(silent = false) {
+      unlockRemoteAudioPlayback();
       if (voiceEngine.micGranted && voiceEngine.localStream) {
-        if (state.roomData) enforceVoiceGate(state.roomData);
+        if (state.roomData) {
+          enforceVoiceGate(state.roomData);
+          syncVoicePeers(state.roomData, true);
+        }
         return true;
       }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (!silent) showToast("Browser tidak mendukung akses mikrofon.", "error");
+        if (!silent) showToast("Browser tidak mendukung akses mikrofon (pastikan pakai HTTPS).", "error");
         return false;
       }
 
@@ -1328,26 +1305,32 @@
         voiceEngine.micGranted = true;
         setupLocalVoiceActivityDetector(stream);
 
-        voiceEngine.peers.forEach((peerObj, remoteId) => {
-          const senders = peerObj.pc.getSenders();
-          if (senders.length === 0) {
-            stream.getTracks().forEach(track => peerObj.pc.addTrack(track, stream));
-            renegotiatePeer(remoteId);
+        // Attach local audio tracks to any already-created PeerConnections & renegotiate
+        for (const [remoteId, peerObj] of voiceEngine.peers.entries()) {
+          const existingAudioSenders = peerObj.pc.getSenders().filter(s => s.track && s.track.kind === "audio");
+          if (existingAudioSenders.length === 0) {
+            stream.getAudioTracks().forEach(track => peerObj.pc.addTrack(track, stream));
+            await renegotiatePeer(remoteId);
+          } else {
+            const audioTrack = stream.getAudioTracks()[0];
+            if (audioTrack) {
+              await existingAudioSenders[0].replaceTrack(audioTrack);
+            }
           }
-        });
+        }
 
         if (state.roomData) {
           enforceVoiceGate(state.roomData);
-          syncVoicePeers(state.roomData);
+          syncVoicePeers(state.roomData, true);
         } else {
           updateVoiceUI(true, "Siap");
         }
 
-        if (!silent) showToast("🎙️ Mikrofon aktif! Siap ngobrol.", "success");
+        if (!silent) showToast("🎙️ Mikrofon aktif! Suara 2 arah siap.", "success");
         return true;
       } catch (err) {
         voiceEngine.micGranted = false;
-        if (!silent) showToast("Izin mikrofon ditolak browser.", "warning");
+        if (!silent) showToast("Izin mikrofon ditolak atau belum diizinkan browser.", "warning");
         updateVoiceUI(false, "Izin Ditolak");
         return false;
       }
@@ -1382,7 +1365,7 @@
           let sum = 0;
           for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
           const avg = sum / dataArray.length;
-          const speaking = avg > 18;
+          const speaking = avg > 16;
           if (speaking !== voiceEngine.isLocalSpeaking) {
             voiceEngine.isLocalSpeaking = speaking;
             highlightLocalCardSpeaking(speaking);
@@ -1449,13 +1432,16 @@
 
       voiceEngine.peers.forEach((peerObj, remoteId) => {
         if (!peerObj.audioEl) return;
+        let shouldHearRemote = false;
         if (status === "waiting" || status === "gameover") {
-          peerObj.audioEl.muted = false;
+          shouldHearRemote = true;
         } else if (status === "playing" && turnPhase === "clue" && remoteId === currentSpeakerId) {
           const elapsedSec = data.clueTurnStartedAt ? (Date.now() - data.clueTurnStartedAt) / 1000 : 0;
-          peerObj.audioEl.muted = elapsedSec >= durationSec;
-        } else {
-          peerObj.audioEl.muted = true;
+          shouldHearRemote = elapsedSec < durationSec;
+        }
+        peerObj.audioEl.muted = !shouldHearRemote;
+        if (shouldHearRemote && peerObj.audioEl.srcObject) {
+          peerObj.audioEl.play().catch(() => {});
         }
       });
 
@@ -1486,7 +1472,7 @@
           iconBox.textContent = "🎙️";
           titleEl.className = "text-xs font-black text-inkNavy truncate";
           titleEl.textContent = "Aktifkan Suara Ponsel (Voice Chat)";
-          descEl.textContent = "Ketuk 'Izinkan Mic' agar suaramu terdengar saat giliran klue!";
+          descEl.textContent = "Ketuk 'Izinkan Mic' agar kamu bisa dengar & didengar teman!";
           eqBars.classList.add("hidden");
           eqBars.classList.remove("flex");
           permBtn.classList.remove("hidden");
@@ -1567,10 +1553,26 @@
         remove(snapshot.ref).catch(() => {});
 
         const fromId = msg.from;
+        if (fromId === state.playerId) return;
+
         try {
           if (msg.type === "offer") {
             const peerObj = getOrCreatePeerConnection(fromId);
-            await peerObj.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            const polite = state.playerId > fromId;
+            const offerCollision = peerObj.makingOffer || peerObj.pc.signalingState !== "stable";
+
+            if (offerCollision) {
+              if (!polite) {
+                return;
+              }
+              await Promise.all([
+                peerObj.pc.setLocalDescription({ type: "rollback" }),
+                peerObj.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp))
+              ]);
+            } else {
+              await peerObj.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            }
+
             await flushPendingIceCandidates(peerObj);
             const answer = await peerObj.pc.createAnswer();
             await peerObj.pc.setLocalDescription(answer);
@@ -1581,7 +1583,7 @@
             });
           } else if (msg.type === "answer") {
             const peerObj = voiceEngine.peers.get(fromId);
-            if (peerObj && peerObj.pc.signalingState !== "stable") {
+            if (peerObj && peerObj.pc.signalingState === "have-local-offer") {
               await peerObj.pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
               await flushPendingIceCandidates(peerObj);
             }
@@ -1627,13 +1629,14 @@
       const audioEl = document.createElement("audio");
       audioEl.autoplay = true;
       audioEl.playsInline = true;
+      audioEl.controls = false;
       document.getElementById("remote-audio-container").appendChild(audioEl);
 
-      const peerObj = { pc, audioEl, pendingCandidates: [] };
+      const peerObj = { pc, audioEl, pendingCandidates: [], makingOffer: false };
       voiceEngine.peers.set(remoteId, peerObj);
 
-      if (voiceEngine.localStream) {
-        voiceEngine.localStream.getTracks().forEach(track => pc.addTrack(track, voiceEngine.localStream));
+      if (voiceEngine.localStream && voiceEngine.localStream.getAudioTracks().length > 0) {
+        voiceEngine.localStream.getAudioTracks().forEach(track => pc.addTrack(track, voiceEngine.localStream));
       } else {
         pc.addTransceiver("audio", { direction: "recvonly" });
       }
@@ -1649,10 +1652,15 @@
       };
 
       pc.ontrack = (event) => {
-        if (event.streams && event.streams[0]) {
-          audioEl.srcObject = event.streams[0];
-          audioEl.play().catch(() => {});
-          if (state.roomData) enforceVoiceGate(state.roomData);
+        const stream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
+        audioEl.srcObject = stream;
+        if (state.roomData) enforceVoiceGate(state.roomData);
+        audioEl.play().catch(() => {});
+      };
+
+      pc.oniceconnectionstatechange = () => {
+        if (pc.iceConnectionState === "failed") {
+          try { pc.restartIce(); } catch (_) {}
         }
       };
 
@@ -1669,6 +1677,7 @@
       const peerObj = voiceEngine.peers.get(remoteId);
       if (!peerObj || !voiceEngine.activeRoomCode) return;
       try {
+        peerObj.makingOffer = true;
         const offer = await peerObj.pc.createOffer();
         await peerObj.pc.setLocalDescription(offer);
         sendVoiceSignal(voiceEngine.activeRoomCode, remoteId, {
@@ -1678,10 +1687,12 @@
         });
       } catch (err) {
         console.warn("Renegotiate error:", err);
+      } finally {
+        peerObj.makingOffer = false;
       }
     }
 
-    function syncVoicePeers(data) {
+    function syncVoicePeers(data, forceOfferIfMicReady = false) {
       if (!data || storageEngine.mode !== "rtdb") return;
       const players = data.players || {};
       const humanIds = Object.values(players)
@@ -1695,21 +1706,11 @@
       });
 
       humanIds.forEach(async (remoteId) => {
-        if (!voiceEngine.peers.has(remoteId)) {
-          const peerObj = getOrCreatePeerConnection(remoteId);
-          if (state.playerId < remoteId && voiceEngine.activeRoomCode) {
-            try {
-              const offer = await peerObj.pc.createOffer();
-              await peerObj.pc.setLocalDescription(offer);
-              sendVoiceSignal(voiceEngine.activeRoomCode, remoteId, {
-                type: "offer",
-                from: state.playerId,
-                sdp: { type: offer.type, sdp: offer.sdp }
-              });
-            } catch (err) {
-              console.warn("Offer creation failed:", err);
-            }
-          }
+        const existed = voiceEngine.peers.has(remoteId);
+        const peerObj = getOrCreatePeerConnection(remoteId);
+        const shouldInitiate = (!existed && state.playerId < remoteId) || (forceOfferIfMicReady && voiceEngine.micGranted && state.playerId < remoteId);
+        if (shouldInitiate && voiceEngine.activeRoomCode) {
+          await renegotiatePeer(remoteId);
         }
       });
     }
@@ -1718,7 +1719,10 @@
       const peerObj = voiceEngine.peers.get(remoteId);
       if (!peerObj) return;
       try { peerObj.pc.close(); } catch (_) {}
-      if (peerObj.audioEl) peerObj.audioEl.remove();
+      if (peerObj.audioEl) {
+        peerObj.audioEl.srcObject = null;
+        peerObj.audioEl.remove();
+      }
       voiceEngine.peers.delete(remoteId);
     }
 
@@ -1861,7 +1865,6 @@
         Object.entries(roomsMap || {}).forEach(([code, data]) => {
           if (!data) return;
 
-          // Auto-purge stale/abandoned rooms from Firebase whenever detected!
           if (isRoomStaleOrOrphaned(data, now)) {
             dbDeleteRoom(code);
             return;
@@ -1936,6 +1939,7 @@
     }
 
     window.savePlayerName = function() {
+      unlockRemoteAudioPlayback();
       const input = document.getElementById("input-player-name");
       const cleanName = input.value.trim();
       if (!cleanName) {
@@ -1970,7 +1974,7 @@
 
       const btn = document.getElementById("btn-create-room");
       btn.disabled = true;
-      enableVoiceMic(true);
+      await enableVoiceMic(true);
 
       try {
         const roomCode = generateRoomCode();
@@ -2040,7 +2044,7 @@
       const name = ensurePlayerName();
       if (!name) return;
 
-      enableVoiceMic(true);
+      await enableVoiceMic(true);
 
       const code = roomCode.toUpperCase();
       try {
@@ -2097,7 +2101,6 @@
           state.currentRoomCode = null;
           return;
         }
-        // If the page was refreshed by the admin, clean up the room immediately as requested
         if (room.adminId === state.playerId) {
           await dbDeleteRoom(roomCode);
           sessionStorage.removeItem("anomali_tab_room");
@@ -2142,7 +2145,6 @@
       }
 
       const now = Date.now();
-      // If admin left the players map, or room expired (>10m admin idle or >2h inactive), delete immediately
       if (!data.players?.[data.adminId] || isRoomStaleOrOrphaned(data, now)) {
         const code = state.currentRoomCode;
         if (code) dbDeleteRoom(code);
@@ -2157,7 +2159,6 @@
         return;
       }
 
-      // Ensure disconnect hook stays registered if current user is admin
       if (data.adminId === state.playerId && !presenceEngine.onDisconnectRef) {
         registerAdminDisconnectHook(data.code, true);
       }
@@ -2193,7 +2194,6 @@
       try {
         const data = await dbGetRoom(code);
         if (data) {
-          // Rule: When admin leaves the room, the room disappears & is deleted from Firebase immediately!
           if (data.adminId === state.playerId) {
             clearAdminDisconnectHook();
             await dbDeleteRoom(code);
@@ -2246,6 +2246,7 @@
     }
 
     window.copyRoomCode = function() {
+      unlockRemoteAudioPlayback();
       if (!state.currentRoomCode) return;
       const tempInput = document.createElement("input");
       tempInput.value = state.currentRoomCode;
@@ -2290,7 +2291,8 @@
       const data = state.roomData;
       if (!data || data.status !== "waiting" || !state.currentRoomCode) return;
 
-      if (!voiceEngine.micGranted) enableVoiceMic(true);
+      if (!voiceEngine.micGranted) await enableVoiceMic(true);
+      else unlockRemoteAudioPlayback();
 
       try {
         await dbMutateRoom(state.currentRoomCode, (d) => {
@@ -2389,6 +2391,7 @@
 
     // ==================== 14. RANDOMIZED ROLE & CLUE TURN LOGIC ====================
     window.adminStartNewRound = async function() {
+      unlockRemoteAudioPlayback();
       const data = state.roomData;
       if (!data || data.adminId !== state.playerId) return;
 
@@ -2547,6 +2550,7 @@
     }
 
     window.advanceClueTurn = async function(isSystemOrAdmin = false, isAutoTimeout = false) {
+      unlockRemoteAudioPlayback();
       const data = state.roomData;
       if (!data || data.status !== "playing" || data.turnPhase !== "clue") return;
       if (state.advancingClueLock) return;
@@ -2629,6 +2633,7 @@
     };
 
     window.adminResetToLobbyReady = async function() {
+      unlockRemoteAudioPlayback();
       const data = state.roomData;
       if (!data || data.adminId !== state.playerId) return;
 
@@ -2686,6 +2691,7 @@
     // ==================== 15. 15-SECOND ACCUSATION VOTING ====================
     window.castVote = async function(targetPlayerId, event) {
       if (event) event.stopPropagation();
+      unlockRemoteAudioPlayback();
       const data = state.roomData;
       if (!data || data.status !== "playing") return;
 
@@ -2951,7 +2957,6 @@
         phaseBadge.textContent = "Selesai";
       }
 
-      // Ready Check Banner
       const readyBanner = document.getElementById("ready-check-banner");
       const readyBtn = document.getElementById("btn-toggle-ready");
       const readyHelper = document.getElementById("ready-status-helper");
@@ -2971,7 +2976,6 @@
         readyBanner.classList.add("hidden");
       }
 
-      // 3-Second Spotlight Reveal
       if (data.status === "playing" && me && me.word && me.role !== "spectator") {
         const roundKey = `${data.code}_${data.round}_${data.roundStartedAt || 0}`;
         const elapsedSinceStart = data.roundStartedAt ? (Date.now() - data.roundStartedAt) : 99999;
@@ -2981,7 +2985,6 @@
         }
       }
 
-      // Elimination Modal
       if (data.lastEliminationEvent && state.lastEliminationShownKey !== data.lastEliminationEvent.id) {
         state.lastEliminationShownKey = data.lastEliminationEvent.id;
         const ev = data.lastEliminationEvent;
@@ -2995,7 +2998,6 @@
         document.getElementById("elimination-modal").classList.remove("hidden");
       }
 
-      // Clue Turn Speaker Display
       const clueOrder = Array.isArray(data.clueOrder) ? data.clueOrder : [];
       const currentSpeakerId = clueOrder[data.currentClueIndex || 0] || null;
       const currentSpeaker = playersMap[currentSpeakerId];
@@ -3015,7 +3017,6 @@
         else nextBtn.classList.add("hidden");
       }
 
-      // Alive & Final 3
       const alivePlayers = playersList.filter(p => p.alive);
       const remainingAnomalies = alivePlayers.filter(p => p.role === "anomaly");
       document.getElementById("alive-count-label").textContent = alivePlayers.length;
@@ -3027,7 +3028,6 @@
         finalThreeBanner.classList.add("hidden");
       }
 
-      // Announcement Ticker
       const annBanner = document.getElementById("round-announcement-banner");
       if (data.lastAnnouncement) {
         annBanner.classList.remove("hidden");
@@ -3042,7 +3042,6 @@
         annBanner.classList.add("hidden");
       }
 
-      // Pinned Secret Word
       const secretCard = document.getElementById("secret-word-container");
       const secretWordEl = document.getElementById("secret-word-text");
       if ((data.status === "playing" || data.status === "gameover") && me && me.word) {
@@ -3060,7 +3059,6 @@
         secretCard.classList.add("hidden");
       }
 
-      // Voting Progress
       const votes = data.votes || {};
       const validVotesCount = alivePlayers.filter(p => Boolean(votes[p.id]) && votes[p.id] !== p.id).length;
       const voteProgressLabel = document.getElementById("vote-progress-label");
@@ -3081,14 +3079,11 @@
         votingHelperBar.classList.add("hidden");
       }
 
-      // Render Suspect Lineup Cards
       renderPlayerTables(data, playersList, votes, isAdmin, currentSpeakerId);
 
-      // Sync Clue & Voting Timers
       syncClueTimerUI(data);
       syncCountdownUI(data);
 
-      // Admin Controls Panel
       const adminPanel = document.getElementById("admin-controls-panel");
       const startBtn = document.getElementById("btn-admin-start");
       const addBotBtn = document.getElementById("btn-admin-add-bot");
@@ -3130,7 +3125,6 @@
         adminPanel.classList.add("hidden");
       }
 
-      // Game Over Panel
       const gameOverPanel = document.getElementById("gameover-panel");
       if (data.status === "gameover") {
         gameOverPanel.classList.remove("hidden");
@@ -3226,7 +3220,7 @@
               `;
             }
           } else if (hasFinishedClue) {
-            statusTag = `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-300">🔇 Selesai</span>`;
+            statusTag = `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-lg border border-slate-300">🔇 Selesai</span>`;
           } else {
             statusTag = `<span class="text-[10px] font-semibold text-slate-400">🔇 Antre</span>`;
           }
@@ -3261,7 +3255,6 @@
               ${isMyTarget ? "seat-selected bg-rose-50 animate-wiggle" : ""}
             ">
 
-            <!-- Top Row -->
             <div class="w-full flex items-center justify-between min-h-[18px] mb-1">
               ${isHost
                 ? `<span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-md bg-agencyViolet text-white border border-inkNavy">👑 HOST</span>`
@@ -3276,7 +3269,6 @@
               }
             </div>
 
-            <!-- Funny Character Stock Avatar -->
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${!isAlive ? "from-slate-300 to-slate-400" : getAvatarGradient(index)} p-0.5 border-2 border-inkNavy shadow-sm mb-1.5 relative">
               <img
                 src="${avatarUrl}"
@@ -3291,7 +3283,6 @@
               }
             </div>
 
-            <!-- Name -->
             <div class="w-full font-black text-xs text-inkNavy truncate">
               ${escapeHtml(player.name)}
             </div>
@@ -3299,7 +3290,6 @@
               ${isMe ? "Kamu" : (player.isBot ? "Bot AI" : `#${index + 1}`)}
             </div>
 
-            <!-- Status & Action -->
             <div class="mt-auto w-full flex flex-col items-center">
               ${statusTag}
               ${actionButtonHtml}
@@ -3310,6 +3300,7 @@
     }
 
     window.toggleSecretWordVisibility = function() {
+      unlockRemoteAudioPlayback();
       state.isWordHidden = !state.isWordHidden;
       document.getElementById("eye-icon").textContent = state.isWordHidden ? "👁️" : "🙈";
       document.getElementById("eye-text").textContent = state.isWordHidden ? "Intip" : "Tutup";
