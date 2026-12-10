@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ANOMALI — Voice Party Deduction</title>
+  <title>ANOMALI — Party Game Detektif Ceria</title>
 
   <!-- Google Fonts: Fredoka (Funny Party Display), Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -23,14 +22,16 @@
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
-            noir: '#0B0D18',
-            caseCard: '#14192B',
-            caseLight: '#1E2540',
+            sunnyCream: '#FFFBEB',
+            cardWhite: '#FFFFFF',
+            softSky: '#E0F2FE',
             clueGold: '#FACC15',
+            tangerine: '#FB923C',
             suspectCrimson: '#F43F5E',
-            detectiveCyan: '#38BDF8',
+            detectiveCyan: '#0EA5E9',
             agencyViolet: '#8B5CF6',
-            partyLime: '#4ADE80',
+            partyLime: '#22C55E',
+            inkNavy: '#1E1B4B',
           }
         }
       }
@@ -39,40 +40,57 @@
 
   <style>
     body {
-      background-color: #0B0D18;
-      color: #F8FAFC;
+      background-color: #FFFDF5;
+      color: #1E1B4B;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
 
-    /* Fun Cartoon-Noir Detective Pattern & Spotlight */
-    .bg-detective-grid {
+    /* Cheerful Colorful Cartoon Detective Backdrop */
+    .bg-happy-detective {
+      background-color: #FFFDF5;
       background-image:
-        radial-gradient(circle at 18% 8%, rgba(139, 92, 246, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(250, 204, 21, 0.13), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.10), transparent 50%),
-        radial-gradient(rgba(148, 163, 184, 0.09) 1.2px, transparent 1.2px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        radial-gradient(circle at 12% 10%, rgba(250, 204, 21, 0.35), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.25), transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(244, 63, 94, 0.16), transparent 40%),
+        radial-gradient(circle at 18% 82%, rgba(139, 92, 246, 0.18), transparent 42%),
+        radial-gradient(#CBD5E1 1.4px, transparent 1.4px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 24px 24px;
     }
 
-    /* Tactile 3D Arcade Button Style */
-    .btn-arcade {
-      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    /* Playful Tactile Cartoon 3D Button */
+    .btn-toy {
+      border-width: 2.5px;
+      border-color: #1E1B4B;
+      box-shadow: 0 4px 0 #1E1B4B;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
     }
-    .btn-arcade:active:not(:disabled) {
+    .btn-toy:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #1E1B4B;
+    }
+    .btn-toy:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: 0 1px 0 #1E1B4B;
     }
 
-    /* Comic Card Shadow */
-    .card-comic {
-      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    /* Comic Card Border & Hard Drop Shadow */
+    .card-toy {
+      border-width: 2.5px;
+      border-color: #1E1B4B;
+      box-shadow: 0 6px 0 #1E1B4B;
     }
 
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #0B0D18; }
-    ::-webkit-scrollbar-thumb { background: #263052; border-radius: 9999px; }
+    .card-toy-sm {
+      border-width: 2px;
+      border-color: #1E1B4B;
+      box-shadow: 0 3px 0 #1E1B4B;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FEF3C7; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 9999px; }
 
     /* Custom Animations */
     @keyframes popBounce {
@@ -87,29 +105,29 @@
     }
 
     @keyframes floatBadge {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-6px) rotate(3deg); }
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
     }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(4deg); }
+      50% { transform: translateY(-10px) rotate(5deg); }
     }
 
     @keyframes wiggleSuspect {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-4deg); }
-      75% { transform: rotate(4deg); }
+      25% { transform: rotate(-3.5deg); }
+      75% { transform: rotate(3.5deg); }
     }
 
     @keyframes sirenFlash {
-      0%, 100% { box-shadow: 0 0 28px -4px rgba(244, 63, 94, 0.5); border-color: rgba(244, 63, 94, 0.9); }
-      50% { box-shadow: 0 0 28px -4px rgba(250, 204, 21, 0.5); border-color: rgba(250, 204, 21, 0.9); }
+      0%, 100% { box-shadow: 0 6px 0 #1E1B4B, 0 0 22px rgba(244, 63, 94, 0.45); border-color: #F43F5E; }
+      50% { box-shadow: 0 6px 0 #1E1B4B, 0 0 22px rgba(250, 204, 21, 0.65); border-color: #F59E0B; }
     }
 
     @keyframes micPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.18); }
+      50% { transform: scale(1.16); }
     }
 
     @keyframes equalizer {
@@ -117,7 +135,7 @@
       50% { height: 16px; }
     }
 
-    .animate-pop-bounce { animation: popBounce 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-pop-bounce { animation: popBounce 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .animate-progress-3s { animation: shrinkBar 3s linear forwards; }
     .animate-float { animation: floatBadge 3s ease-in-out infinite; }
     .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
@@ -130,15 +148,15 @@
     .eq-bar-3 { animation: equalizer 0.65s ease-in-out infinite 0.25s; }
 
     .seat-selected {
-      box-shadow: 0 0 0 3px #F43F5E, 0 14px 30px -6px rgba(244, 63, 94, 0.55);
+      box-shadow: 0 0 0 3px #F43F5E, 0 8px 0 #1E1B4B;
     }
 
     .seat-speaking {
-      box-shadow: 0 0 0 3px #38BDF8, 0 0 35px -4px rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 0 3px #0EA5E9, 0 8px 0 #1E1B4B;
     }
 
     .seat-talking-loud {
-      box-shadow: 0 0 0 3px #4ADE80, 0 0 36px -2px rgba(74, 222, 128, 0.65);
+      box-shadow: 0 0 0 4px #22C55E, 0 8px 0 #1E1B4B;
     }
 
     /* Custom Range Slider */
@@ -152,152 +170,217 @@
       width: 22px;
       border-radius: 9999px;
       background: #FACC15;
-      border: 3px solid #0B0D18;
+      border: 3px solid #1E1B4B;
       cursor: pointer;
       margin-top: -8px;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.75);
+      box-shadow: 0 2px 0 #1E1B4B;
     }
     input[type=range]::-webkit-slider-runnable-track {
       width: 100%;
-      height: 7px;
+      height: 8px;
       cursor: pointer;
-      background: #1E293B;
+      background: #E2E8F0;
+      border: 1.5px solid #1E1B4B;
       border-radius: 9999px;
     }
   </style>
 </head>
-<body class="min-h-screen bg-noir bg-detective-grid font-sans antialiased selection:bg-clueGold selection:text-noir flex flex-col relative">
+<body class="min-h-screen bg-happy-detective font-sans antialiased text-inkNavy selection:bg-clueGold selection:text-inkNavy flex flex-col relative">
 
-  <!-- ==================== FUN FLOATING STOCK ILLUSTRATION ORNAMENTS ==================== -->
-  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-25 select-none" aria-hidden="true">
-    <!-- Detective Magnifier SVG -->
-    <svg class="absolute -top-6 -left-6 w-36 h-36 text-clueGold animate-float-slow" viewBox="0 0 120 120" fill="none">
-      <circle cx="52" cy="52" r="32" stroke="currentColor" stroke-width="8" fill="rgba(250,204,21,0.08)"/>
-      <path d="M40 42C44 36 52 34 58 36" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
-      <rect x="74" y="74" width="34" height="12" rx="6" transform="rotate(45 74 74)" fill="#F43F5E"/>
+  <!-- ==================== CHEERFUL CARTOON DETECTIVE ORNAMENTS ==================== -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0 opacity-30 select-none" aria-hidden="true">
+    <!-- Magnifier -->
+    <svg class="absolute -top-4 -left-4 w-32 h-32 text-amber-400 animate-float-slow" viewBox="0 0 120 120" fill="none">
+      <circle cx="52" cy="52" r="32" stroke="#1E1B4B" stroke-width="6" fill="#FDE047"/>
+      <circle cx="52" cy="52" r="22" fill="#E0F2FE"/>
+      <path d="M40 42C44 36 52 34 58 36" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <rect x="74" y="74" width="34" height="14" rx="7" transform="rotate(45 74 74)" fill="#F43F5E" stroke="#1E1B4B" stroke-width="5"/>
     </svg>
 
-    <!-- Spy Mask / Glasses SVG -->
-    <svg class="absolute top-24 -right-8 w-40 h-28 text-detectiveCyan animate-float" viewBox="0 0 160 90" fill="none">
-      <path d="M15 45C22 22 55 18 72 35C77 40 83 40 88 35C105 18 138 22 145 45C150 62 132 76 112 72C96 69 88 55 80 55C72 55 64 69 48 72C28 76 10 62 15 45Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="5"/>
-      <circle cx="48" cy="46" r="13" fill="#0B0D18" stroke="#FACC15" stroke-width="3"/>
-      <circle cx="112" cy="46" r="13" fill="#0B0D18" stroke="#FACC15" stroke-width="3"/>
+    <!-- Spy Glasses -->
+    <svg class="absolute top-28 -right-6 w-36 h-24 text-sky-400 animate-float" viewBox="0 0 160 90" fill="none">
+      <path d="M15 45C22 22 55 18 72 35C77 40 83 40 88 35C105 18 138 22 145 45C150 62 132 76 112 72C96 69 88 55 80 55C72 55 64 69 48 72C28 76 10 62 15 45Z" fill="#38BDF8" stroke="#1E1B4B" stroke-width="5"/>
+      <circle cx="48" cy="46" r="13" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4"/>
+      <circle cx="112" cy="46" r="13" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="4"/>
     </svg>
 
-    <!-- Cartoon Walkie-Talkie / Mic Ornament -->
-    <svg class="absolute bottom-12 -left-6 w-32 h-32 text-agencyViolet animate-float" viewBox="0 0 120 120" fill="none">
-      <rect x="42" y="18" width="36" height="54" rx="18" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="5"/>
-      <path d="M28 52C28 70 42 84 60 84C78 84 92 70 92 52" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
-      <line x1="60" y1="84" x2="60" y2="104" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
-      <line x1="42" y1="104" x2="78" y2="104" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+    <!-- Funny Detective Hat -->
+    <svg class="absolute bottom-14 -left-5 w-32 h-32 animate-float" viewBox="0 0 120 120" fill="none">
+      <ellipse cx="60" cy="76" rx="46" ry="14" fill="#FB923C" stroke="#1E1B4B" stroke-width="5"/>
+      <path d="M30 74C30 46 44 34 60 34C76 34 90 46 90 74" fill="#FACC15" stroke="#1E1B4B" stroke-width="5"/>
+      <rect x="30" y="62" width="60" height="10" fill="#8B5CF6" stroke="#1E1B4B" stroke-width="4"/>
     </svg>
 
-    <!-- Fingerprint Ornament -->
-    <svg class="absolute bottom-6 -right-6 w-36 h-36 text-suspectCrimson opacity-60" viewBox="0 0 100 100" fill="none">
-      <path d="M30 70C25 55 30 32 50 32C70 32 75 55 70 70" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M38 74C34 58 38 40 50 40C62 40 66 58 62 74" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M45 78C43 64 45 49 50 49C55 49 57 64 55 78" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M22 62C18 42 28 22 50 22C72 22 82 42 78 62" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Stars & Clues -->
+    <svg class="absolute bottom-10 right-4 w-24 h-24 text-rose-400 animate-float-slow" viewBox="0 0 100 100" fill="none">
+      <path d="M50 10L60 36L88 38L66 56L73 84L50 68L27 84L34 56L12 38L40 36L50 10Z" fill="#F43F5E" stroke="#1E1B4B" stroke-width="5" stroke-linejoin="round"/>
     </svg>
   </div>
 
   <!-- Hidden Audio Sink Container for WebRTC Remote Voices -->
   <div id="remote-audio-container" class="hidden" aria-hidden="true"></div>
 
+  <!-- ==================== POP-OUT MODAL: CARA BERMAIN & RULES ==================== -->
+  <div id="rules-modal" onclick="if(event.target === this) closeRulesModal()" class="hidden fixed inset-0 z-50 bg-inkNavy/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white card-toy rounded-3xl p-5 sm:p-6 shadow-2xl animate-pop-bounce space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 border-b-2 border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-clueGold border-2 border-inkNavy flex items-center justify-center text-xl shadow-sm">🕵️</span>
+          <div>
+            <h3 class="font-display text-xl text-inkNavy leading-none">Cara Bermain & Rules</h3>
+            <p class="text-[11px] font-bold text-slate-500 mt-0.5">Party Game Deduksi Suara (4–8 Pemain)</p>
+          </div>
+        </div>
+        <button onclick="closeRulesModal()" class="btn-toy w-9 h-9 rounded-xl bg-rose-400 hover:bg-rose-500 text-white font-black text-sm flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <div class="overflow-y-auto pr-1 space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-1">
+          <div class="font-extrabold text-amber-900 flex items-center gap-1.5">
+            <span>🎭</span> 1. Dua Kubu Rahasia
+          </div>
+          <p class="text-xs text-amber-950/90">
+            Semua pemain mendapat <strong>1 Kata Rahasia</strong>. Mayoritas adalah <strong>Detektif</strong> (kata sama), sedangkan 1–2 orang adalah <strong>Anomali / Penipu</strong> yang mendapat kata mirip tapi beda!
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 space-y-1">
+          <div class="font-extrabold text-sky-900 flex items-center gap-1.5">
+            <span>🎙️</span> 2. Giliran Klue Suara (30 Detik)
+          </div>
+          <p class="text-xs text-sky-950/90">
+            Saat di <strong>Lobby</strong> semua mic menyala bebas. Begitu game dimulai, giliran bicara diacak! Hanya mic pemain yang sedang mendapat giliran yang menyala selama <strong>30 detik</strong> (bisa diatur Host 10–50 detik). Setelah waktu habis, mic otomatis terkunci!
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-rose-50 border-2 border-rose-300 space-y-1">
+          <div class="font-extrabold text-rose-900 flex items-center gap-1.5">
+            <span>🚨</span> 3. Sidang Tuduhan (15 Detik)
+          </div>
+          <p class="text-xs text-rose-950/90">
+            Setelah semua memberi klue, pemain punya waktu <strong>15 detik</strong> untuk mengetuk dan menuduh siapa Anomali-nya. Tersangka dengan tuduhan terbanyak akan dieliminasi!
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-1">
+          <div class="font-extrabold text-emerald-900 flex items-center gap-1.5">
+            <span>🏆</span> 4. Syarat Menang
+          </div>
+          <ul class="text-xs text-emerald-950/90 list-disc pl-4 space-y-0.5">
+            <li><strong>Tim Detektif Menang:</strong> Berhasil menangkap semua Anomali.</li>
+            <li><strong>Tim Anomali Menang:</strong> Bertahan hingga tersisa 2 pemain atau 4 Detektif salah tereliminasi.</li>
+            <li>Jangan sebut kata rahasiamu secara langsung ya!</li>
+          </ul>
+        </div>
+      </div>
+
+      <button onclick="closeRulesModal()" class="btn-toy w-full py-3 rounded-2xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-xs sm:text-sm">
+        SIAP MAIN, DETEKTIF! 👍
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== 3-SECOND SECRET DOSSIER SPOTLIGHT ==================== -->
-  <div id="word-reveal-overlay" class="hidden fixed inset-0 z-50 bg-noir/95 backdrop-blur-xl flex items-center justify-center p-5">
-    <div class="w-full max-w-sm bg-gradient-to-b from-caseLight to-caseCard border-2 border-clueGold rounded-3xl p-6 text-center shadow-[0_0_80px_-10px_rgba(250,204,21,0.5)] animate-pop-bounce relative overflow-hidden">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-clueGold/20 border border-clueGold/50 text-clueGold text-[11px] font-extrabold uppercase tracking-widest mb-2">
+  <div id="word-reveal-overlay" class="hidden fixed inset-0 z-50 bg-inkNavy/85 backdrop-blur-md flex items-center justify-center p-5">
+    <div class="w-full max-w-sm bg-white card-toy rounded-3xl p-6 text-center shadow-2xl animate-pop-bounce relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-clueGold border-2 border-inkNavy text-inkNavy text-[11px] font-black uppercase tracking-widest mb-2">
         <span>📁</span> BERKAS RAHASIA KAMU
       </div>
 
-      <p class="text-[11px] text-slate-300 font-semibold">Jangan sampai ketahuan penyusup!</p>
+      <p class="text-xs text-slate-600 font-bold">Sstt! Jangan sampai penyusup tahu!</p>
 
-      <div id="overlay-reveal-word" class="my-4 py-6 px-4 rounded-2xl bg-noir/90 border-2 border-dashed border-clueGold/50 font-mono text-3xl sm:text-4xl font-extrabold tracking-wider text-white break-words shadow-inner">
+      <div id="overlay-reveal-word" class="my-4 py-6 px-4 rounded-2xl bg-amber-50 border-2 border-dashed border-inkNavy font-mono text-3xl sm:text-4xl font-extrabold tracking-wider text-inkNavy break-words">
         ------
       </div>
 
-      <div class="flex items-center justify-center gap-2 text-clueGold font-mono font-extrabold text-sm mb-2.5">
+      <div class="flex items-center justify-center gap-2 text-inkNavy font-mono font-extrabold text-sm mb-2.5">
         <span>Disematkan dalam</span>
-        <span id="overlay-reveal-timer" class="w-7 h-7 rounded-xl bg-clueGold text-noir flex items-center justify-center text-sm font-black">3</span>
+        <span id="overlay-reveal-timer" class="w-7 h-7 rounded-xl bg-suspectCrimson text-white border-2 border-inkNavy flex items-center justify-center text-sm font-black">3</span>
         <span>detik</span>
       </div>
 
-      <div class="w-full h-2.5 bg-noir rounded-full overflow-hidden">
-        <div id="overlay-progress-bar" class="h-full bg-gradient-to-r from-clueGold via-amber-400 to-detectiveCyan rounded-full"></div>
+      <div class="w-full h-3 bg-slate-200 border-2 border-inkNavy rounded-full overflow-hidden">
+        <div id="overlay-progress-bar" class="h-full bg-gradient-to-r from-clueGold via-tangerine to-suspectCrimson rounded-full"></div>
       </div>
     </div>
   </div>
 
   <!-- ==================== FUN SUSPECT INTERROGATION / ELIMINATION POPUP ==================== -->
-  <div id="elimination-modal" class="hidden fixed inset-0 z-40 bg-noir/85 backdrop-blur-md flex items-center justify-center p-5">
-    <div class="w-full max-w-sm bg-caseCard border-2 border-slate-700 rounded-3xl p-6 text-center shadow-2xl animate-pop-bounce space-y-4 relative overflow-hidden">
-      <!-- Fun Animated Detective Badge -->
+  <div id="elimination-modal" class="hidden fixed inset-0 z-40 bg-inkNavy/75 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="w-full max-w-sm bg-white card-toy rounded-3xl p-6 text-center shadow-2xl animate-pop-bounce space-y-4 relative overflow-hidden">
       <div class="relative w-24 h-24 mx-auto flex items-center justify-center">
-        <span class="absolute inset-0 rounded-full bg-suspectCrimson/25 animate-ping"></span>
-        <img id="elim-modal-avatar-img" src="" alt="Tersangka" class="relative w-20 h-20 rounded-3xl bg-caseLight border-2 border-clueGold object-cover animate-wiggle shadow-xl" />
+        <span class="absolute inset-0 rounded-full bg-clueGold/50 animate-ping"></span>
+        <img id="elim-modal-avatar-img" src="" alt="Tersangka" class="relative w-20 h-20 rounded-3xl bg-sky-100 border-2 border-inkNavy object-cover animate-wiggle shadow-md" />
       </div>
 
       <div>
-        <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">HASIL SIDANG TUDUHAN</span>
-        <h3 id="elim-modal-name" class="font-display text-2xl font-bold text-white mt-0.5">Nama Pemain</h3>
-        <div id="elim-modal-role-badge" class="inline-block mt-2 px-4 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-suspectCrimson/20 text-rose-300 border border-suspectCrimson/40">
+        <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">HASIL SIDANG TUDUHAN</span>
+        <h3 id="elim-modal-name" class="font-display text-2xl font-bold text-inkNavy mt-0.5">Nama Pemain</h3>
+        <div id="elim-modal-role-badge" class="inline-block mt-2 px-4 py-1 rounded-xl text-xs font-black uppercase tracking-wider bg-rose-100 text-rose-700 border-2 border-inkNavy">
           TERNYATA ANOMALI!
         </div>
       </div>
 
-      <p id="elim-modal-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+      <p id="elim-modal-desc" class="text-xs text-slate-600 font-semibold leading-relaxed"></p>
 
-      <button onclick="closeEliminationModal()" class="btn-arcade w-full py-3.5 rounded-2xl bg-clueGold hover:bg-amber-300 text-noir font-black text-xs sm:text-sm tracking-wide">
+      <button onclick="closeEliminationModal()" class="btn-toy w-full py-3.5 rounded-2xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-xs sm:text-sm tracking-wide">
         LANJUT INVESTIGASI ➔
       </button>
     </div>
   </div>
 
   <!-- ==================== COMPACT FUN DETECTIVE HEADER ==================== -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-noir/85 border-b border-slate-800/90">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 border-b-2 border-inkNavy">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-clueGold via-amber-400 to-orange-500 p-0.5 shadow-lg shadow-clueGold/25 animate-float">
+        <div class="w-10 h-10 rounded-2xl bg-clueGold border-2 border-inkNavy p-0.5 shadow-sm animate-float">
           <img
             src="https://api.dicebear.com/9.x/bottts-neutral/svg?seed=AnomaliBoss&backgroundColor=facc15"
             alt="Maskot Anomali"
-            class="w-full h-full rounded-[14px] object-cover"
+            class="w-full h-full rounded-[12px] object-cover"
           />
         </div>
         <div>
-          <h1 class="font-display tracking-wide text-lg sm:text-xl leading-none text-white flex items-center gap-1.5">
+          <h1 class="font-display tracking-wide text-lg sm:text-xl leading-none text-inkNavy flex items-center gap-1.5">
             ANOMALI
-            <span class="text-[9px] font-mono font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-suspectCrimson/25 text-rose-300 border border-suspectCrimson/40">VOICE PARTY</span>
+            <span class="text-[9px] font-mono font-extrabold uppercase px-1.5 py-0.5 rounded-md bg-clueGold text-inkNavy border border-inkNavy">DETECTIVE</span>
           </h1>
-          <p class="text-[10px] text-slate-400 font-semibold mt-0.5">Bongkar Penyusup Lewat Suara!</p>
+          <p class="text-[10px] text-slate-600 font-bold mt-0.5">Tebak Penyusup Lewat Suara!</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <!-- Global Voice Mic Status Pill -->
-        <button id="voice-status-pill" onclick="handleVoicePillClick()" title="Status Mikrofon Suara" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-caseCard border border-slate-700/90 text-[10px] font-extrabold text-slate-300 transition active:scale-95">
-          <span id="voice-pill-icon">🎙️</span>
-          <span id="voice-pill-text">Aktifkan Mic</span>
+        <!-- Pop-Out Rules Button (Always Accessible & Neat) -->
+        <button onclick="openRulesModal()" title="Cara Bermain & Rules" class="btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-clueGold hover:bg-amber-300 text-[10px] sm:text-xs font-black text-inkNavy">
+          <span>📖</span>
+          <span>Rules</span>
         </button>
 
-        <button id="connection-badge" onclick="toggleSyncModeInfo()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-caseCard border border-slate-800 text-[10px] font-bold text-slate-300">
-          <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <!-- Global Voice Mic Status Pill -->
+        <button id="voice-status-pill" onclick="handleVoicePillClick()" title="Status Mikrofon Suara" class="btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-100 text-[10px] font-black text-inkNavy">
+          <span id="voice-pill-icon">🎙️</span>
+          <span id="voice-pill-text" class="hidden sm:inline">Mic</span>
+        </button>
+
+        <button id="connection-badge" onclick="toggleSyncModeInfo()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border-2 border-inkNavy text-[10px] font-extrabold text-inkNavy">
+          <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
           <span id="connection-text">Sync...</span>
         </button>
 
-        <button id="header-leave-btn" onclick="leaveCurrentRoom()" class="hidden px-3 py-1.5 rounded-xl bg-suspectCrimson/20 hover:bg-suspectCrimson/30 text-rose-300 border border-suspectCrimson/40 text-xs font-extrabold transition active:scale-95">
+        <button id="header-leave-btn" onclick="leaveCurrentRoom()" class="hidden btn-toy px-3 py-1.5 rounded-xl bg-suspectCrimson text-white text-xs font-black">
           Keluar
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Subtle Fallback Notice (Compact) -->
-  <div id="sync-fallback-banner" class="hidden bg-amber-950/90 border-b border-amber-500/30 px-4 py-2 relative z-20">
-    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 text-[11px] text-amber-200">
+  <!-- Subtle Fallback Notice -->
+  <div id="sync-fallback-banner" class="hidden bg-amber-100 border-b-2 border-inkNavy px-4 py-2 relative z-20">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 text-[11px] font-bold text-inkNavy">
       <span id="sync-error-detail" class="truncate">Mode Demo Lokal Aktif</span>
-      <button onclick="retryCloudConnection()" class="shrink-0 px-2.5 py-1 rounded-lg bg-clueGold text-noir font-extrabold text-[10px]">
+      <button onclick="retryCloudConnection()" class="btn-toy shrink-0 px-2.5 py-1 rounded-lg bg-clueGold text-inkNavy font-black text-[10px]">
         Reconnect
       </button>
     </div>
@@ -309,122 +392,104 @@
   <!-- ==================== MAIN CONTAINER ==================== -->
   <main class="relative z-10 flex-1 w-full max-w-2xl mx-auto px-4 py-4 flex flex-col">
 
-    <!-- ==================== VIEW 1: DETECTIVE HQ (LOBBY) ==================== -->
+    <!-- ==================== VIEW 1: DETECTIVE HQ (CLEAN & CHEERFUL LOBBY) ==================== -->
     <section id="view-lobby" class="space-y-4 flex-1 flex flex-col">
 
-      <!-- Fun Hero Banner Card with Stock Mascot -->
-      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-caseCard to-purple-950 border border-agencyViolet/40 p-4 card-comic flex items-center justify-between gap-3">
-        <div class="space-y-1 min-w-0">
-          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-clueGold/20 text-clueGold text-[10px] font-black uppercase tracking-wider">
-            🎭 Party Game Deduksi Suara
-          </span>
-          <h2 class="font-display text-lg sm:text-xl text-white leading-tight">
-            Satu Kata Beda, <span class="text-clueGold">Satu Penipu!</span>
-          </h2>
-          <p class="text-[11px] text-slate-300 leading-snug">
-            Ngobrol bebas di lobby, lalu beri klue <strong>30 detik</strong> saat giliranmu—setelah waktu habis mic otomatis terkunci!
-          </p>
-        </div>
-        <img
-          src="https://api.dicebear.com/9.x/adventurer/svg?seed=DetectiveHero&backgroundColor=b6e3f4"
-          alt="Karakter Detektif"
-          class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 border-clueGold/60 bg-caseLight shrink-0 shadow-lg animate-float"
-        />
-      </div>
-
-      <!-- Agent Badge Input -->
-      <div class="bg-caseCard/95 border border-slate-800 rounded-3xl p-4 card-comic">
-        <div class="flex items-center justify-between mb-2">
-          <label for="input-player-name" class="text-[11px] font-extrabold uppercase tracking-wider text-clueGold flex items-center gap-1.5">
-            <span>🪪</span> Kartu Identitas Detektif
+      <!-- Agent Badge Input (Clean Top Card) -->
+      <div class="bg-white card-toy rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <label for="input-player-name" class="text-xs font-black uppercase tracking-wider text-inkNavy flex items-center gap-1.5">
+            <span class="text-base">🪪</span> Nama Detektif Kamu
           </label>
-          <span class="text-[10px] text-slate-400 font-mono bg-noir px-2 py-0.5 rounded-md border border-slate-800">4–8 Pemain</span>
+          <button onclick="openRulesModal()" class="text-[11px] font-extrabold text-detectiveCyan hover:underline flex items-center gap-1">
+            <span>❓</span> Cara Bermain
+          </button>
         </div>
-        <div class="flex gap-2">
+        <div class="flex gap-2.5">
           <input
             type="text"
             id="input-player-name"
             maxlength="16"
             placeholder="Ketik nama julukanmu..."
-            class="flex-1 bg-noir border-2 border-slate-700/80 focus:border-clueGold rounded-2xl px-3.5 py-2.5 text-white font-bold placeholder:text-slate-600 outline-none transition text-sm"
+            class="flex-1 bg-amber-50/70 border-2 border-inkNavy focus:bg-white focus:ring-2 focus:ring-clueGold rounded-2xl px-3.5 py-2.5 text-inkNavy font-extrabold placeholder:text-slate-400 outline-none transition text-sm"
           />
           <button
             onclick="savePlayerName()"
-            class="btn-arcade px-4 py-2.5 rounded-2xl bg-caseLight hover:bg-slate-700 text-slate-100 font-extrabold text-xs border border-slate-700">
+            class="btn-toy px-4 py-2.5 rounded-2xl bg-partyLime hover:bg-green-400 text-inkNavy font-black text-xs">
             Simpan
           </button>
         </div>
       </div>
 
-      <!-- Create / Join Action Cards -->
+      <!-- Create / Join Colorful Action Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <!-- Host Card -->
-        <div class="bg-gradient-to-br from-caseCard to-indigo-950/60 border-2 border-agencyViolet/45 rounded-3xl p-4 flex flex-col justify-between card-comic">
+        <div class="bg-gradient-to-br from-violet-100 via-purple-50 to-white card-toy rounded-3xl p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2.5">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-agencyViolet/25 text-violet-200 text-[10px] font-black uppercase">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-agencyViolet text-white border-2 border-inkNavy text-[10px] font-black uppercase">
                 👑 Ketua Sidang
               </span>
-              <span class="text-base">🎪</span>
+              <span class="text-xl">🎪</span>
             </div>
             <input
               type="text"
               id="input-room-label"
               maxlength="20"
               placeholder="Nama Meja (opsional)"
-              class="w-full bg-noir/90 border border-slate-700/80 focus:border-agencyViolet rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 outline-none mb-3"
+              class="w-full bg-white border-2 border-inkNavy focus:ring-2 focus:ring-agencyViolet rounded-2xl px-3.5 py-2.5 text-xs font-bold text-inkNavy placeholder:text-slate-400 outline-none mb-3"
             />
           </div>
           <button
             id="btn-create-room"
             onclick="createRoom()"
-            class="btn-arcade w-full py-3 px-4 rounded-2xl bg-agencyViolet hover:bg-violet-500 text-white font-black text-xs sm:text-sm">
+            class="btn-toy w-full py-3 px-4 rounded-2xl bg-agencyViolet hover:bg-violet-500 text-white font-black text-xs sm:text-sm">
             + Buat Meja Baru
           </button>
         </div>
 
         <!-- Join Card -->
-        <div class="bg-gradient-to-br from-caseCard to-amber-950/30 border-2 border-clueGold/35 rounded-3xl p-4 flex flex-col justify-between card-comic">
+        <div class="bg-gradient-to-br from-amber-100 via-yellow-50 to-white card-toy rounded-3xl p-4 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2.5">
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-clueGold/20 text-clueGold text-[10px] font-black uppercase">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-clueGold text-inkNavy border-2 border-inkNavy text-[10px] font-black uppercase">
                 🔑 Masuk Kode
               </span>
-              <span class="text-base">🚀</span>
+              <span class="text-xl">🚀</span>
             </div>
             <input
               type="text"
               id="input-room-code"
               maxlength="4"
               placeholder="KODE 4 HURUF"
-              class="w-full bg-noir border border-slate-700/80 focus:border-clueGold rounded-2xl px-3 py-2 text-center font-mono text-sm font-black tracking-[0.25em] uppercase text-clueGold placeholder:text-slate-600 placeholder:tracking-normal placeholder:font-sans placeholder:text-xs outline-none mb-3"
+              class="w-full bg-white border-2 border-inkNavy focus:ring-2 focus:ring-clueGold rounded-2xl px-3 py-2 text-center font-mono text-sm font-black tracking-[0.25em] uppercase text-inkNavy placeholder:text-slate-400 placeholder:tracking-normal placeholder:font-sans placeholder:text-xs outline-none mb-3"
             />
           </div>
           <button
             onclick="joinRoomByInput()"
-            class="btn-arcade w-full py-3 px-4 rounded-2xl bg-clueGold hover:bg-amber-300 text-noir font-black text-xs sm:text-sm">
+            class="btn-toy w-full py-3 px-4 rounded-2xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-xs sm:text-sm">
             Gabung Meja ➔
           </button>
         </div>
       </div>
 
-      <!-- Live Rooms List -->
-      <div class="bg-caseCard/95 border border-slate-800 rounded-3xl p-4 card-comic flex-1">
+      <!-- Live Rooms List (Always Visible, Auto-Cleaned) -->
+      <div class="bg-white card-toy rounded-3xl p-4 flex-1 flex flex-col">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <span class="relative flex h-2.5 w-2.5">
+            <span class="relative flex h-3 w-3">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border border-inkNavy"></span>
             </span>
-            <h3 class="font-display text-sm sm:text-base tracking-wide text-slate-100">Meja Aktif</h3>
+            <h3 class="font-display text-base sm:text-lg tracking-wide text-inkNavy">Daftar Meja Aktif</h3>
           </div>
-          <span id="rooms-count-badge" class="text-[11px] font-mono font-extrabold text-clueGold bg-noir px-2.5 py-0.5 rounded-lg border border-slate-800">
+          <span id="rooms-count-badge" class="text-xs font-mono font-black text-inkNavy bg-clueGold px-2.5 py-0.5 rounded-xl border-2 border-inkNavy">
             0
           </span>
         </div>
 
-        <div id="online-rooms-list" class="space-y-2.5">
-          <div class="text-center py-6 text-slate-500 text-xs">Memindai frekuensi...</div>
+        <div id="online-rooms-list" class="space-y-2.5 flex-1">
+          <div class="text-center py-6 text-slate-400 font-bold text-xs">Memindai meja aktif...</div>
         </div>
       </div>
     </section>
@@ -433,13 +498,13 @@
     <section id="view-room" class="hidden space-y-3 flex-1 flex-col">
 
       <!-- 1. PINNED SECRET DOSSIER WORD (TOP STICKY) -->
-      <div id="secret-word-container" class="hidden sticky top-[57px] z-20 bg-gradient-to-r from-caseLight via-caseCard to-caseLight border-2 border-clueGold/80 rounded-2xl px-3.5 py-2.5 shadow-[0_8px_30px_-8px_rgba(250,204,21,0.4)] backdrop-blur-md">
+      <div id="secret-word-container" class="hidden sticky top-[58px] z-20 bg-gradient-to-r from-amber-100 via-clueGold/60 to-amber-100 card-toy-sm rounded-2xl px-3.5 py-2.5 backdrop-blur-md">
         <div class="flex items-center justify-between gap-2.5">
           <div class="min-w-0 flex-1">
-            <span class="text-[9px] font-extrabold uppercase tracking-widest text-clueGold block">
+            <span class="text-[9px] font-black uppercase tracking-widest text-inkNavy/80 block">
               🔐 KATA RAHASIA KAMU
             </span>
-            <div id="secret-word-text" class="font-mono text-xl sm:text-2xl font-black tracking-wider text-white select-none truncate">
+            <div id="secret-word-text" class="font-mono text-xl sm:text-2xl font-black tracking-wider text-inkNavy select-none truncate">
               ------
             </div>
           </div>
@@ -447,7 +512,7 @@
           <button
             id="btn-toggle-word"
             onclick="toggleSecretWordVisibility()"
-            class="btn-arcade shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-noir/90 hover:bg-noir border border-slate-700 text-[11px] font-bold text-slate-200">
+            class="btn-toy shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-[11px] font-black text-inkNavy">
             <span id="eye-icon">🙈</span>
             <span id="eye-text">Tutup</span>
           </button>
@@ -455,43 +520,42 @@
       </div>
 
       <!-- 2. COMPACT ROOM STATUS BAR -->
-      <div class="bg-caseCard border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-md">
+      <div class="bg-white card-toy-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
-          <button onclick="copyRoomCode()" title="Salin Kode" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-noir border border-slate-700 hover:border-clueGold font-mono font-black text-xs sm:text-sm text-clueGold tracking-widest transition active:scale-95">
+          <button onclick="copyRoomCode()" title="Salin Kode" class="btn-toy inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-clueGold font-mono font-black text-xs sm:text-sm text-inkNavy tracking-widest">
             <span id="room-code-display">----</span>
             <span class="text-[10px]">📋</span>
           </button>
-          <div class="text-xs text-slate-400 truncate">
-            <span class="font-bold text-white" id="room-player-count">0/8</span>
-            <span id="room-ready-summary" class="ml-1.5 text-emerald-400 font-bold">• Siap 0/0</span>
-            <span id="room-round-badge" class="hidden ml-1.5 text-violet-300 font-bold">• Ronde #<span id="room-round-num">1</span></span>
+          <div class="text-xs text-slate-600 font-bold truncate">
+            <span class="font-black text-inkNavy" id="room-player-count">0/8</span>
+            <span id="room-ready-summary" class="ml-1.5 text-emerald-600 font-extrabold">• Siap 0/0</span>
+            <span id="room-round-badge" class="hidden ml-1.5 text-agencyViolet font-extrabold">• Ronde #<span id="room-round-num">1</span></span>
           </div>
         </div>
 
-        <div id="game-phase-badge" class="shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold">
+        <div id="game-phase-badge" class="shrink-0 px-2.5 py-1 rounded-xl bg-emerald-100 border-2 border-inkNavy text-emerald-900 text-[11px] font-black">
           Lobby
         </div>
       </div>
 
       <!-- VOICE WALKIE-TALKIE LIVE BANNER -->
-      <div id="voice-control-banner" class="bg-gradient-to-r from-slate-900 via-caseCard to-slate-900 border border-slate-700/90 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-md">
+      <div id="voice-control-banner" class="bg-sky-50 card-toy-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div id="voice-banner-icon-box" class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-lg shrink-0">
+          <div id="voice-banner-icon-box" class="w-9 h-9 rounded-xl bg-emerald-300 border-2 border-inkNavy flex items-center justify-center text-lg shrink-0">
             🎙️
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
-              <span id="voice-banner-title" class="text-xs font-black text-emerald-300 truncate">
+              <span id="voice-banner-title" class="text-xs font-black text-inkNavy truncate">
                 Voice Chat Terbuka
               </span>
-              <!-- Animated Equalizer Bars when Live -->
               <div id="voice-eq-bars" class="hidden items-end gap-0.5 h-4">
-                <span class="w-1 bg-emerald-400 rounded-full eq-bar-1"></span>
-                <span class="w-1 bg-clueGold rounded-full eq-bar-2"></span>
-                <span class="w-1 bg-detectiveCyan rounded-full eq-bar-3"></span>
+                <span class="w-1 bg-emerald-500 rounded-full eq-bar-1"></span>
+                <span class="w-1 bg-amber-500 rounded-full eq-bar-2"></span>
+                <span class="w-1 bg-sky-500 rounded-full eq-bar-3"></span>
               </div>
             </div>
-            <p id="voice-banner-desc" class="text-[10px] text-slate-400 truncate">
+            <p id="voice-banner-desc" class="text-[10px] text-slate-600 font-semibold truncate">
               Semua mic menyala bersamaan di lobby & selesai game
             </p>
           </div>
@@ -501,117 +565,115 @@
           <button
             id="btn-voice-permission"
             onclick="enableVoiceMic()"
-            class="btn-arcade px-3 py-1.5 rounded-xl bg-detectiveCyan hover:bg-sky-300 text-noir font-black text-[11px]">
+            class="btn-toy px-3 py-1.5 rounded-xl bg-detectiveCyan text-white font-black text-[11px]">
             Izinkan Mic
           </button>
           <button
             id="btn-self-mute"
             onclick="toggleManualSelfMute()"
-            class="hidden px-2.5 py-1.5 rounded-xl bg-noir border border-slate-700 hover:border-slate-500 text-slate-200 font-bold text-[11px] transition active:scale-95">
+            class="hidden btn-toy px-2.5 py-1.5 rounded-xl bg-white text-inkNavy font-black text-[11px]">
             🔊 Mute
           </button>
         </div>
       </div>
 
       <!-- READY CHECK BAR (WAITING LOBBY ONLY) -->
-      <div id="ready-check-banner" class="hidden bg-caseCard border-2 border-emerald-500/45 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-lg">
+      <div id="ready-check-banner" class="hidden bg-emerald-50 card-toy-sm rounded-2xl p-3.5 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <h3 class="text-xs sm:text-sm font-extrabold text-white">Siap Investigasi?</h3>
-          <p id="ready-status-helper" class="text-[11px] text-slate-400 truncate">Konfirmasi sebelum sidang dimulai</p>
+          <h3 class="text-xs sm:text-sm font-black text-inkNavy">Siap Investigasi?</h3>
+          <p id="ready-status-helper" class="text-[11px] text-slate-600 font-semibold truncate">Konfirmasi sebelum sidang dimulai</p>
         </div>
 
         <button
           id="btn-toggle-ready"
           onclick="togglePlayerReady()"
-          class="btn-arcade shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-noir font-black text-xs">
+          class="btn-toy shrink-0 px-4 py-2.5 rounded-xl bg-partyLime hover:bg-green-400 text-inkNavy font-black text-xs">
           ✓ SAYA SIAP
         </button>
       </div>
 
       <!-- FINAL 3 ALERT -->
-      <div id="final-three-banner" class="hidden bg-suspectCrimson/15 border border-suspectCrimson/50 rounded-2xl px-3.5 py-2.5 text-center animate-siren">
-        <p class="text-xs font-black text-rose-300 uppercase tracking-wide">
+      <div id="final-three-banner" class="hidden bg-rose-100 card-toy-sm rounded-2xl px-3.5 py-2.5 text-center animate-siren">
+        <p class="text-xs font-black text-rose-700 uppercase tracking-wide">
           🚨 3 TERSANGKA TERSISA! SALAH TUDUH = ANOMALI MENANG!
         </p>
       </div>
 
       <!-- COMPACT EVENT TICKER -->
-      <div id="round-announcement-banner" class="hidden bg-caseLight/90 border border-slate-700/80 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+      <div id="round-announcement-banner" class="hidden bg-amber-50 card-toy-sm rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
         <span id="announcement-icon" class="text-lg shrink-0">🔎</span>
         <div class="min-w-0 flex-1">
-          <h4 id="announcement-title" class="text-xs font-extrabold text-white truncate">Info Sidang</h4>
-          <p id="announcement-desc" class="text-[11px] text-slate-300 truncate"></p>
+          <h4 id="announcement-title" class="text-xs font-black text-inkNavy truncate">Info Sidang</h4>
+          <p id="announcement-desc" class="text-[11px] text-slate-600 font-semibold truncate"></p>
         </div>
       </div>
 
-      <!-- 3. INTERROGATION / CLUE TURN PANEL WITH AUTO COUNTDOWN (30s / 10-50s) -->
-      <div id="clue-turn-panel" class="hidden bg-gradient-to-r from-sky-950/95 via-caseCard to-indigo-950/95 border-2 border-detectiveCyan rounded-2xl p-3.5 shadow-xl space-y-2.5">
+      <!-- 3. INTERROGATION / CLUE TURN PANEL WITH AUTO COUNTDOWN -->
+      <div id="clue-turn-panel" class="hidden bg-gradient-to-r from-sky-100 via-white to-cyan-100 card-toy rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-detectiveCyan/20 border border-detectiveCyan/50 flex items-center justify-center text-2xl animate-mic shrink-0">
+            <div class="w-11 h-11 rounded-2xl bg-detectiveCyan border-2 border-inkNavy flex items-center justify-center text-2xl animate-mic shrink-0">
               🎙️
             </div>
             <div class="min-w-0">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider text-detectiveCyan block">
+              <span class="text-[10px] font-black uppercase tracking-wider text-sky-700 block">
                 MIC ON • GILIRAN KLUE
               </span>
-              <h4 id="clue-turn-speaker-text" class="font-display text-base sm:text-lg text-white truncate">
+              <h4 id="clue-turn-speaker-text" class="font-display text-base sm:text-lg text-inkNavy truncate">
                 Menunggu...
               </h4>
             </div>
           </div>
 
-          <!-- Speaker Countdown Timer -->
           <div class="flex items-center gap-2 shrink-0">
-            <div class="text-right bg-noir/70 px-2.5 py-1 rounded-xl border border-detectiveCyan/30">
+            <div class="text-right bg-white px-2.5 py-1 rounded-xl border-2 border-inkNavy">
               <span id="clue-timer-number" class="font-mono text-2xl sm:text-3xl font-black text-detectiveCyan leading-none">30</span>
-              <span class="text-[9px] font-bold uppercase text-slate-400 block">detik</span>
+              <span class="text-[9px] font-extrabold uppercase text-slate-500 block">detik</span>
             </div>
             <button
               id="btn-next-clue-turn"
               onclick="advanceClueTurn()"
-              class="btn-arcade hidden px-3.5 py-2.5 rounded-xl bg-detectiveCyan hover:bg-sky-300 text-noir font-black text-xs">
+              class="btn-toy hidden px-3.5 py-2.5 rounded-xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-xs">
               SELESAI ➔
             </button>
           </div>
         </div>
 
-        <!-- Speaker Progress Bar -->
-        <div class="w-full h-2 bg-noir rounded-full overflow-hidden">
+        <div class="w-full h-2.5 bg-slate-200 border border-inkNavy rounded-full overflow-hidden">
           <div id="clue-progress-bar" class="h-full bg-gradient-to-r from-detectiveCyan to-clueGold transition-all duration-200" style="width: 100%"></div>
         </div>
       </div>
 
-      <!-- 4. ACCUSATION / VOTING PANEL WITH FUN DETECTIVE RADAR ANIMATION -->
-      <div id="countdown-panel" class="hidden bg-gradient-to-r from-rose-950/95 via-caseCard to-amber-950/90 border-2 rounded-2xl p-3.5 text-center shadow-2xl space-y-2 animate-siren">
+      <!-- 4. ACCUSATION / VOTING PANEL -->
+      <div id="countdown-panel" class="hidden bg-gradient-to-r from-rose-100 via-white to-amber-100 card-toy rounded-2xl p-3.5 text-center space-y-2 animate-siren">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 text-left">
             <span class="text-2xl animate-wiggle inline-block">🚨</span>
             <div>
-              <p class="text-xs font-black uppercase tracking-wider text-rose-300">
+              <p class="text-xs font-black uppercase tracking-wider text-rose-700">
                 WAKTU SALING TUDUH! (MIC TERKUNCI)
               </p>
-              <p class="text-[10px] text-slate-300">Ketuk kartu tersangka di bawah!</p>
+              <p class="text-[10px] text-slate-600 font-bold">Ketuk kartu tersangka di bawah!</p>
             </div>
           </div>
-          <div class="flex items-baseline gap-1 bg-noir/80 px-3 py-1 rounded-xl border border-suspectCrimson/40">
-            <span id="countdown-number" class="font-mono text-2xl sm:text-3xl font-black text-clueGold">15</span>
-            <span class="text-[10px] font-bold text-slate-400">dtk</span>
+          <div class="flex items-baseline gap-1 bg-white px-3 py-1 rounded-xl border-2 border-inkNavy">
+            <span id="countdown-number" class="font-mono text-2xl sm:text-3xl font-black text-suspectCrimson">15</span>
+            <span class="text-[10px] font-extrabold text-slate-500">dtk</span>
           </div>
         </div>
 
-        <div class="w-full h-2 bg-noir rounded-full overflow-hidden">
-          <div id="voting-progress-bar" class="h-full bg-gradient-to-r from-clueGold via-orange-500 to-suspectCrimson transition-all duration-200" style="width: 100%"></div>
+        <div class="w-full h-2.5 bg-slate-200 border border-inkNavy rounded-full overflow-hidden">
+          <div id="voting-progress-bar" class="h-full bg-gradient-to-r from-clueGold via-tangerine to-suspectCrimson transition-all duration-200" style="width: 100%"></div>
         </div>
       </div>
 
       <!-- 5. SUSPECT LINEUP GRID (KURSI PEMAIN) -->
       <div class="space-y-2 pt-0.5">
         <div class="flex items-center justify-between px-1">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+          <h3 class="text-xs font-black uppercase tracking-wider text-inkNavy flex items-center gap-1.5">
             <span>🔍</span> Lineup Tersangka (<span id="alive-count-label">0</span>)
           </h3>
-          <span id="vote-progress-label" class="hidden text-[11px] font-mono font-bold text-clueGold">
+          <span id="vote-progress-label" class="hidden text-xs font-mono font-black text-suspectCrimson bg-rose-100 px-2 py-0.5 rounded-lg border border-inkNavy">
             Tuduhan: 0/0
           </span>
         </div>
@@ -622,36 +684,35 @@
       </div>
 
       <!-- CURRENT ACCUSATION STATUS BAR -->
-      <div id="voting-helper-bar" class="hidden bg-caseCard border border-slate-800 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
-        <span class="text-slate-400 font-semibold">Tuduhanmu:</span>
-        <div id="my-current-vote-badge" class="font-extrabold text-slate-300">
+      <div id="voting-helper-bar" class="hidden bg-white card-toy-sm rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+        <span class="text-slate-600 font-bold">Tuduhanmu:</span>
+        <div id="my-current-vote-badge" class="font-black text-inkNavy">
           Belum menuduh
         </div>
       </div>
 
-      <!-- 6. HOST CONTROL PANEL (WITH 10-50s CLUE DURATION CUSTOMIZER) -->
-      <div id="admin-controls-panel" class="hidden bg-caseCard border-2 border-agencyViolet/45 rounded-3xl p-4 space-y-3 card-comic mt-auto">
+      <!-- 6. HOST CONTROL PANEL -->
+      <div id="admin-controls-panel" class="hidden bg-violet-50 card-toy rounded-3xl p-4 space-y-3 mt-auto">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-violet-300 flex items-center gap-1.5">
+          <span class="text-[11px] font-black uppercase tracking-wider text-agencyViolet flex items-center gap-1.5">
             <span>👑</span> Kontrol Ketua Sidang
           </span>
-          <span id="admin-duration-badge" class="text-xs font-mono font-black text-clueGold bg-noir px-2.5 py-0.5 rounded-lg border border-slate-800">
+          <span id="admin-duration-badge" class="text-xs font-mono font-black text-inkNavy bg-clueGold px-2.5 py-0.5 rounded-lg border-2 border-inkNavy">
             Klue: 30 Detik
           </span>
         </div>
 
-        <!-- Custom Clue Timer Slider (10 - 50 Seconds) -->
-        <div id="clue-duration-setting-box" class="bg-noir/75 border border-slate-800 rounded-2xl p-3 space-y-2">
+        <div id="clue-duration-setting-box" class="bg-white border-2 border-inkNavy rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-300 font-bold">⏱️ Durasi Mic Nyala per Pemain</span>
+            <span class="text-inkNavy font-extrabold">⏱️ Durasi Mic per Pemain</span>
             <div class="flex items-center gap-1">
-              <button onclick="setClueDurationPreset(15)" class="px-2 py-0.5 rounded-lg bg-caseLight hover:bg-slate-700 text-[10px] font-mono font-bold text-slate-300">15s</button>
-              <button onclick="setClueDurationPreset(30)" class="px-2 py-0.5 rounded-lg bg-caseLight hover:bg-slate-700 text-[10px] font-mono font-bold text-clueGold">30s</button>
-              <button onclick="setClueDurationPreset(45)" class="px-2 py-0.5 rounded-lg bg-caseLight hover:bg-slate-700 text-[10px] font-mono font-bold text-slate-300">45s</button>
+              <button onclick="setClueDurationPreset(15)" class="px-2 py-0.5 rounded-lg bg-slate-100 border border-inkNavy hover:bg-amber-100 text-[10px] font-mono font-black text-inkNavy">15s</button>
+              <button onclick="setClueDurationPreset(30)" class="px-2 py-0.5 rounded-lg bg-clueGold border border-inkNavy text-[10px] font-mono font-black text-inkNavy">30s</button>
+              <button onclick="setClueDurationPreset(45)" class="px-2 py-0.5 rounded-lg bg-slate-100 border border-inkNavy hover:bg-amber-100 text-[10px] font-mono font-black text-inkNavy">45s</button>
             </div>
           </div>
           <div class="flex items-center gap-3">
-            <span class="text-[10px] font-mono text-slate-500">10s</span>
+            <span class="text-[10px] font-mono font-bold text-slate-500">10s</span>
             <input
               type="range"
               id="input-clue-duration"
@@ -663,7 +724,7 @@
               onchange="saveClueDurationSetting(this.value)"
               class="flex-1"
             />
-            <span class="text-[10px] font-mono text-slate-500">50s</span>
+            <span class="text-[10px] font-mono font-bold text-slate-500">50s</span>
           </div>
         </div>
 
@@ -671,54 +732,54 @@
           <button
             id="btn-admin-start"
             onclick="adminStartNewRound()"
-            class="btn-arcade flex-1 min-w-[160px] py-3 px-4 rounded-2xl bg-gradient-to-r from-clueGold to-amber-500 hover:from-amber-300 hover:to-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-noir font-black text-xs sm:text-sm">
+            class="btn-toy flex-1 min-w-[160px] py-3 px-4 rounded-2xl bg-clueGold hover:bg-amber-300 disabled:opacity-45 disabled:cursor-not-allowed text-inkNavy font-black text-xs sm:text-sm">
             Mulai Investigasi
           </button>
 
           <button
             id="btn-admin-add-bot"
             onclick="adminAddDemoBot()"
-            class="btn-arcade hidden py-3 px-3.5 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-extrabold text-xs">
+            class="btn-toy hidden py-3 px-3.5 rounded-2xl bg-partyLime hover:bg-green-400 text-inkNavy font-black text-xs">
             + Bot
           </button>
 
           <button
             id="btn-admin-skip-clue"
             onclick="advanceClueTurn(true)"
-            class="btn-arcade hidden py-3 px-3.5 rounded-2xl bg-detectiveCyan/20 hover:bg-detectiveCyan/30 border border-detectiveCyan/40 text-sky-200 font-extrabold text-xs">
+            class="btn-toy hidden py-3 px-3.5 rounded-2xl bg-detectiveCyan text-white font-black text-xs">
             Skip Giliran ➔
           </button>
 
           <button
             id="btn-admin-force-vote"
             onclick="adminForceFinishVoting()"
-            class="btn-arcade hidden py-3 px-3.5 rounded-2xl bg-suspectCrimson/20 hover:bg-suspectCrimson/30 border border-suspectCrimson/40 text-rose-200 font-extrabold text-xs">
+            class="btn-toy hidden py-3 px-3.5 rounded-2xl bg-suspectCrimson text-white font-black text-xs">
             Tutup Vote
           </button>
         </div>
       </div>
 
       <!-- 7. CASE CLOSED (GAME OVER) PANEL -->
-      <div id="gameover-panel" class="hidden bg-gradient-to-b from-caseLight to-caseCard border-2 border-clueGold rounded-3xl p-5 shadow-2xl space-y-4 animate-pop-bounce">
+      <div id="gameover-panel" class="hidden bg-white card-toy rounded-3xl p-5 space-y-4 animate-pop-bounce">
         <div class="text-center space-y-1">
           <div id="gameover-emoji" class="text-5xl mb-1 animate-float">🏆</div>
-          <h2 id="gameover-title" class="font-display text-2xl sm:text-3xl text-white tracking-wide">
+          <h2 id="gameover-title" class="font-display text-2xl sm:text-3xl text-inkNavy tracking-wide">
             KASUS TERPECAHKAN!
           </h2>
-          <p id="gameover-subtitle" class="text-xs text-slate-300"></p>
-          <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">
+          <p id="gameover-subtitle" class="text-xs text-slate-600 font-bold"></p>
+          <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-emerald-100 border-2 border-inkNavy text-emerald-900 text-[10px] font-black">
             🎙️ Mic Semua Pemain Kembali Menyala!
           </span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 bg-noir/90 p-3 rounded-2xl border border-slate-800">
-          <div class="text-center border-r border-slate-800 pr-2">
-            <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-400 block">Kata Detektif</span>
-            <span id="reveal-citizen-word" class="font-mono text-sm sm:text-base font-black text-white mt-0.5 block">-</span>
+        <div class="grid grid-cols-2 gap-2.5 bg-amber-50 p-3 rounded-2xl border-2 border-inkNavy">
+          <div class="text-center border-r-2 border-inkNavy/20 pr-2">
+            <span class="text-[9px] font-black uppercase tracking-wider text-emerald-700 block">Kata Detektif</span>
+            <span id="reveal-citizen-word" class="font-mono text-sm sm:text-base font-black text-inkNavy mt-0.5 block">-</span>
           </div>
           <div class="text-center pl-2">
-            <span class="text-[9px] font-extrabold uppercase tracking-wider text-suspectCrimson block">Kata Anomali</span>
-            <span id="reveal-anomaly-word" class="font-mono text-sm sm:text-base font-black text-clueGold mt-0.5 block">-</span>
+            <span class="text-[9px] font-black uppercase tracking-wider text-suspectCrimson block">Kata Anomali</span>
+            <span id="reveal-anomaly-word" class="font-mono text-sm sm:text-base font-black text-rose-600 mt-0.5 block">-</span>
           </div>
         </div>
 
@@ -728,12 +789,12 @@
           <button
             id="btn-gameover-restart"
             onclick="adminResetToLobbyReady()"
-            class="btn-arcade hidden flex-1 py-3 px-4 rounded-2xl bg-clueGold hover:bg-amber-300 text-noir font-black text-xs sm:text-sm">
+            class="btn-toy hidden flex-1 py-3 px-4 rounded-2xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-xs sm:text-sm">
             Kasus Baru ↻
           </button>
           <button
             onclick="leaveCurrentRoom()"
-            class="btn-arcade flex-1 py-3 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700">
+            class="btn-toy flex-1 py-3 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-inkNavy font-black text-xs sm:text-sm">
             Keluar
           </button>
         </div>
@@ -742,6 +803,13 @@
     </section>
 
   </main>
+
+  <!-- ==================== FOOTER CREDIT ==================== -->
+  <footer class="relative z-10 py-3 text-center">
+    <p class="text-[11px] font-bold text-slate-500 tracking-wide">
+      game dibuat oleh <span class="font-black text-inkNavy">prof.jayz</span>
+    </p>
+  </footer>
 
   <!-- Firebase v10.14.1 Modular SDK (RTDB + Firestore + Dual-Sync Local Fallback) -->
   <script type="module">
@@ -755,6 +823,7 @@
       remove,
       onValue,
       onChildAdded,
+      onDisconnect,
       off,
       runTransaction as rtdbRunTransaction
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -784,6 +853,10 @@
     const app = initializeApp(firebaseConfig);
     const rtdb = getDatabase(app);
     const fsDb = getFirestore(app);
+
+    // Room Auto-Expiration Constants
+    const ADMIN_IDLE_TIMEOUT_MS = 10 * 60 * 1000;      // 10 menit admin tidak standby/aktif -> hapus otomatis
+    const ROOM_INACTIVITY_TIMEOUT_MS = 2 * 60 * 60 * 1000; // 2 jam tidak ada aktivitas -> hapus otomatis
 
     // ==================== 2. INDONESIAN SIMILAR WORD PAIRS BANK ====================
     const WORD_PAIRS = [
@@ -820,16 +893,24 @@
 
     const BOT_NAMES = ["Bot Ari", "Bot Siska", "Bot Dimas", "Bot Tara", "Bot Kevin", "Bot Nanda", "Bot Yoga"];
 
-    // Fun Stock Character Avatars (DiceBear Illustrated Characters)
     function getFunnyAvatarUrl(seed, index) {
       const styles = ["adventurer", "bottts-neutral", "fun-emoji", "avataaars", "big-ears", "lorelei", "micah", "personas"];
       const style = styles[index % styles.length];
-      return `https://api.dicebear.com/9.x/${style}/svg?seed=${encodeURIComponent(seed || ("Agent" + index))}&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf`;
+      return `https://api.dicebear.com/9.x/${style}/svg?seed=${encodeURIComponent(seed || ("Agent" + index))}&backgroundColor=fde047,bae6fd,ddd6fe,fecdd3,bbf7d0`;
     }
 
-    // ==================== 3. DUAL-SYNC STORAGE ENGINE ====================
-    const LOCAL_STORAGE_ROOMS_KEY = "anomali_local_rooms_v2";
-    const broadcastChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("anomali_sync_channel_v2") : null;
+    // ==================== 3. POP-OUT RULES MODAL ====================
+    window.openRulesModal = function() {
+      document.getElementById("rules-modal").classList.remove("hidden");
+    };
+
+    window.closeRulesModal = function() {
+      document.getElementById("rules-modal").classList.add("hidden");
+    };
+
+    // ==================== 4. DUAL-SYNC STORAGE ENGINE ====================
+    const LOCAL_STORAGE_ROOMS_KEY = "anomali_local_rooms_v3";
+    const broadcastChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("anomali_sync_channel_v3") : null;
 
     const storageEngine = {
       mode: "connecting",
@@ -974,12 +1055,20 @@
     }
 
     async function dbDeleteRoom(roomCode) {
-      if (storageEngine.mode === "rtdb") await remove(ref(rtdb, `rooms/${roomCode}`));
-      else if (storageEngine.mode === "firestore") await deleteDoc(doc(fsDb, "rooms", roomCode));
-      else {
-        const map = getLocalRoomsMap();
-        delete map[roomCode];
-        saveLocalRoomsMap(map);
+      if (!roomCode) return;
+      try {
+        if (storageEngine.mode === "rtdb") {
+          await remove(ref(rtdb, `rooms/${roomCode}`));
+          await remove(ref(rtdb, `voice_signals/${roomCode}`)).catch(() => {});
+        } else if (storageEngine.mode === "firestore") {
+          await deleteDoc(doc(fsDb, "rooms", roomCode));
+        } else {
+          const map = getLocalRoomsMap();
+          delete map[roomCode];
+          saveLocalRoomsMap(map);
+        }
+      } catch (e) {
+        console.warn("Delete room error:", e);
       }
     }
 
@@ -1009,14 +1098,154 @@
       }
     }
 
-    // ==================== 4. WEBRTC VOICE ENGINE (STRICT TURN-GATED MIC) ====================
-    // Rules:
-    // - Before game starts (status === "waiting") & after game ends (status === "gameover"): ALL players' mics are ON simultaneously!
-    // - During game (status === "playing"):
-    //     * When turnPhase === "clue": ONLY the active speaker whose 30s timer is running has their mic ON!
-    //     * When 30s expires or turn advances, their mic IMMEDIATELY shuts OFF (track.enabled = false) & incoming audio from non-speakers is also gated!
-    //     * When turnPhase === "voting": ALL mics are OFF so players focus on voting!
+    // ==================== 5. AUTO-CLEANUP & PRESENCE ENGINE ====================
+    // Ensures room is deleted automatically from Firebase & active list when:
+    // 1. Admin is no longer inside (leaves, closes tab, or refreshes page)
+    // 2. Admin is idle / not standing by for 10 minutes
+    // 3. Room has no activity for 2 hours
 
+    const presenceEngine = {
+      heartbeatInterval: null,
+      watchdogInterval: null,
+      lastUserInteractionAt: Date.now(),
+      onDisconnectRef: null
+    };
+
+    function markUserActive() {
+      presenceEngine.lastUserInteractionAt = Date.now();
+    }
+
+    ["click", "touchstart", "keydown", "mousemove"].forEach(evt => {
+      window.addEventListener(evt, markUserActive, { passive: true });
+    });
+
+    function isRoomStaleOrOrphaned(data, now = Date.now()) {
+      if (!data || !data.players || !data.adminId) return true;
+      const players = data.players;
+      const adminPlayer = players[data.adminId];
+
+      // 1. Admin sudah tidak ada di dalam daftar pemain room
+      if (!adminPlayer) return true;
+
+      // 2. Admin tidak standby / tidak aktif selama 10 menit
+      const adminLastSeen = typeof data.adminLastSeen === "number"
+        ? data.adminLastSeen
+        : (typeof data.updatedAt === "number" ? data.updatedAt : now);
+      if ((now - adminLastSeen) > ADMIN_IDLE_TIMEOUT_MS) return true;
+
+      // 3. Tidak ada aktivitas di dalam room selama 2 jam
+      const lastActivity = typeof data.updatedAt === "number" ? data.updatedAt : now;
+      if ((now - lastActivity) > ROOM_INACTIVITY_TIMEOUT_MS) return true;
+
+      return false;
+    }
+
+    function registerAdminDisconnectHook(roomCode, isAdmin) {
+      clearAdminDisconnectHook();
+      if (!isAdmin || storageEngine.mode !== "rtdb" || !roomCode) return;
+      try {
+        const roomRef = ref(rtdb, `rooms/${roomCode}`);
+        const voiceRef = ref(rtdb, `voice_signals/${roomCode}`);
+        onDisconnect(roomRef).remove();
+        onDisconnect(voiceRef).remove();
+        presenceEngine.onDisconnectRef = { roomRef, voiceRef };
+      } catch (e) {
+        console.warn("onDisconnect setup error:", e);
+      }
+    }
+
+    function clearAdminDisconnectHook() {
+      if (presenceEngine.onDisconnectRef) {
+        try {
+          onDisconnect(presenceEngine.onDisconnectRef.roomRef).cancel();
+          onDisconnect(presenceEngine.onDisconnectRef.voiceRef).cancel();
+        } catch (_) {}
+        presenceEngine.onDisconnectRef = null;
+      }
+    }
+
+    function startRoomPresenceWatchdog() {
+      stopRoomPresenceWatchdog();
+      presenceEngine.lastUserInteractionAt = Date.now();
+
+      // Heartbeat every 20 seconds while user is standing by (< 10 mins idle)
+      presenceEngine.heartbeatInterval = setInterval(async () => {
+        const code = state.currentRoomCode;
+        const data = state.roomData;
+        if (!code || !data) return;
+
+        const now = Date.now();
+        const isAdmin = data.adminId === state.playerId;
+
+        if (isAdmin) {
+          const idleDuration = now - presenceEngine.lastUserInteractionAt;
+          if (idleDuration >= ADMIN_IDLE_TIMEOUT_MS) {
+            // Admin idle >= 10 minutes -> Delete room from Firebase & exit
+            clearAdminDisconnectHook();
+            await dbDeleteRoom(code);
+            showToast("Room dihapus otomatis karena admin tidak aktif 10 menit.", "warning");
+            exitRoomToLobbyUI();
+            return;
+          }
+
+          // Update adminLastSeen heartbeat so others & lobby know admin is still standing by
+          dbMutateRoom(code, (d) => {
+            if (!d || d.adminId !== state.playerId) return d;
+            d.adminLastSeen = now;
+            return d;
+          }).catch(() => {});
+        } else {
+          // Non-admin checks if room became stale (admin gone / >10m admin idle / >2h inactive)
+          if (isRoomStaleOrOrphaned(data, now)) {
+            await dbDeleteRoom(code);
+            showToast("Meja ditutup otomatis karena tidak ada aktivitas.", "warning");
+            exitRoomToLobbyUI();
+          }
+        }
+      }, 20000);
+    }
+
+    function stopRoomPresenceWatchdog() {
+      if (presenceEngine.heartbeatInterval) {
+        clearInterval(presenceEngine.heartbeatInterval);
+        presenceEngine.heartbeatInterval = null;
+      }
+      clearAdminDisconnectHook();
+    }
+
+    // Immediate cleanup when admin refreshes or closes the tab/browser
+    function handlePageExitCleanup() {
+      const code = state.currentRoomCode;
+      const data = state.roomData;
+      if (!code || !data) return;
+
+      const isAdmin = data.adminId === state.playerId;
+      if (isAdmin) {
+        // Delete immediately from Firebase REST API using keepalive fetch so refresh/close deletes it reliably!
+        if (storageEngine.mode === "rtdb") {
+          try {
+            fetch(`${firebaseConfig.databaseURL}/rooms/${code}.json`, {
+              method: "DELETE",
+              keepalive: true
+            }).catch(() => {});
+            fetch(`${firebaseConfig.databaseURL}/voice_signals/${code}.json`, {
+              method: "DELETE",
+              keepalive: true
+            }).catch(() => {});
+          } catch (_) {}
+        } else if (storageEngine.mode === "local") {
+          const map = getLocalRoomsMap();
+          delete map[code];
+          localStorage.setItem(LOCAL_STORAGE_ROOMS_KEY, JSON.stringify(map));
+        }
+        sessionStorage.removeItem("anomali_tab_room");
+      }
+    }
+
+    window.addEventListener("pagehide", handlePageExitCleanup);
+    window.addEventListener("beforeunload", handlePageExitCleanup);
+
+    // ==================== 6. WEBRTC VOICE ENGINE (STRICT TURN-GATED MIC) ====================
     const ICE_SERVERS = {
       iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
@@ -1033,7 +1262,7 @@
       analyser: null,
       vadInterval: null,
       isLocalSpeaking: false,
-      peers: new Map(), // remotePeerId -> { pc, audioEl, pendingCandidates: [] }
+      peers: new Map(),
       signalUnsub: null,
       activeRoomCode: null
     };
@@ -1059,11 +1288,8 @@
     }
 
     window.handleVoicePillClick = function() {
-      if (!voiceEngine.micGranted) {
-        enableVoiceMic();
-      } else {
-        toggleManualSelfMute();
-      }
+      if (!voiceEngine.micGranted) enableVoiceMic();
+      else toggleManualSelfMute();
     };
 
     window.toggleManualSelfMute = function() {
@@ -1102,7 +1328,6 @@
         voiceEngine.micGranted = true;
         setupLocalVoiceActivityDetector(stream);
 
-        // Attach tracks to any existing peer connections
         voiceEngine.peers.forEach((peerObj, remoteId) => {
           const senders = peerObj.pc.getSenders();
           if (senders.length === 0) {
@@ -1121,9 +1346,8 @@
         if (!silent) showToast("🎙️ Mikrofon aktif! Siap ngobrol.", "success");
         return true;
       } catch (err) {
-        console.warn("Mic permission denied/unavailable:", err);
         voiceEngine.micGranted = false;
-        if (!silent) showToast("Izin mikrofon ditolak browser. Klik ikon gembok di URL untuk mengizinkan.", "warning");
+        if (!silent) showToast("Izin mikrofon ditolak browser.", "warning");
         updateVoiceUI(false, "Izin Ditolak");
         return false;
       }
@@ -1174,7 +1398,6 @@
       else myCard.classList.remove("seat-talking-loud");
     }
 
-    // Core Gatekeeper: Controls who can transmit & who can be heard in real-time
     function enforceVoiceGate(data) {
       if (!data) return;
 
@@ -1189,16 +1412,13 @@
       let gateReason = "";
 
       if (status === "waiting") {
-        // Before game starts -> ALL mics ON simultaneously
         isAllowedByGameRule = true;
         gateReason = "LOBBY_OPEN";
       } else if (status === "gameover") {
-        // After game ends -> ALL mics ON simultaneously
         isAllowedByGameRule = true;
         gateReason = "GAMEOVER_OPEN";
       } else if (status === "playing") {
         if (turnPhase === "clue" && currentSpeakerId === state.playerId && me?.alive) {
-          // Check strict 30s (or configured duration) window
           const elapsedSec = data.clueTurnStartedAt ? (Date.now() - data.clueTurnStartedAt) / 1000 : 0;
           if (elapsedSec < durationSec) {
             isAllowedByGameRule = true;
@@ -1217,19 +1437,16 @@
       const shouldTransmit = Boolean(voiceEngine.micGranted && isAllowedByGameRule && !voiceEngine.manualSelfMute);
       voiceEngine.canTransmitNow = shouldTransmit;
 
-      // Physically enable/disable microphone audio tracks on phone
       if (voiceEngine.localStream) {
         voiceEngine.localStream.getAudioTracks().forEach(track => {
           track.enabled = shouldTransmit;
         });
       }
 
-      // Play subtle walkie-talkie beep when mic turns ON/OFF during gameplay
       if (status === "playing" && prevTransmit !== shouldTransmit && voiceEngine.micGranted) {
         playVoiceCueSound(shouldTransmit);
       }
 
-      // Also gate incoming remote audio elements so ONLY allowed speakers are heard during gameplay
       voiceEngine.peers.forEach((peerObj, remoteId) => {
         if (!peerObj.audioEl) return;
         if (status === "waiting" || status === "gameover") {
@@ -1259,15 +1476,15 @@
       const muteBtn = document.getElementById("btn-self-mute");
 
       if (!voiceEngine.micGranted) {
-        pill.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-detectiveCyan/20 border border-detectiveCyan/50 text-[10px] font-black text-detectiveCyan transition active:scale-95 animate-pulse";
+        pill.className = "btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-200 text-[10px] font-black text-inkNavy animate-pulse";
         pillIcon.textContent = "🎙️";
-        pillText.textContent = "Aktifkan Mic";
+        pillText.textContent = "Mic";
 
         if (banner) {
-          banner.className = "bg-gradient-to-r from-sky-950/70 via-caseCard to-indigo-950/70 border border-detectiveCyan/45 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-md";
-          iconBox.className = "w-9 h-9 rounded-xl bg-detectiveCyan/20 border border-detectiveCyan/40 flex items-center justify-center text-lg shrink-0";
+          banner.className = "bg-sky-50 card-toy-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3";
+          iconBox.className = "w-9 h-9 rounded-xl bg-sky-200 border-2 border-inkNavy flex items-center justify-center text-lg shrink-0";
           iconBox.textContent = "🎙️";
-          titleEl.className = "text-xs font-black text-detectiveCyan truncate";
+          titleEl.className = "text-xs font-black text-inkNavy truncate";
           titleEl.textContent = "Aktifkan Suara Ponsel (Voice Chat)";
           descEl.textContent = "Ketuk 'Izinkan Mic' agar suaramu terdengar saat giliran klue!";
           eqBars.classList.add("hidden");
@@ -1278,23 +1495,22 @@
         return;
       }
 
-      // Mic permission is granted
       permBtn.classList.add("hidden");
       muteBtn.classList.remove("hidden");
       muteBtn.textContent = voiceEngine.manualSelfMute ? "🔇 Unmute" : "🔊 Mute";
       muteBtn.className = voiceEngine.manualSelfMute
-        ? "px-2.5 py-1.5 rounded-xl bg-suspectCrimson/25 border border-suspectCrimson/50 text-rose-200 font-extrabold text-[11px] transition active:scale-95"
-        : "px-2.5 py-1.5 rounded-xl bg-noir border border-slate-700 hover:border-slate-500 text-slate-200 font-bold text-[11px] transition active:scale-95";
+        ? "btn-toy px-2.5 py-1.5 rounded-xl bg-rose-200 text-rose-900 font-black text-[11px]"
+        : "btn-toy px-2.5 py-1.5 rounded-xl bg-white text-inkNavy font-black text-[11px]";
 
       if (isMicLive) {
-        pill.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-400 text-[10px] font-black text-emerald-300 transition active:scale-95";
+        pill.className = "btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-partyLime text-[10px] font-black text-inkNavy";
         pillIcon.textContent = "🟢";
-        pillText.textContent = "MIC ON";
+        pillText.textContent = "ON";
 
-        banner.className = "bg-gradient-to-r from-emerald-950/80 via-caseCard to-teal-950/80 border-2 border-emerald-400/70 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-lg";
-        iconBox.className = "w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-400 flex items-center justify-center text-lg shrink-0 animate-mic";
+        banner.className = "bg-emerald-50 card-toy-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3";
+        iconBox.className = "w-9 h-9 rounded-xl bg-partyLime border-2 border-inkNavy flex items-center justify-center text-lg shrink-0 animate-mic";
         iconBox.textContent = "🎙️";
-        titleEl.className = "text-xs font-black text-emerald-300 truncate";
+        titleEl.className = "text-xs font-black text-emerald-900 truncate";
         eqBars.classList.remove("hidden");
         eqBars.classList.add("flex");
 
@@ -1306,14 +1522,14 @@
           descEl.textContent = "Semua pemain bisa ngobrol bebas sekarang.";
         }
       } else {
-        pill.className = "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-rose-950/80 border border-suspectCrimson/50 text-[10px] font-black text-rose-300 transition active:scale-95";
+        pill.className = "btn-toy flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-200 text-[10px] font-black text-rose-900";
         pillIcon.textContent = "🔇";
-        pillText.textContent = "MIC OFF";
+        pillText.textContent = "OFF";
 
-        banner.className = "bg-caseCard border border-slate-800 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 shadow-md";
-        iconBox.className = "w-9 h-9 rounded-xl bg-suspectCrimson/15 border border-suspectCrimson/30 flex items-center justify-center text-lg shrink-0";
+        banner.className = "bg-slate-100 card-toy-sm rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3";
+        iconBox.className = "w-9 h-9 rounded-xl bg-rose-200 border-2 border-inkNavy flex items-center justify-center text-lg shrink-0";
         iconBox.textContent = "🔇";
-        titleEl.className = "text-xs font-black text-rose-300 truncate";
+        titleEl.className = "text-xs font-black text-rose-800 truncate";
         eqBars.classList.add("hidden");
         eqBars.classList.remove("flex");
 
@@ -1336,15 +1552,13 @@
       }
     }
 
-    // ==================== 5. WEBRTC SIGNALING VIA FIREBASE RTDB ====================
+    // ==================== 7. WEBRTC SIGNALING VIA FIREBASE RTDB ====================
     function startVoiceSignaling(roomCode) {
       stopVoiceSignaling();
       if (storageEngine.mode !== "rtdb") return;
 
       voiceEngine.activeRoomCode = roomCode;
       const inboxRef = ref(rtdb, `voice_signals/${roomCode}/${state.playerId}`);
-
-      // Clean old signals for this player on join
       remove(inboxRef).catch(() => {});
 
       const handleIncomingSignal = async (snapshot) => {
@@ -1421,7 +1635,6 @@
       if (voiceEngine.localStream) {
         voiceEngine.localStream.getTracks().forEach(track => pc.addTrack(track, voiceEngine.localStream));
       } else {
-        // Receive-only transceiver so player can still hear others even before granting mic
         pc.addTransceiver("audio", { direction: "recvonly" });
       }
 
@@ -1477,12 +1690,10 @@
 
       const activeSet = new Set(humanIds);
 
-      // Remove disconnected peers
       Array.from(voiceEngine.peers.keys()).forEach(remoteId => {
         if (!activeSet.has(remoteId)) removePeerConnection(remoteId);
       });
 
-      // Deterministic offerer: lexicographically smaller playerId initiates offer
       humanIds.forEach(async (remoteId) => {
         if (!voiceEngine.peers.has(remoteId)) {
           const peerObj = getOrCreatePeerConnection(remoteId);
@@ -1520,7 +1731,7 @@
       voiceEngine.activeRoomCode = null;
     }
 
-    // ==================== 6. SESSION & STATE ====================
+    // ==================== 8. SESSION & STATE ====================
     function getOrCreatePlayerId() {
       let id = sessionStorage.getItem("anomali_tab_player_id");
       if (!id) {
@@ -1556,17 +1767,17 @@
       revealTickIntervalId: null
     };
 
-    // ==================== 7. UI HELPERS ====================
+    // ==================== 9. UI HELPERS ====================
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
       const toast = document.createElement("div");
       const colors = {
-        info: "bg-caseLight border-slate-700 text-white",
-        success: "bg-emerald-950/95 border-emerald-500/60 text-emerald-200",
-        error: "bg-rose-950/95 border-rose-500/60 text-rose-200",
-        warning: "bg-amber-950/95 border-amber-500/60 text-amber-200"
+        info: "bg-white text-inkNavy",
+        success: "bg-emerald-100 text-emerald-950",
+        error: "bg-rose-100 text-rose-950",
+        warning: "bg-amber-100 text-amber-950"
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border-2 shadow-2xl text-xs font-extrabold flex items-center justify-between gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl card-toy-sm text-xs font-extrabold flex items-center justify-between gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
       toast.innerHTML = `<span>${message}</span>`;
       container.appendChild(toast);
 
@@ -1580,9 +1791,9 @@
     function setConnectionStatus(status, text) {
       const dot = document.getElementById("connection-dot");
       const label = document.getElementById("connection-text");
-      if (status === "connected") dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-      else if (status === "local") dot.className = "w-2 h-2 rounded-full bg-clueGold";
-      else dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+      if (status === "connected") dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+      else if (status === "local") dot.className = "w-2 h-2 rounded-full bg-amber-500";
+      else dot.className = "w-2 h-2 rounded-full bg-amber-500 animate-ping";
       label.textContent = text;
     }
 
@@ -1595,14 +1806,14 @@
 
     function getAvatarGradient(index) {
       const gradients = [
-        "from-amber-400 to-orange-500",
-        "from-violet-500 to-indigo-600",
-        "from-emerald-400 to-teal-600",
-        "from-rose-400 to-pink-600",
-        "from-cyan-400 to-blue-600",
-        "from-fuchsia-400 to-purple-600",
-        "from-lime-400 to-green-600",
-        "from-sky-400 to-indigo-500"
+        "from-amber-300 to-yellow-400",
+        "from-violet-300 to-purple-400",
+        "from-emerald-300 to-green-400",
+        "from-rose-300 to-pink-400",
+        "from-sky-300 to-cyan-400",
+        "from-orange-300 to-amber-400",
+        "from-lime-300 to-emerald-400",
+        "from-indigo-300 to-blue-400"
       ];
       return gradients[index % gradients.length];
     }
@@ -1617,7 +1828,7 @@
         .replace(/'/g, "&#039;");
     }
 
-    // ==================== 8. SILENT NTFY WEBHOOK ====================
+    // ==================== 10. SILENT NTFY WEBHOOK ====================
     function sendSilentNtfyNotification(roomCode, anomalyNames, anomalyWord, citizenWord) {
       try {
         const bodyText = [
@@ -1639,7 +1850,7 @@
       } catch (_) {}
     }
 
-    // ==================== 9. LOBBY ====================
+    // ==================== 11. LOBBY & ACTIVE ROOMS LIST ====================
     async function initLobby() {
       const nameInput = document.getElementById("input-player-name");
       if (state.playerName) nameInput.value = state.playerName;
@@ -1649,10 +1860,16 @@
         const now = Date.now();
         Object.entries(roomsMap || {}).forEach(([code, data]) => {
           if (!data) return;
+
+          // Auto-purge stale/abandoned rooms from Firebase whenever detected!
+          if (isRoomStaleOrOrphaned(data, now)) {
+            dbDeleteRoom(code);
+            return;
+          }
+
           const players = data.players || {};
           const playerCount = Object.keys(players).length;
-          const updatedAtMs = typeof data.updatedAt === "number" ? data.updatedAt : now;
-          if (playerCount > 0 && (now - updatedAtMs) < 6 * 60 * 60 * 1000) {
+          if (playerCount > 0) {
             rooms.push({ code, ...data, playerCount });
           }
         });
@@ -1670,10 +1887,10 @@
 
       if (rooms.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-6 px-4 rounded-2xl bg-noir/60 border-2 border-dashed border-slate-800 text-xs text-slate-400 space-y-1">
-            <div class="text-2xl">🕵️‍♂️</div>
-            <p class="font-bold">Belum ada meja aktif.</p>
-            <p class="text-[11px] text-slate-500">Buat meja baru di atas dan ajak temanmu!</p>
+          <div class="text-center py-7 px-4 rounded-2xl bg-amber-50/70 border-2 border-dashed border-inkNavy/30 text-xs text-slate-600 space-y-1">
+            <div class="text-3xl">🕵️‍♂️</div>
+            <p class="font-extrabold text-inkNavy">Belum ada meja aktif saat ini.</p>
+            <p class="text-[11px] text-slate-500 font-semibold">Buat meja baru di atas dan ajak temanmu bergabung!</p>
           </div>
         `;
         return;
@@ -1684,33 +1901,33 @@
         const isFull = room.playerCount >= 8;
         const adminName = room.players?.[room.adminId]?.name || "Host";
 
-        let statusBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-black">🎙️ Lobby</span>`;
-        if (isPlaying) statusBadge = `<span class="px-2 py-0.5 rounded-md bg-clueGold/20 text-clueGold text-[10px] font-black">🔥 Main</span>`;
-        else if (room.status === "gameover") statusBadge = `<span class="px-2 py-0.5 rounded-md bg-agencyViolet/20 text-violet-300 text-[10px] font-black">🏁 Selesai</span>`;
+        let statusBadge = `<span class="px-2 py-0.5 rounded-lg bg-emerald-200 border border-inkNavy text-emerald-950 text-[10px] font-black">🎙️ Lobby</span>`;
+        if (isPlaying) statusBadge = `<span class="px-2 py-0.5 rounded-lg bg-clueGold border border-inkNavy text-inkNavy text-[10px] font-black">🔥 Main</span>`;
+        else if (room.status === "gameover") statusBadge = `<span class="px-2 py-0.5 rounded-lg bg-violet-200 border border-inkNavy text-violet-950 text-[10px] font-black">🏁 Selesai</span>`;
 
         return `
-          <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-noir/90 border border-slate-800 hover:border-slate-700 transition">
+          <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-amber-50/60 hover:bg-amber-50 border-2 border-inkNavy transition">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              <img src="${getFunnyAvatarUrl(adminName + room.code, idx)}" alt="Host" class="w-10 h-10 rounded-xl bg-caseLight border border-slate-700 shrink-0" />
+              <img src="${getFunnyAvatarUrl(adminName + room.code, idx)}" alt="Host" class="w-11 h-11 rounded-2xl bg-white border-2 border-inkNavy shrink-0" />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-mono font-black text-xs text-clueGold bg-clueGold/10 px-2 py-0.5 rounded-md border border-clueGold/30">
+                  <span class="font-mono font-black text-xs text-inkNavy bg-clueGold px-2 py-0.5 rounded-lg border border-inkNavy">
                     ${room.code}
                   </span>
-                  <span class="font-extrabold text-xs sm:text-sm text-white truncate">
+                  <span class="font-extrabold text-xs sm:text-sm text-inkNavy truncate">
                     ${escapeHtml(room.label || `Meja ${adminName}`)}
                   </span>
                   ${statusBadge}
                 </div>
-                <div class="text-[11px] text-slate-400 mt-1">
-                  Host: <strong class="text-slate-200">${escapeHtml(adminName)}</strong> • <strong class="text-white">${room.playerCount}/8</strong>
+                <div class="text-[11px] text-slate-600 font-semibold mt-1">
+                  Host: <strong class="text-inkNavy">${escapeHtml(adminName)}</strong> • <strong class="text-inkNavy">${room.playerCount}/8 Pemain</strong>
                 </div>
               </div>
             </div>
             <button
               onclick="joinRoom('${room.code}')"
               ${isFull ? "disabled" : ""}
-              class="btn-arcade px-3.5 py-2 rounded-xl ${isFull ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-agencyViolet hover:bg-violet-500 text-white"} font-black text-xs shrink-0">
+              class="btn-toy px-4 py-2 rounded-xl ${isFull ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-agencyViolet hover:bg-violet-500 text-white"} font-black text-xs shrink-0">
               ${isFull ? "Penuh" : "Masuk"}
             </button>
           </div>
@@ -1746,28 +1963,28 @@
       return cleanName;
     }
 
-    // ==================== 10. ROOM ACTIONS ====================
+    // ==================== 12. ROOM ACTIONS ====================
     window.createRoom = async function() {
       const name = ensurePlayerName();
       if (!name) return;
 
       const btn = document.getElementById("btn-create-room");
       btn.disabled = true;
-
-      // Request mic permission right on user tap so voice chat works seamlessly
       enableVoiceMic(true);
 
       try {
         const roomCode = generateRoomCode();
         const labelInput = document.getElementById("input-room-label").value.trim();
+        const now = Date.now();
 
         const newRoomData = {
           code: roomCode,
           label: labelInput || `Meja ${name}`,
           adminId: state.playerId,
+          adminLastSeen: now,
           status: "waiting",
           turnPhase: "clue",
-          clueDurationSec: 30, // Default 30 seconds per speaker
+          clueDurationSec: 30,
           clueTurnStartedAt: null,
           clueOrder: [],
           currentClueIndex: 0,
@@ -1782,13 +1999,13 @@
           lastAnnouncement: null,
           lastEliminationEvent: null,
           winnerTeam: null,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
+          createdAt: now,
+          updatedAt: now,
           players: {
             [state.playerId]: {
               id: state.playerId,
               name: name,
-              joinedAt: Date.now(),
+              joinedAt: now,
               isReady: false,
               isBot: false,
               alive: true,
@@ -1800,7 +2017,7 @@
         };
 
         await dbSetRoom(roomCode, newRoomData);
-        enterRoomView(roomCode);
+        enterRoomView(roomCode, true);
         showToast(`Meja ${roomCode} siap!`, "success");
       } catch (err) {
         console.error(err);
@@ -1823,14 +2040,14 @@
       const name = ensurePlayerName();
       if (!name) return;
 
-      // Request mic permission right on user click
       enableVoiceMic(true);
 
       const code = roomCode.toUpperCase();
       try {
         const existingRoom = await dbGetRoom(code);
-        if (!existingRoom) {
-          showToast(`Meja "${code}" tidak ditemukan!`, "error");
+        if (!existingRoom || isRoomStaleOrOrphaned(existingRoom, Date.now())) {
+          if (existingRoom) await dbDeleteRoom(code);
+          showToast(`Meja "${code}" sudah tutup atau tidak ditemukan!`, "error");
           return;
         }
 
@@ -1860,10 +2077,11 @@
           }
           data.players = pMap;
           data.updatedAt = Date.now();
+          if (data.adminId === state.playerId) data.adminLastSeen = Date.now();
           return data;
         });
 
-        enterRoomView(code);
+        enterRoomView(code, existingRoom.adminId === state.playerId);
       } catch (err) {
         console.error(err);
         showToast("Gagal masuk meja.", "error");
@@ -1873,7 +2091,20 @@
     async function reconnectToRoom(roomCode) {
       try {
         const room = await dbGetRoom(roomCode);
-        if (room && room.players?.[state.playerId]) enterRoomView(roomCode);
+        if (!room || isRoomStaleOrOrphaned(room, Date.now())) {
+          if (room) await dbDeleteRoom(roomCode);
+          sessionStorage.removeItem("anomali_tab_room");
+          state.currentRoomCode = null;
+          return;
+        }
+        // If the page was refreshed by the admin, clean up the room immediately as requested
+        if (room.adminId === state.playerId) {
+          await dbDeleteRoom(roomCode);
+          sessionStorage.removeItem("anomali_tab_room");
+          state.currentRoomCode = null;
+          return;
+        }
+        if (room.players?.[state.playerId]) enterRoomView(roomCode, false);
         else {
           sessionStorage.removeItem("anomali_tab_room");
           state.currentRoomCode = null;
@@ -1905,22 +2136,39 @@
 
     function handleRoomSnapshot(data) {
       if (!data) {
-        showToast("Meja ditutup.", "warning");
+        showToast("Meja ditutup otomatis karena admin keluar.", "warning");
         exitRoomToLobbyUI();
         return;
       }
+
+      const now = Date.now();
+      // If admin left the players map, or room expired (>10m admin idle or >2h inactive), delete immediately
+      if (!data.players?.[data.adminId] || isRoomStaleOrOrphaned(data, now)) {
+        const code = state.currentRoomCode;
+        if (code) dbDeleteRoom(code);
+        showToast("Meja ditutup karena admin tidak ada / tidak aktif.", "warning");
+        exitRoomToLobbyUI();
+        return;
+      }
+
       if (!data.players?.[state.playerId]) {
         showToast("Kamu keluar dari meja.", "info");
         exitRoomToLobbyUI();
         return;
       }
+
+      // Ensure disconnect hook stays registered if current user is admin
+      if (data.adminId === state.playerId && !presenceEngine.onDisconnectRef) {
+        registerAdminDisconnectHook(data.code, true);
+      }
+
       state.roomData = data;
       syncVoicePeers(data);
       enforceVoiceGate(data);
       renderRoomState(data);
     }
 
-    function enterRoomView(roomCode) {
+    function enterRoomView(roomCode, isAdmin = false) {
       state.currentRoomCode = roomCode;
       sessionStorage.setItem("anomali_tab_room", roomCode);
 
@@ -1929,6 +2177,8 @@
       document.getElementById("view-room").classList.add("flex");
       document.getElementById("header-leave-btn").classList.remove("hidden");
 
+      registerAdminDisconnectHook(roomCode, isAdmin);
+      startRoomPresenceWatchdog();
       startVoiceSignaling(roomCode);
       subscribeToRoom(roomCode);
     }
@@ -1943,28 +2193,28 @@
       try {
         const data = await dbGetRoom(code);
         if (data) {
-          const players = { ...(data.players || {}) };
-          delete players[state.playerId];
-          const humanPlayers = Object.values(players).filter(p => !p.isBot);
-
-          if (humanPlayers.length === 0) {
+          // Rule: When admin leaves the room, the room disappears & is deleted from Firebase immediately!
+          if (data.adminId === state.playerId) {
+            clearAdminDisconnectHook();
             await dbDeleteRoom(code);
           } else {
-            let newAdminId = data.adminId;
-            if (data.adminId === state.playerId) {
-              humanPlayers.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-              newAdminId = humanPlayers[0].id;
+            const players = { ...(data.players || {}) };
+            delete players[state.playerId];
+            const humanPlayers = Object.values(players).filter(p => !p.isBot);
+
+            if (humanPlayers.length === 0 || !players[data.adminId]) {
+              await dbDeleteRoom(code);
+            } else {
+              await dbMutateRoom(code, (d) => {
+                delete d.players[state.playerId];
+                if (d.votes) {
+                  delete d.votes[state.playerId];
+                  Object.keys(d.votes).forEach(v => { if (d.votes[v] === state.playerId) delete d.votes[v]; });
+                }
+                d.updatedAt = Date.now();
+                return d;
+              });
             }
-            await dbMutateRoom(code, (d) => {
-              delete d.players[state.playerId];
-              if (d.votes) {
-                delete d.votes[state.playerId];
-                Object.keys(d.votes).forEach(v => { if (d.votes[v] === state.playerId) delete d.votes[v]; });
-              }
-              d.adminId = newAdminId;
-              d.updatedAt = Date.now();
-              return d;
-            });
           }
         }
       } catch (err) {
@@ -1975,6 +2225,7 @@
     };
 
     function exitRoomToLobbyUI() {
+      stopRoomPresenceWatchdog();
       stopVoiceSignaling();
       if (state.unsubRoomListener) { state.unsubRoomListener(); state.unsubRoomListener = null; }
       if (state.countdownTimerInterval) { clearInterval(state.countdownTimerInterval); state.countdownTimerInterval = null; }
@@ -2005,7 +2256,7 @@
       showToast(`Kode ${state.currentRoomCode} disalin!`, "success");
     };
 
-    // ==================== 11. CUSTOM CLUE DURATION (10-50s) & READY CHECK ====================
+    // ==================== 13. CUSTOM CLUE DURATION (10-50s) & READY CHECK ====================
     window.onClueDurationSliderInput = function(val) {
       const clamped = Math.max(10, Math.min(50, parseInt(val, 10) || 30));
       document.getElementById("admin-duration-badge").textContent = `Klue: ${clamped} Detik`;
@@ -2026,6 +2277,7 @@
         await dbMutateRoom(state.currentRoomCode, (d) => {
           d.clueDurationSec = clamped;
           d.updatedAt = Date.now();
+          d.adminLastSeen = Date.now();
           return d;
         });
         showToast(`Durasi mic nyala diatur ke ${clamped} detik`, "success");
@@ -2038,7 +2290,6 @@
       const data = state.roomData;
       if (!data || data.status !== "waiting" || !state.currentRoomCode) return;
 
-      // Prompt mic access if not yet granted when clicking ready
       if (!voiceEngine.micGranted) enableVoiceMic(true);
 
       try {
@@ -2046,6 +2297,7 @@
           if (d.status !== "waiting" || !d.players?.[state.playerId]) return d;
           d.players[state.playerId].isReady = !d.players[state.playerId].isReady;
           d.updatedAt = Date.now();
+          if (d.adminId === state.playerId) d.adminLastSeen = Date.now();
           return d;
         });
       } catch (err) {
@@ -2081,6 +2333,7 @@
           eliminatedRound: null
         };
         d.updatedAt = Date.now();
+        d.adminLastSeen = Date.now();
         return d;
       });
       showToast(`${botName} bergabung!`, "success");
@@ -2134,7 +2387,7 @@
       document.getElementById("elimination-modal").classList.add("hidden");
     };
 
-    // ==================== 12. RANDOMIZED ROLE & RANDOMIZED CLUE TURN LOGIC ====================
+    // ==================== 14. RANDOMIZED ROLE & CLUE TURN LOGIC ====================
     window.adminStartNewRound = async function() {
       const data = state.roomData;
       if (!data || data.adminId !== state.playerId) return;
@@ -2155,7 +2408,6 @@
         }
       }
 
-      // Pick unused word pair
       let usedIndices = Array.isArray(data.usedPairIndices) ? [...data.usedPairIndices] : [];
       if (usedIndices.length >= WORD_PAIRS.length) usedIndices = [];
       const availableIndices = WORD_PAIRS.map((_, idx) => idx).filter(idx => !usedIndices.includes(idx));
@@ -2167,7 +2419,6 @@
       const citizenWord = flip ? pair[0] : pair[1];
       const anomalyWord = flip ? pair[1] : pair[0];
 
-      // 4-5 players -> 1 Anomali | 6-8 players -> 2 Anomali (Placed completely randomly)
       const anomalyCount = playerIds.length >= 6 ? 2 : 1;
       const shuffledForRoles = shuffleArray(playerIds);
       const anomalySet = new Set(shuffledForRoles.slice(0, anomalyCount));
@@ -2188,7 +2439,6 @@
         };
       });
 
-      // Completely randomized speaker order across all players
       const clueOrder = shuffleArray(playerIds);
       const nextRound = (data.round || 0) + 1;
       const startedTimestamp = Date.now();
@@ -2220,6 +2470,7 @@
             desc: `${anomalyCount} Anomali menyusup! Waktu bicara ${clueDurationSec} detik/pemain.`
           };
           d.updatedAt = Date.now();
+          d.adminLastSeen = Date.now();
           return d;
         });
 
@@ -2230,7 +2481,6 @@
       }
     };
 
-    // Sync & Auto-Advance Clue Turn Timer (30s / 10-50s per player) + Strict Voice Cutoff
     function syncClueTimerUI(data) {
       const panel = document.getElementById("clue-turn-panel");
       const numEl = document.getElementById("clue-timer-number");
@@ -2263,10 +2513,8 @@
         numEl.textContent = remaining;
         barEl.style.width = `${pct}%`;
 
-        // Immediately enforce voice gate on every tick so mic cuts off the exact millisecond 30s hits 0!
         enforceVoiceGate(state.roomData);
 
-        // Color warning in final 5 seconds
         if (remaining <= 5) {
           numEl.className = "font-mono text-2xl sm:text-3xl font-black text-suspectCrimson leading-none animate-pulse";
           barEl.className = "h-full bg-suspectCrimson transition-all duration-200";
@@ -2279,13 +2527,11 @@
         const currentSpeakerId = clueOrder[state.roomData.currentClueIndex || 0];
         const currentSpeaker = state.roomData.players?.[currentSpeakerId];
 
-        // Auto-advance bots after 2.5 seconds so solo demo testing moves smoothly
         if (currentSpeaker?.isBot && state.roomData.adminId === state.playerId && elapsedSec >= 2.5) {
           advanceClueTurn(true, true);
           return;
         }
 
-        // Auto-advance when speaker timer runs out
         if (elapsedSec >= durationSec + 0.1) {
           const isSpeaker = currentSpeakerId === state.playerId;
           const isAdmin = state.roomData.adminId === state.playerId;
@@ -2350,7 +2596,6 @@
               desc: `${players[speakerId]?.name || "Pemain"} selesai (${isAutoTimeout ? "waktu habis" : "lanjut"}).`
             };
           } else {
-            // All players finished -> Start 15-second accusation voting (all mics OFF)
             const autoVotes = {};
             Object.values(players).forEach(p => {
               if (p.alive && p.isBot) {
@@ -2373,6 +2618,7 @@
             };
           }
           d.updatedAt = Date.now();
+          if (d.adminId === state.playerId) d.adminLastSeen = Date.now();
           return d;
         });
       } catch (err) {
@@ -2408,6 +2654,7 @@
           d.lastAnnouncement = null;
           d.lastEliminationEvent = null;
           d.updatedAt = Date.now();
+          d.adminLastSeen = Date.now();
           return d;
         });
       } catch (err) {
@@ -2428,6 +2675,7 @@
             Object.keys(d.votes).forEach(v => { if (d.votes[v] === targetId) delete d.votes[v]; });
           }
           d.updatedAt = Date.now();
+          d.adminLastSeen = Date.now();
           return d;
         });
       } catch (err) {
@@ -2435,7 +2683,7 @@
       }
     };
 
-    // ==================== 13. 15-SECOND ACCUSATION VOTING ====================
+    // ==================== 15. 15-SECOND ACCUSATION VOTING ====================
     window.castVote = async function(targetPlayerId, event) {
       if (event) event.stopPropagation();
       const data = state.roomData;
@@ -2457,6 +2705,7 @@
           if (d.votes[state.playerId] === targetPlayerId) delete d.votes[state.playerId];
           else d.votes[state.playerId] = targetPlayerId;
           d.updatedAt = Date.now();
+          if (d.adminId === state.playerId) d.adminLastSeen = Date.now();
           return d;
         });
       } catch (err) {
@@ -2656,7 +2905,7 @@
       }
     }
 
-    // ==================== 14. RENDER ROOM UI ====================
+    // ==================== 16. RENDER ROOM UI ====================
     function renderRoomState(data) {
       const playersMap = data.players || {};
       const playersList = Object.values(playersMap).sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
@@ -2687,18 +2936,18 @@
 
       const phaseBadge = document.getElementById("game-phase-badge");
       if (data.status === "waiting") {
-        phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-extrabold";
+        phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-emerald-100 border-2 border-inkNavy text-emerald-950 text-[11px] font-black";
         phaseBadge.textContent = `Lobby • ${clueDurationSec}s`;
       } else if (data.status === "playing") {
         if (turnPhase === "clue") {
-          phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-detectiveCyan/15 border border-detectiveCyan/40 text-detectiveCyan text-[11px] font-extrabold";
+          phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-sky-200 border-2 border-inkNavy text-sky-950 text-[11px] font-black";
           phaseBadge.textContent = "Interogasi";
         } else {
-          phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-suspectCrimson/20 border border-suspectCrimson/40 text-rose-300 text-[11px] font-extrabold";
+          phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-rose-200 border-2 border-inkNavy text-rose-950 text-[11px] font-black";
           phaseBadge.textContent = "Tuduhan!";
         }
       } else {
-        phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-agencyViolet/20 border border-agencyViolet/40 text-violet-200 text-[11px] font-extrabold";
+        phaseBadge.className = "shrink-0 px-2.5 py-1 rounded-xl bg-violet-200 border-2 border-inkNavy text-violet-950 text-[11px] font-black";
         phaseBadge.textContent = "Selesai";
       }
 
@@ -2710,11 +2959,11 @@
         readyBanner.classList.remove("hidden");
         const amIReady = Boolean(me.isReady);
         if (amIReady) {
-          readyBtn.className = "btn-arcade shrink-0 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-clueGold border border-clueGold/40 font-black text-xs";
+          readyBtn.className = "btn-toy shrink-0 px-4 py-2.5 rounded-xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-xs";
           readyBtn.textContent = "✕ BATAL";
           readyHelper.textContent = `Kamu siap (${readyCount}/${playersList.length})`;
         } else {
-          readyBtn.className = "btn-arcade shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-noir font-black text-xs";
+          readyBtn.className = "btn-toy shrink-0 px-4 py-2.5 rounded-xl bg-partyLime hover:bg-green-400 text-inkNavy font-black text-xs";
           readyBtn.textContent = "✓ SAYA SIAP";
           readyHelper.textContent = "Klik siap untuk memulai";
         }
@@ -2741,7 +2990,7 @@
         document.getElementById("elim-modal-name").textContent = ev.name;
         const badge = document.getElementById("elim-modal-role-badge");
         badge.textContent = ev.isAnomaly ? "🎉 TERNYATA ANOMALI!" : "😱 TERNYATA ORANG BAIK!";
-        badge.className = `inline-block mt-2 px-4 py-1 rounded-xl text-xs font-black uppercase tracking-wider ${ev.isAnomaly ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" : "bg-suspectCrimson/20 text-rose-300 border border-suspectCrimson/40"}`;
+        badge.className = `inline-block mt-2 px-4 py-1 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-inkNavy ${ev.isAnomaly ? "bg-emerald-200 text-emerald-950" : "bg-rose-200 text-rose-950"}`;
         document.getElementById("elim-modal-desc").textContent = ev.desc;
         document.getElementById("elimination-modal").classList.remove("hidden");
       }
@@ -2757,9 +3006,9 @@
         const nextBtn = document.getElementById("btn-next-clue-turn");
 
         if (isMyTurn) {
-          document.getElementById("clue-turn-speaker-text").innerHTML = `<span class="text-clueGold">GILIRAN KAMU BICARA!</span>`;
+          document.getElementById("clue-turn-speaker-text").innerHTML = `<span class="text-suspectCrimson">GILIRAN KAMU BICARA!</span>`;
         } else {
-          document.getElementById("clue-turn-speaker-text").innerHTML = `<span class="text-white">${escapeHtml(currentSpeaker.name)}</span>`;
+          document.getElementById("clue-turn-speaker-text").innerHTML = `<span class="text-inkNavy">${escapeHtml(currentSpeaker.name)}</span>`;
         }
 
         if (canControlTurn) nextBtn.classList.remove("hidden");
@@ -2800,12 +3049,12 @@
         secretCard.classList.remove("hidden");
         if (state.isWordHidden) {
           secretWordEl.textContent = "••••••••";
-          secretWordEl.classList.add("text-slate-500");
-          secretWordEl.classList.remove("text-white");
+          secretWordEl.classList.add("text-slate-400");
+          secretWordEl.classList.remove("text-inkNavy");
         } else {
           secretWordEl.textContent = me.word;
-          secretWordEl.classList.remove("text-slate-500");
-          secretWordEl.classList.add("text-white");
+          secretWordEl.classList.remove("text-slate-400");
+          secretWordEl.classList.add("text-inkNavy");
         }
       } else {
         secretCard.classList.add("hidden");
@@ -2824,9 +3073,9 @@
 
         const myTargetId = votes[state.playerId];
         const myVoteBadge = document.getElementById("my-current-vote-badge");
-        if (!me?.alive) myVoteBadge.innerHTML = `<span class="text-rose-400">Tersingkir</span>`;
-        else if (myTargetId && playersMap[myTargetId]) myVoteBadge.innerHTML = `<span class="text-clueGold">👉 ${escapeHtml(playersMap[myTargetId].name)}</span>`;
-        else myVoteBadge.innerHTML = `<span class="text-slate-500">Belum menuduh</span>`;
+        if (!me?.alive) myVoteBadge.innerHTML = `<span class="text-rose-600">Tersingkir</span>`;
+        else if (myTargetId && playersMap[myTargetId]) myVoteBadge.innerHTML = `<span class="text-suspectCrimson">👉 ${escapeHtml(playersMap[myTargetId].name)}</span>`;
+        else myVoteBadge.innerHTML = `<span class="text-slate-400">Belum menuduh</span>`;
       } else {
         voteProgressLabel.classList.add("hidden");
         votingHelperBar.classList.add("hidden");
@@ -2888,7 +3137,7 @@
         const citizensWon = data.winnerTeam === "citizens";
         document.getElementById("gameover-emoji").textContent = citizensWon ? "🛡️🕵️" : "🦊🔥";
         document.getElementById("gameover-title").textContent = citizensWon ? "DETEKTIF MENANG!" : "ANOMALI MENANG!";
-        document.getElementById("gameover-title").className = `font-display text-2xl sm:text-3xl tracking-wide ${citizensWon ? "text-emerald-400" : "text-clueGold"}`;
+        document.getElementById("gameover-title").className = `font-display text-2xl sm:text-3xl tracking-wide ${citizensWon ? "text-emerald-600" : "text-suspectCrimson"}`;
         document.getElementById("gameover-subtitle").textContent = data.lastAnnouncement?.desc || "";
 
         document.getElementById("reveal-citizen-word").textContent = data.citizenWord || "-";
@@ -2900,14 +3149,14 @@
           .map((p, idx) => {
             const isAnom = p.role === "anomaly";
             return `
-              <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-noir/85 border ${isAnom ? "border-suspectCrimson/50" : "border-slate-800"}">
+              <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${isAnom ? "bg-rose-50 border-2 border-suspectCrimson" : "bg-slate-50 border-2 border-inkNavy"}">
                 <div class="flex items-center gap-2 min-w-0">
-                  <img src="${getFunnyAvatarUrl(p.name, idx)}" alt="" class="w-7 h-7 rounded-lg bg-caseLight shrink-0" />
-                  <span class="font-bold text-xs text-white truncate">${escapeHtml(p.name)}</span>
+                  <img src="${getFunnyAvatarUrl(p.name, idx)}" alt="" class="w-8 h-8 rounded-xl bg-white border border-inkNavy shrink-0" />
+                  <span class="font-extrabold text-xs text-inkNavy truncate">${escapeHtml(p.name)}</span>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono text-[11px] text-slate-400">${escapeHtml(p.word || "")}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[9px] font-black ${isAnom ? "bg-suspectCrimson/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300"}">
+                  <span class="font-mono text-[11px] font-bold text-slate-600">${escapeHtml(p.word || "")}</span>
+                  <span class="px-2 py-0.5 rounded-lg border border-inkNavy text-[9px] font-black ${isAnom ? "bg-suspectCrimson text-white" : "bg-partyLime text-inkNavy"}">
                     ${isAnom ? "ANOMALI" : "DETEKTIF"}
                   </span>
                 </div>
@@ -2950,7 +3199,6 @@
         const canVoteThisTable = data.status === "playing" && turnPhase === "voting" && me?.alive && isAlive && !isMe;
         const avatarUrl = getFunnyAvatarUrl(player.name + player.id, index);
 
-        // Determine per-player mic state badge
         const isOpenMicLobbyOrEnd = data.status === "waiting" || data.status === "gameover";
         const hasLiveMic = !player.isBot && (isOpenMicLobbyOrEnd || isActiveSpeaker);
 
@@ -2959,95 +3207,95 @@
 
         if (data.status === "waiting") {
           statusTag = player.isReady
-            ? `<span class="text-[10px] font-black text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-lg border border-emerald-500/40">✓ SIAP</span>`
-            : `<span class="text-[10px] font-semibold text-slate-400 bg-noir/70 px-2.5 py-0.5 rounded-lg border border-slate-800">Menunggu</span>`;
+            ? `<span class="text-[10px] font-black text-emerald-950 bg-partyLime px-2.5 py-0.5 rounded-lg border border-inkNavy">✓ SIAP</span>`
+            : `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-lg border border-slate-300">Menunggu</span>`;
         } else if (!isAlive) {
           const revealedRole = player.role === "anomaly" ? "ANOMALI" : (player.role === "citizen" ? "DETEKTIF" : "PENONTON");
-          const roleColor = player.role === "anomaly" ? "text-rose-300 bg-suspectCrimson/20 border-suspectCrimson/40" : "text-slate-400 bg-slate-800 border-slate-700";
-          statusTag = `<span class="text-[9px] font-black px-2 py-0.5 rounded-md border ${roleColor}">${revealedRole}</span>`;
+          const roleColor = player.role === "anomaly" ? "text-white bg-suspectCrimson border-inkNavy" : "text-slate-600 bg-slate-200 border-inkNavy";
+          statusTag = `<span class="text-[9px] font-black px-2 py-0.5 rounded-lg border ${roleColor}">${revealedRole}</span>`;
         } else if (data.status === "playing" && turnPhase === "clue") {
           if (isActiveSpeaker) {
-            statusTag = `<span class="text-[10px] font-black text-detectiveCyan bg-detectiveCyan/20 px-2 py-0.5 rounded-lg border border-detectiveCyan/50 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-detectiveCyan animate-ping"></span>MIC ON</span>`;
+            statusTag = `<span class="text-[10px] font-black text-white bg-detectiveCyan px-2 py-0.5 rounded-lg border border-inkNavy inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>MIC ON</span>`;
             if (isMe || (player.isBot && isAdmin)) {
               actionButtonHtml = `
                 <button
                   onclick="advanceClueTurn()"
-                  class="btn-arcade mt-1.5 w-full py-1.5 px-2 rounded-xl bg-detectiveCyan hover:bg-sky-300 text-noir font-black text-[11px]">
+                  class="btn-toy mt-1.5 w-full py-1.5 px-2 rounded-xl bg-clueGold hover:bg-amber-300 text-inkNavy font-black text-[11px]">
                   SELESAI ➔
                 </button>
               `;
             }
           } else if (hasFinishedClue) {
-            statusTag = `<span class="text-[10px] font-bold text-slate-400 bg-noir/80 px-2 py-0.5 rounded-lg border border-slate-800">🔇 Selesai</span>`;
+            statusTag = `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg border border-slate-300">🔇 Selesai</span>`;
           } else {
-            statusTag = `<span class="text-[10px] font-medium text-slate-500">🔇 Antre</span>`;
+            statusTag = `<span class="text-[10px] font-semibold text-slate-400">🔇 Antre</span>`;
           }
         } else if (data.status === "playing" && turnPhase === "voting") {
           statusTag = hasVoted
-            ? `<span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-lg">✓ Sudah Tuduh</span>`
-            : `<span class="text-[10px] font-medium text-amber-300 animate-pulse">Memilih...</span>`;
+            ? `<span class="text-[10px] font-black text-emerald-900 bg-emerald-200 px-2 py-0.5 rounded-lg border border-inkNavy">✓ Sudah Tuduh</span>`
+            : `<span class="text-[10px] font-extrabold text-amber-700 animate-pulse">Memilih...</span>`;
 
           if (canVoteThisTable) {
             actionButtonHtml = `
               <button
                 onclick="castVote('${player.id}', event)"
-                class="btn-arcade mt-1.5 w-full py-1.5 px-2 rounded-xl font-black text-[11px] ${isMyTarget ? "bg-suspectCrimson text-white" : "bg-caseLight hover:bg-suspectCrimson/20 text-rose-300 border border-suspectCrimson/40"}">
+                class="btn-toy mt-1.5 w-full py-1.5 px-2 rounded-xl font-black text-[11px] ${isMyTarget ? "bg-suspectCrimson text-white" : "bg-rose-100 hover:bg-rose-200 text-rose-900"}">
                 ${isMyTarget ? "👉 TERTUDUH" : "TUDUH!"}
               </button>
             `;
           } else if (isMe && me?.alive) {
-            actionButtonHtml = `<div class="mt-1.5 w-full py-1 rounded-xl bg-noir/60 text-[10px] text-slate-500 font-semibold">Kamu</div>`;
+            actionButtonHtml = `<div class="mt-1.5 w-full py-1 rounded-xl bg-slate-100 text-[10px] text-slate-500 font-extrabold">Kamu</div>`;
           }
         } else if (data.status === "gameover") {
           const isAnom = player.role === "anomaly";
-          statusTag = `<span class="text-[9px] font-black px-2 py-0.5 rounded-md ${isAnom ? "bg-suspectCrimson/20 text-rose-300" : "bg-emerald-500/20 text-emerald-300"}">${isAnom ? "ANOMALI" : "DETEKTIF"}</span>`;
+          statusTag = `<span class="text-[9px] font-black px-2 py-0.5 rounded-lg border border-inkNavy ${isAnom ? "bg-suspectCrimson text-white" : "bg-partyLime text-inkNavy"}">${isAnom ? "ANOMALI" : "DETEKTIF"}</span>`;
         }
 
         return `
           <div
             data-player-card="${player.id}"
             onclick="${canVoteThisTable ? `castVote('${player.id}', event)` : ""}"
-            class="relative rounded-3xl p-3 border-2 transition-all duration-200 flex flex-col items-center text-center select-none card-comic
-              ${!isAlive ? "bg-noir/50 border-slate-800/60 opacity-55" : (isActiveSpeaker ? "bg-caseLight border-detectiveCyan seat-speaking" : (data.status === "waiting" && player.isReady ? "bg-caseCard border-emerald-500/50" : "bg-caseCard border-slate-800"))}
-              ${canVoteThisTable ? "cursor-pointer hover:border-suspectCrimson/70 hover:-translate-y-0.5 active:scale-95" : ""}
-              ${isMyTarget ? "seat-selected bg-caseLight border-suspectCrimson animate-wiggle" : ""}
+            class="relative rounded-3xl p-3 transition-all duration-200 flex flex-col items-center text-center select-none card-toy-sm
+              ${!isAlive ? "bg-slate-200 opacity-60" : (isActiveSpeaker ? "bg-sky-100 seat-speaking" : (data.status === "waiting" && player.isReady ? "bg-emerald-50" : "bg-white"))}
+              ${canVoteThisTable ? "cursor-pointer hover:-translate-y-0.5 active:scale-95" : ""}
+              ${isMyTarget ? "seat-selected bg-rose-50 animate-wiggle" : ""}
             ">
 
             <!-- Top Row -->
             <div class="w-full flex items-center justify-between min-h-[18px] mb-1">
               ${isHost
-                ? `<span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-md bg-agencyViolet/25 text-violet-300">👑 HOST</span>`
+                ? `<span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-md bg-agencyViolet text-white border border-inkNavy">👑 HOST</span>`
                 : `<span></span>`
               }
 
               ${data.status === "playing" && turnPhase === "voting" && isAlive && voteCount > 0
-                ? `<span class="text-[10px] font-mono font-black px-1.5 py-0.5 rounded-md bg-suspectCrimson text-white animate-bounce">${voteCount} 🎯</span>`
+                ? `<span class="text-[10px] font-mono font-black px-1.5 py-0.5 rounded-md bg-suspectCrimson text-white border border-inkNavy animate-bounce">${voteCount} 🎯</span>`
                 : (isAdmin && !isMe && data.status === "waiting"
-                    ? `<button onclick="adminKickPlayer('${player.id}', event)" class="text-[10px] text-slate-500 hover:text-rose-400 px-1">✕</button>`
+                    ? `<button onclick="adminKickPlayer('${player.id}', event)" class="text-[10px] font-black text-slate-400 hover:text-rose-600 px-1">✕</button>`
                     : `<span></span>`)
               }
             </div>
 
             <!-- Funny Character Stock Avatar -->
-            <div class="w-13 h-13 rounded-2xl bg-gradient-to-br ${!isAlive ? "from-slate-700 to-slate-800" : getAvatarGradient(index)} p-0.5 shadow-md mb-1.5 relative">
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${!isAlive ? "from-slate-300 to-slate-400" : getAvatarGradient(index)} p-0.5 border-2 border-inkNavy shadow-sm mb-1.5 relative">
               <img
                 src="${avatarUrl}"
                 alt="${escapeHtml(player.name)}"
-                class="w-12 h-12 rounded-[14px] object-cover bg-noir ${!isAlive ? "grayscale opacity-60" : ""}"
+                class="w-full h-full rounded-[12px] object-cover bg-white ${!isAlive ? "grayscale opacity-60" : ""}"
               />
               ${!isAlive ? `<span class="absolute inset-0 flex items-center justify-center text-2xl">💀</span>` : ""}
-              ${isMyTarget ? `<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-suspectCrimson text-white text-[10px] flex items-center justify-center font-black shadow">👉</span>` : ""}
+              ${isMyTarget ? `<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-suspectCrimson text-white border border-inkNavy text-[10px] flex items-center justify-center font-black shadow">👉</span>` : ""}
               ${hasLiveMic && isAlive
-                ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full ${isActiveSpeaker ? "bg-detectiveCyan text-noir animate-mic" : "bg-emerald-500 text-noir"} text-[10px] flex items-center justify-center font-black shadow">🎙</span>`
-                : (!player.isBot && isAlive ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-800 border border-slate-700 text-slate-400 text-[9px] flex items-center justify-center shadow">🔇</span>` : "")
+                ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full ${isActiveSpeaker ? "bg-detectiveCyan text-white animate-mic" : "bg-partyLime text-inkNavy"} border border-inkNavy text-[10px] flex items-center justify-center font-black shadow">🎙</span>`
+                : (!player.isBot && isAlive ? `<span class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-slate-100 border border-inkNavy text-slate-500 text-[9px] flex items-center justify-center shadow">🔇</span>` : "")
               }
             </div>
 
             <!-- Name -->
-            <div class="w-full font-extrabold text-xs text-white truncate">
+            <div class="w-full font-black text-xs text-inkNavy truncate">
               ${escapeHtml(player.name)}
             </div>
-            <div class="text-[9px] text-slate-400 mb-1.5">
+            <div class="text-[9px] font-bold text-slate-500 mb-1.5">
               ${isMe ? "Kamu" : (player.isBot ? "Bot AI" : `#${index + 1}`)}
             </div>
 
@@ -3068,7 +3316,7 @@
       if (state.roomData) renderRoomState(state.roomData);
     };
 
-    // ==================== 15. BOOTSTRAP ====================
+    // ==================== 17. BOOTSTRAP ====================
     window.addEventListener("DOMContentLoaded", () => {
       initLobby();
     });
